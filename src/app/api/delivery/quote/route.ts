@@ -4,6 +4,7 @@ import { cdekConfigured, cdekQuote, type DeliveryMethod } from "@/lib/integratio
 import { marketplaceRange, pack } from "@/lib/shipping";
 import { getProduct } from "@/lib/server/catalog";
 import { getShippingData } from "@/lib/server/shipping";
+import { DELIVERY_PAID_ON_RECEIPT, cdekReceiverPrice } from "@/data/settings";
 
 const schema = z.object({
   city: z.string().trim().min(2).max(120),
@@ -15,7 +16,7 @@ const schema = z.object({
         qty: z.number().int().min(1).max(100),
         ref: z.discriminatedUnion("kind", [
           z.object({ kind: z.literal("product"), slug: z.string() }).passthrough(),
-          z.object({ kind: z.literal("home"), podium: z.string(), legs: z.array(z.string()).max(2), extra: z.string().nullable().optional() }),
+          z.object({ kind: z.literal("home"), podium: z.string(), legs: z.array(z.string()).max(2), extra: z.string().nullable().optional(), logo: z.boolean().optional() }),
           z.object({ kind: z.literal("market"), base: z.string(), podiums: z.array(z.string()).max(8), crown: z.boolean() }),
         ]),
       }),
@@ -57,7 +58,9 @@ export async function POST(req: Request) {
   if (cdekConfigured()) {
     try {
       const q = await cdekQuote(cityCode ?? city, packing);
-      for (const o of q) options.push({ method: o.method, price: o.price, days: o.days, approx: false });
+      // доставку платит получатель — показываем, сколько он заплатит в СДЭК (НДС, наклейки, комиссия банка)
+      for (const o of q)
+        options.push({ method: o.method, price: DELIVERY_PAID_ON_RECEIPT ? cdekReceiverPrice(o.price, packing.boxes.length) : o.price, days: o.days, approx: false });
       cdekExact = q.length > 0;
     } catch (e) {
       console.warn("[delivery] СДЭК:", e instanceof Error ? e.message : e);

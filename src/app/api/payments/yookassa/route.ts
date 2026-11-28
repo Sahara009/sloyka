@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { yookassaConfigured, yookassaGet } from "@/lib/integrations/yookassa";
 import { canceledText, notify, paidText } from "@/lib/integrations/telegram";
 import { db, hasDb } from "@/lib/server/db";
+import { autoCreateCdekShipment } from "@/lib/server/cdek-orders";
 
 /**
  * Уведомление ЮKassa (payment.succeeded, payment.canceled, refund.succeeded). Содержимому запроса не доверяем:
@@ -38,6 +39,8 @@ export async function POST(req: Request) {
         },
       });
     }
+    // отправление в СДЭК (если включено CDEK_AUTO_ORDERS) — ошибки пишутся в заказ, ответ ЮKassa не задерживаем
+    if (first && order) void autoCreateCdekShipment(order.id);
     if (first) await notify(paidText({ number: p.orderNumber, id: order?.id, total: p.amount, customerName: order?.customerName }));
   } else if (p.status === "canceled") {
     if (order && order.paymentStatus !== "canceled" && order.paymentStatus !== "succeeded") {

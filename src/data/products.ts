@@ -520,7 +520,8 @@ const classicProducts: Product[] = [
       "Столик, дизайн которого вдохновлён плавными очертаниями выпечки, которые идеально подчёркивают «домашний» и уютный кондитерский стиль десертов. Модель выпускается в нескольких размерах (включая увеличенные форматы L и XL), а также адаптирована для нанесения ваших логотипов! Продуманная геометрия гарантирует отличный баланс: ставить торт на подложке на столик максимально удобно и комфортно, а сама конструкция не качается.",
     specs: classicSpecs,
     image: img("classic-muffin"),
-    gallery: [img("classic-muffin-l"), photo("muffin-butter"), photo("muffin-logo-pink"), photo("muffin-logo-mocha")],
+    // 28.11: серый рендер L/XL убран — форма L/XL теперь видна в рендере в цветах (слои muffin-lxl) и на фото
+    gallery: [photo("muffin-butter"), photo("muffin-logo-pink"), photo("muffin-logo-mocha")],
     options: classicOptions(2, img("classic-muffin-l"), photo("cover-muffin")),
     colors: "two",
     logoAddon: true,
@@ -981,6 +982,20 @@ const marketProducts: Product[] = [
     specs: [...p.specs, "Комплект: 1 шт"],
     image: img(`podium-${p.id}`),
     art: { type: "stand", levels: 1, colors: ["marzipan"] },
+    // Диадема (27.11): подиум и две вставки — каждая деталь своим цветом, вставки на выбор (как в готовых стойках)
+    ...(p.id === "diadem"
+      ? {
+          short: "Верхний подиум с двумя вставками-арками для украшений",
+          description:
+            "Диадема — верхний подиум для баз Sloyka Market с двумя вставками-арками: для пусетов (перфорированная) и для цепочек (с крючками). Вставки можно взять две одинаковые или разные, каждая деталь красится в свой цвет. Ставится только наверх, вместо короны.",
+          specs: p.specs,
+          zones: [
+            { id: "top", label: "Подиум" },
+            { id: "diadem-l", label: "Вставка слева" },
+            { id: "diadem-r", label: "Вставка справа" },
+          ],
+        }
+      : {}),
   })),
 ];
 
@@ -1663,7 +1678,7 @@ const coverPhotos: Record<string, [string, string[]?]> = {
   "penny-set": ["penny-set-main", ["penny-same-size", "penny-combo-3"]],
   "stand-dolce-vita": ["dolce-vita-1", ["dolce-vita-2"]],
   // фото заказчика 22.11
-  "logo-stand": ["mk-logo-stand-zina", ["mk-logo-stand-zina2"]],
+  "logo-stand": ["mk-logo-stand-zina2", ["mk-logo-stand-zina"]],
   "stand-paris-boutique": ["mk-boutique-jewelry"],
   "base-paris": ["mk-legs-paris"],
   "base-florence": ["mk-legs-florence"],
@@ -1674,7 +1689,8 @@ const coverPhotos: Record<string, [string, string[]?]> = {
   "podium-loge-1": ["mk-loge-1", ["mk-boutique-jewelry"]],
   "podium-loge-2": ["mk-loge-2", ["mk-boutique-jewelry"]],
   "podium-loge-3": ["mk-loge-3", ["mk-boutique-jewelry"]],
-  "podium-diadem": ["mk-boutique-jewelry"],
+  // 28.11: фото Диадемы от заказчика (спереди, сбоку, детали отдельно) + в стойке Бутик
+  "podium-diadem": ["mk-diadem-front", ["mk-diadem-angle", "mk-diadem-parts", "mk-boutique-jewelry"]],
   "podium-cascade-1": ["mk-cascade-1"],
   "podium-cascade-2": ["mk-cascade-2"],
   "podium-cascade-3": ["mk-cascade-3"],

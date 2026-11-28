@@ -16,6 +16,7 @@ const nav = [
   { href: "/admin/products", label: "Товары" },
   { href: "/admin/shipping", label: "Доставка" },
   { href: "/admin/colors", label: "Цвета" },
+  { href: "/admin/security", label: "Безопасность" },
 ];
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {

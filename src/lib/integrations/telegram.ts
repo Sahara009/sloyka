@@ -18,8 +18,14 @@ const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt
 /** Отправить сообщение всем получателям. Ошибки не роняют заказ — только пишутся в лог */
 export async function notify(html: string): Promise<void> {
   if (!telegramConfigured()) return;
-  const chats = process.env.TELEGRAM_CHAT_ID!.split(",").map((s) => s.trim()).filter(Boolean);
-  await Promise.all(
+  await sendTo(process.env.TELEGRAM_CHAT_ID!.split(","), html);
+}
+
+/** Отправить в конкретные чаты. true — хотя бы в один чат ушло */
+export async function sendTo(chatIds: string[], html: string): Promise<boolean> {
+  if (!process.env.TELEGRAM_BOT_TOKEN) return false;
+  const chats = chatIds.map((s) => s.trim()).filter(Boolean);
+  const ok = await Promise.all(
     chats.map(async (chat_id) => {
       try {
         const res = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -28,11 +34,14 @@ export async function notify(html: string): Promise<void> {
           body: JSON.stringify({ chat_id, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
         });
         if (!res.ok) console.warn("[telegram]", res.status, await res.text());
+        return res.ok;
       } catch (e) {
         console.warn("[telegram]", e instanceof Error ? e.message : e);
+        return false;
       }
     }),
   );
+  return ok.some(Boolean);
 }
 
 type OrderInfo = {

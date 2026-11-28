@@ -7,6 +7,7 @@ import { notify, refundText } from "@/lib/integrations/telegram";
 import { requireAdmin } from "@/lib/server/auth";
 import { db } from "@/lib/server/db";
 import { products as staticProducts } from "@/data/products";
+import { cancelCdekShipment, createCdekShipment, refreshCdekShipment } from "@/lib/server/cdek-orders";
 
 const statuses = ["NEW", "PAID", "IN_PRODUCTION", "SHIPPED", "DONE", "CANCELLED"] as const;
 
@@ -98,4 +99,20 @@ export async function refundOrder(formData: FormData) {
   await notify(refundText({ number: order.number, id, amount, full }));
   revalidatePath("/admin/orders");
   return back(full ? "ok-full" : "ok");
+}
+
+/** Отправление в СДЭК: создать / обновить статус / отменить (кнопки на странице заказа) */
+export async function cdekShipmentAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id"));
+  const op = String(formData.get("op"));
+  let msg: string;
+  try {
+    if (op === "cancel" && !formData.get("confirm")) throw new Error("поставьте галочку подтверждения");
+    msg = op === "create" ? await createCdekShipment(id) : op === "cancel" ? await cancelCdekShipment(id) : await refreshCdekShipment(id);
+  } catch (e) {
+    msg = `Ошибка: ${e instanceof Error ? e.message : String(e)}`;
+  }
+  revalidatePath("/admin/orders");
+  redirect(`/admin/orders/${id}?cdek=${encodeURIComponent(msg)}#cdek`);
 }

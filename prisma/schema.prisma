@@ -148,6 +148,12 @@ model Order {
   paymentStatus   String? // pending | succeeded | canceled — как в ЮKassa
   refunded        Int         @default(0) // сколько вернули покупателю, ₽
   trackNumber     String?
+  /// отправление в СДЭК (создаётся после оплаты или кнопкой в админке)
+  cdekCityCode    Int? // код города получателя в СДЭК
+  cdekUuid        String? // id заказа в СДЭК
+  cdekState       String? // ACCEPTED | SUCCESSFUL | INVALID | CANCELLED — как ответил СДЭК
+  cdekError       String?
+  cdekTries       Int         @default(0) // сколько раз создавали (номер в СДЭК: SL-XXX, SL-XXX-2…)
   items           OrderItem[]
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
@@ -191,4 +197,44 @@ model CaseStudy {
   client      String?
   sort        Int     @default(0)
   active      Boolean @default(true)
+}
+
+/// Защита входа в админку (одна запись id = "main"): Google Authenticator, коды в Telegram, запасные коды
+model AdminSecurity {
+  id              String   @id @default("main")
+  totpSecret      String? // секрет Authenticator (base32)
+  totpEnabled     Boolean  @default(false)
+  totpLastStep    Int? // последний принятый шаг — один код нельзя использовать дважды
+  telegramEnabled Boolean  @default(false) // код при входе приходит в Telegram
+  backupCodes     String[] @default([]) // sha256 запасных кодов (каждый — один раз)
+  updatedAt       DateTime @updatedAt
+}
+
+/// Устройства (браузеры), с которых входили в админку
+model AdminDevice {
+  id           String         @id @default(cuid())
+  name         String // «iPhone · Safari»
+  userAgent    String
+  tokenHash    String // sha256 секрета из cookie устройства
+  trustedUntil DateTime? // до какой даты не спрашивать код
+  revoked      Boolean        @default(false)
+  lastIp       String?
+  createdAt    DateTime       @default(now())
+  lastSeenAt   DateTime       @default(now())
+  sessions     AdminSession[]
+}
+
+/// Входы в админку (сессии): можно отключить из «Безопасности»
+model AdminSession {
+  id         String      @id @default(cuid())
+  deviceId   String
+  device     AdminDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  method     String // password | totp | telegram | backup
+  ip         String?
+  createdAt  DateTime    @default(now())
+  lastSeenAt DateTime    @default(now())
+  expiresAt  DateTime
+  revoked    Boolean     @default(false)
+
+  @@index([deviceId])
 }

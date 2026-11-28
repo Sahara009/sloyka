@@ -8,7 +8,7 @@ import { effectivePrice, logoCost, type Product } from "@/data/products";
  */
 export type ItemRef =
   | { kind: "product"; slug: string; option?: string; logo?: boolean }
-  | { kind: "home"; podium: string; legs: string[]; extra?: string | null }
+  | { kind: "home"; podium: string; legs: string[]; extra?: string | null; logo?: boolean }
   | { kind: "market"; base: string; podiums: string[]; crown: boolean };
 
 export class PriceError extends Error {}
@@ -44,6 +44,10 @@ export function homeBuildPrice(ref: Extract<ItemRef, { kind: "home" }>): number 
     if (!e || e.forPodium !== podium.id) throw new PriceError("Деталь не подходит к подиуму");
     if (e.requiresLeg && e.requiresLeg !== legParts[0].id) throw new PriceError(`${e.name} — только с ножкой ${e.requiresLeg}`);
     total += e.price;
+  }
+  if (ref.logo) {
+    if (!podium.logo) throw new PriceError(`На ${podium.name} логотип не делается`);
+    total += podium.logo;
   }
   return total;
 }

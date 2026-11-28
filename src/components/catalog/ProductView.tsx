@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ProductVisual } from "@/components/art/ProductArt";
 import { useCart } from "@/components/cart/CartProvider";
 import { Photo } from "@/components/ui/Photo";
@@ -14,7 +14,7 @@ import { Tinted } from "@/components/ui/Tinted";
 import { StandView } from "@/components/constructor/StandView";
 import { marketBases } from "@/data/parts";
 import { slotsFromPicked } from "@/data/market-rules";
-import { diademInserts, type DiademInsert } from "@/data/stand-renders";
+import { diademInserts, diademScene, type DiademInsert } from "@/data/stand-renders";
 import { formatPrice, site } from "@/lib/format";
 import { SetSlots } from "./SetSlots";
 
@@ -55,7 +55,9 @@ export function ProductView({ product, children }: { product: Product; children?
   // готовая стойка с диадемой: вставки слева и справа — для пусетов или для цепочек (заказчик, 04.11)
   const [inserts, setInserts] = useState<{ l: DiademInsert; r: DiademInsert }>({ l: "pusety", r: "chains" });
   const preset = product.marketPreset;
-  const hasDiadem = !!preset?.podiums.includes("diadem");
+  // подиум Диадема отдельным товаром: те же вставки и раздельные цвета, что в готовых стойках
+  const diademSolo = product.slug === "podium-diadem";
+  const hasDiadem = !!preset?.podiums.includes("diadem") || diademSolo;
   const insertName = (id: DiademInsert) => diademInserts.find((x) => x.id === id)!.name;
   // набор «собери сам» (шкатулки Cachette): по позиции на шкатулку; по умолчанию — все модели по кругу в Pastel
   const asm = product.assortment;
@@ -70,6 +72,21 @@ export function ProductView({ product, children }: { product: Product; children?
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [shot, setShot] = useState<string | null>(null);
+  // выбрали цвет — сразу показываем рендер в цветах, даже если открыто фото (заказчик, 28.11: Muffin L/XL)
+  const pickColor = (zone: string, c: string) => {
+    setZoneColors((prev) => ({ ...prev, [zone]: c }));
+    setShot(null);
+  };
+  // телефон: когда главная картинка ушла за экран, показываем её маленькую копию внизу
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const [mediaOut, setMediaOut] = useState(false);
+  useEffect(() => {
+    const el = mediaRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setMediaOut(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const option = product.options?.find((o) => o.id === optionId);
   const variant = product.variants?.find((v) => v.id === variantId);
@@ -142,43 +159,65 @@ export function ProductView({ product, children }: { product: Product; children?
     setTimeout(() => setAdded(false), 1800);
   };
 
-  return (
-    <div className="product">
-      <div className="product__media">
-        <Shape shape={isPhoto ? "arch" : "arch-scallop"} outline="var(--blue-400)" bg="var(--blue-100)" stroke={6} ratio="4 / 5" className={isPhoto ? "" : "bg-stripes-blue"}>
-          {preset && !shot ? (
-            <StandView
-              label={product.name}
-              className="product__stand"
-              base={preset.base}
-              inserts={inserts}
-              // слоты сверху вниз ← подиумы сборки снизу вверх (зоны p1…pN)
-              slots={slotsFromPicked(preset.podiums, marketBases.find((b) => b.id === preset.base)!.levels)}
-              colors={{
-                legs: colorOf("legs"),
-                slots: slotsFromPicked(preset.podiums.map((_, i) => `p${i + 1}`), marketBases.find((b) => b.id === preset.base)!.levels).map((z) => (z ? colorOf(z) : colorOf("legs"))),
-                // Париж: впадина под логотип — цвет ножек; сам логотип вклеивается отдельно
-                logo: preset.base === "paris" ? colorOf("legs") : null,
-                diadem: hasDiadem ? { l: colorOf("diadem-l"), r: colorOf("diadem-r") } : null,
-                crown: preset.crown ? { post: colorOf("crown"), cap1: colorOf("crown-cap1"), cap2: colorOf("crown-cap2") } : null,
-              }}
-            />
-          ) : layered ? (
-            <span className="layered" role="img" aria-label={product.name}>
-              {layerZones.map((z, i) => (
-                <Tinted key={z.id} base={layerSrc(z)!} color={colorById(colorOf(z.sameAs ?? z.id)).hex} className={i ? "layered__top" : ""} />
+  // главная картинка; на телефоне её уменьшенная копия висит внизу, пока выбираешь цвета (заказчик, 27.11)
+  const media = (
+    <Shape shape={isPhoto ? "arch" : "arch-scallop"} outline="var(--blue-400)" bg="var(--blue-100)" stroke={6} ratio="4 / 5" className={isPhoto ? "" : "bg-stripes-blue"}>
+      {preset && !shot ? (
+        <StandView
+          label={product.name}
+          className="product__stand"
+          base={preset.base}
+          inserts={inserts}
+          // слоты сверху вниз ← подиумы сборки снизу вверх (зоны p1…pN)
+          slots={slotsFromPicked(preset.podiums, marketBases.find((b) => b.id === preset.base)!.levels)}
+          colors={{
+            legs: colorOf("legs"),
+            slots: slotsFromPicked(preset.podiums.map((_, i) => `p${i + 1}`), marketBases.find((b) => b.id === preset.base)!.levels).map((z) => (z ? colorOf(z) : colorOf("legs"))),
+            // Париж: впадина под логотип — цвет ножек; сам логотип вклеивается отдельно
+            logo: preset.base === "paris" ? colorOf("legs") : null,
+            diadem: hasDiadem ? { l: colorOf("diadem-l"), r: colorOf("diadem-r") } : null,
+            crown: preset.crown ? { post: colorOf("crown"), cap1: colorOf("crown-cap1"), cap2: colorOf("crown-cap2") } : null,
+          }}
+        />
+      ) : diademSolo && !shot ? (
+        (() => {
+          const { layers, box } = diademScene({ podium: colorOf("top"), l: colorOf("diadem-l"), r: colorOf("diadem-r") }, inserts);
+          return (
+            <span className="stand-view product__stand" style={{ aspectRatio: `${box.w} / ${box.h}`, ["--a" as string]: (box.w / box.h).toFixed(3) }} role="img" aria-label={product.name}>
+              {layers.map((l) => (
+                <Tinted
+                  key={l.key}
+                  base={l.src}
+                  color={colorById(l.color).hex}
+                  className="stand-view__part"
+                  style={{ left: `${((l.x - box.x) / box.w) * 100}%`, top: `${((l.y - box.y) / box.h) * 100}%`, width: `${(l.w / box.w) * 100}%` }}
+                />
               ))}
             </span>
-          ) : (
-            <ProductVisual
-              key={mainImage}
-              product={product}
-              image={mainImage}
-              eager
-              className={`product__img ${isPhoto ? "is-photo" : ""}`}
-            />
-          )}
-        </Shape>
+          );
+        })()
+      ) : layered ? (
+        <span className="layered" role="img" aria-label={product.name}>
+          {layerZones.map((z, i) => (
+            <Tinted key={z.id} base={layerSrc(z)!} color={colorById(colorOf(z.sameAs ?? z.id)).hex} className={i ? "layered__top" : ""} />
+          ))}
+        </span>
+      ) : (
+        <ProductVisual
+          key={mainImage}
+          product={product}
+          image={mainImage}
+          eager
+          className={`product__img ${isPhoto ? "is-photo" : ""}`}
+        />
+      )}
+    </Shape>
+  );
+
+  return (
+    <div className="product">
+      <div className="product__media" ref={mediaRef}>
+        {media}
         {thumbs.length > 0 && (
           <div className="thumbs" role="list" aria-label="Фото товара">
             {thumbs.map((src) => (
@@ -190,12 +229,34 @@ export function ProductView({ product, children }: { product: Product; children?
                 onClick={() => setShot(src === product.image || src === RENDER ? null : src)}
                 aria-label={src === RENDER ? "Показать сборку в выбранных цветах" : "Показать фото"}
               >
-                {src === RENDER ? <ProductVisual product={product} className="thumbs__art" /> : <Photo src={src} alt="" />}
+                {/* миниатюра рендера — тоже в выбранных цветах, а не серая (28.11) */}
+                {(src === RENDER || src === product.image) && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z)) ? (
+                  <span className="layered thumbs__art" aria-hidden>
+                    {layerZones.map((z, i) => (
+                      <Tinted key={z.id} base={layerSrc(z)!} color={colorById(colorOf(z.sameAs ?? z.id)).hex} className={i ? "layered__top" : ""} />
+                    ))}
+                  </span>
+                ) : src === RENDER ? (
+                  <ProductVisual product={product} className="thumbs__art" />
+                ) : (
+                  <Photo src={src} alt="" />
+                )}
               </button>
             ))}
           </div>
         )}
       </div>
+
+      {mediaOut && !isPhoto && zones.length > 0 && (
+        <button
+          type="button"
+          className="product__peek"
+          aria-label="Показать картинку товара наверху"
+          onClick={() => mediaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        >
+          {media}
+        </button>
+      )}
 
       <div className="product__info">
         <p className="eyebrow">
@@ -367,7 +428,7 @@ export function ProductView({ product, children }: { product: Product; children?
                             [z.id, "Подставка"],
                             [b, "Шарики"],
                           ].map(([id, label]) => (
-                            <select key={id} value={colorOf(id)} onChange={(e) => setZoneColors((prev) => ({ ...prev, [id]: e.target.value }))} aria-label={`${label}: ${z.label}`}>
+                            <select key={id} value={colorOf(id)} onChange={(e) => pickColor(id, e.target.value)} aria-label={`${label}: ${z.label}`}>
                               {allColors
                                 .filter((c) => !allowed || allowed.includes(c.id))
                                 .map((c) => (
@@ -406,7 +467,7 @@ export function ProductView({ product, children }: { product: Product; children?
                     ) : (
                       <span />
                     )}
-                    <select value={colorOf(z.id)} onChange={(e) => setZoneColors((prev) => ({ ...prev, [z.id]: e.target.value }))}>
+                    <select value={colorOf(z.id)} onChange={(e) => pickColor(z.id, e.target.value)}>
                       {allColors
                         .filter((c) => !allowed || allowed.includes(c.id))
                         .map((c) => (
@@ -424,7 +485,7 @@ export function ProductView({ product, children }: { product: Product; children?
                   key={z.id}
                   only={allowed}
                   value={colorOf(z.id)}
-                  onChange={(c) => setZoneColors((prev) => ({ ...prev, [z.id]: c }))}
+                  onChange={(c) => pickColor(z.id, c)}
                   label={`${zones.length === 1 && z.id === "main" ? "Цвет" : z.label}: ${colorById(colorOf(z.id)).name}`}
                 />
               ))

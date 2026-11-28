@@ -247,6 +247,8 @@ function HomeBuilder() {
   const [mainLeg, setMainLeg] = useState<LegId>("muff");
   const [topLeg, setTopLeg] = useState<LegId | null>("pumpkin");
   const [extra, setExtra] = useState<HomeExtraId | null>(null);
+  // логотип на столешнице (Classic, Cappottina) — заказчик, 28.11
+  const [homeLogo, setHomeLogo] = useState(false);
   const [colors, setColors] = useState<Record<Part, string>>({ podium: "white", leg: "cherry", top: "pumpkin-spice", insert: "white", balls1: "white", balls2: "cherry", spare: "cherry" });
   const [paint, setPaint] = useState<Part>("podium");
   // доп. шарики BonBon (заказчик, 17.11): отдельным набором одного цвета, 6 или 12 шт.
@@ -298,8 +300,10 @@ function HomeBuilder() {
   const E = extra ? homeExtras.find((x) => x.id === extra)! : null;
   const availableExtras = homeExtras.filter((e) => e.forPodium === podium && !e.hidden);
 
+  const withLogo = homeLogo && !!P.logo;
   const lines: [string, number][] = [
     [`Подиум ${P.name} · ${colorById(colors.podium).name}`, P.price],
+    ...(withLogo ? [[`Логотип на столешнице${P.id === "cappottina" ? " (врезной)" : ""} · макет согласуем`, P.logo!] as [string, number]] : []),
     ...(T ? [[`Ярус ${T.name} · ${colorById(colors.top).name}`, T.price] as [string, number]] : []),
     [`Ножка ${L.name} · ${colorById(colors.leg).name}`, L.price],
     ...(E ? [[`${E.name} · ${colorById(colors.insert).name}`, E.price] as [string, number]] : []),
@@ -315,7 +319,7 @@ function HomeBuilder() {
     { id: "podium", title: "Подиум", value: P.name },
     { id: "leg", title: "Ножка", value: `${L.name}, ${L.height} см` },
     { id: "top", title: "Второй ярус", value: T ? T.name : "нет" },
-    { id: "extra", title: "Детали", value: E ? E.name : spareOpt ? `шарики ×${spareOpt.id}` : "нет" },
+    { id: "extra", title: "Детали", value: [E ? E.name : spareOpt ? `шарики ×${spareOpt.id}` : "", withLogo ? "логотип" : ""].filter(Boolean).join(", ") || "нет" },
     { id: "colors", title: "Цвета", value: [colors.podium, colors.leg].map((c) => colorById(c).name).join(" / ") },
   ];
   const order = steps.map((s) => s.id);
@@ -410,6 +414,23 @@ function HomeBuilder() {
             </>
           )}
 
+          {step === "extra" && P.logo && (
+            <div className="cfg-logo">
+              <label className="check">
+                <input type="checkbox" checked={homeLogo} onChange={(e) => setHomeLogo(e.target.checked)} />
+                <span>
+                  Логотип на столешнице{P.id === "cappottina" ? " (врезной)" : ""} — +{formatPrice(P.logo)}
+                </span>
+              </label>
+              {homeLogo && (
+                <p className="muted small logo-note">
+                  Файл логотипа пришлите после оформления в{" "}
+                  <a href={site.telegram} target="_blank" rel="noreferrer">Telegram</a> или{" "}
+                  <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a> с номером заказа. Перед изготовлением согласуем макет. <Link href="/logo">Памятка по логотипу</Link>
+                </p>
+              )}
+            </div>
+          )}
           {step === "extra" &&
             (podium === "bonbon" ? (
               <>
@@ -430,7 +451,7 @@ function HomeBuilder() {
                 </div>
               </>
             ) : availableExtras.length === 0 ? (
-              <p className="muted">Для подиума {P.name} дополнительных деталей нет — переходите к цветам.</p>
+              <p className="muted">Для подиума {P.name} дополнительных деталей нет{P.logo ? "" : " — переходите к цветам"}.</p>
             ) : (
               <div className="cfg-grid">
                 <Card active={extra === null} onClick={() => setExtra(null)} title="Без деталей" price={0} />
@@ -480,13 +501,13 @@ function HomeBuilder() {
           onAdd={() => {
             const main = spareOpt ? lines.slice(0, -1) : lines;
             add({
-              key: `home:${code}`,
+              key: `home:${code}${withLogo ? ":logo" : ""}`,
               name: `Сборка ${name}`,
               price: total - (spareOpt?.price ?? 0),
               details: [...main.map(([n]) => n), `Код сборки: ${code}`],
               image: `/products/podium-${podium}.webp`,
               art: { type: "table", podium, legs: T ? [mainLeg, T.id] : [mainLeg], podiumColor: colors.podium, legColor: colors.leg, extra: extra ?? undefined },
-              ref: { kind: "home", podium, legs: T ? [mainLeg, T.id] : [mainLeg], extra },
+              ref: { kind: "home", podium, legs: T ? [mainLeg, T.id] : [mainLeg], extra, ...(withLogo ? { logo: true } : {}) },
             });
             // доп. шарики — отдельной позицией каталога (цену проверяет сервер)
             if (spareOpt && spareProduct)

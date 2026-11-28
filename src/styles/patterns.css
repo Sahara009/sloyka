@@ -79,6 +79,11 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  /* Safari на iPhone не обрезает маской фото, у которых свой слой отрисовки (анимации, ленивая загрузка) —
+     даём слой самой фигуре, тогда маска режет всё содержимое */
+  isolation: isolate;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .shape__inner > svg,

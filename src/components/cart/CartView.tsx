@@ -7,13 +7,13 @@ import { Photo } from "@/components/ui/Photo";
 import { DEMO, demoQuote } from "@/lib/demo";
 import { applyPromoCode, findPromoCode } from "@/data/promocodes";
 import { contactLabels, handleHint, handleRequired, type ContactVia } from "@/lib/contact";
-import { GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId } from "@/data/settings";
+import { DELIVERY_PAID_ON_RECEIPT, GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId } from "@/data/settings";
 import { formatPrice, site } from "@/lib/format";
 import { useCart } from "./CartProvider";
 
 const deliveryOptions = [
-  { id: "cdek-pvz", label: "СДЭК — пункт выдачи", hint: "Цена по тарифу СДЭК, входит в оплату" },
-  { id: "cdek-courier", label: "СДЭК — курьер до двери", hint: "Цена по тарифу СДЭК, входит в оплату" },
+  { id: "cdek-pvz", label: "СДЭК — пункт выдачи", hint: DELIVERY_PAID_ON_RECEIPT ? "Оплата при получении, по тарифу СДЭК" : "Цена по тарифу СДЭК, входит в оплату" },
+  { id: "cdek-courier", label: "СДЭК — курьер до двери", hint: DELIVERY_PAID_ON_RECEIPT ? "Оплата при получении, по тарифу СДЭК" : "Цена по тарифу СДЭК, входит в оплату" },
   // Ozon и Wildberries отключены (26.11): в оферте доставка только СДЭК. Вернуть — раскомментировать.
   // { id: "ozon-pvz", label: "Ozon — пункт выдачи", hint: "Оплачивается отдельно, оформим в Telegram или Instagram" },
   // { id: "wb-pvz", label: "Wildberries — пункт выдачи", hint: "Оплачивается отдельно, оформим в Telegram или Instagram" },
@@ -178,7 +178,7 @@ export function CartView() {
   const isMarket = delivery === "ozon-pvz" || delivery === "wb-pvz";
   const marketName = delivery === "ozon-pvz" ? "Ozon" : "Wildberries";
   // СДЭК с точной ценой — доставка входит в оплату
-  const deliveryInPay = isCdek && chosen && !chosen.approx && chosen.price !== undefined ? chosen.price : 0;
+  const deliveryInPay = !DELIVERY_PAID_ON_RECEIPT && isCdek && chosen && !chosen.approx && chosen.price !== undefined ? chosen.price : 0;
   const pickList = !!(cdekOn && delivery === "cdek-pvz");
   const pointsShown = (points ?? []).filter((p) => !pointQuery.trim() || `${p.address} ${p.name}`.toLowerCase().includes(pointQuery.trim().toLowerCase())).slice(0, 80);
   const pickedPoint = points?.find((p) => p.code === pointCode);
@@ -523,12 +523,15 @@ export function CartView() {
         {giftOn && (
           <fieldset className="gift-pick">
             <legend>Подарок к заказу — выберите один</legend>
-            {GIFTS.map((g) => (
-              <label key={g.id} className="check">
-                <input type="radio" name="gift" checked={gift === g.id} onChange={() => setGift(g.id)} />
-                <span>{g.label}</span>
-              </label>
-            ))}
+            <div className="gift-pick__list">
+              {GIFTS.map((g) => (
+                <label key={g.id} className={`gift-pick__item${gift === g.id ? " is-active" : ""}`}>
+                  <input type="radio" name="gift" checked={gift === g.id} onChange={() => setGift(g.id)} />
+                  <Photo src={g.photo} alt="" />
+                  <span>{g.label}</span>
+                </label>
+              ))}
+            </div>
             <p className="muted small">Цвета подарка уточним в Telegram или Instagram после заказа.</p>
           </fieldset>
         )}
@@ -545,12 +548,14 @@ export function CartView() {
         )}
         {chosen && (
           <div className="checkout__total checkout__total--sub">
-            <span>Доставка</span>
-            <span>{quoteText(chosen)}</span>
+            <span>{DELIVERY_PAID_ON_RECEIPT && isCdek ? "Доставка — при получении" : "Доставка"}</span>
+            <span>{DELIVERY_PAID_ON_RECEIPT && isCdek ? `≈ ${quoteText(chosen).replace(/^≈\s*/, "")}` : quoteText(chosen)}</span>
           </div>
         )}
         <p className="muted small">
-          {deliveryInPay
+          {DELIVERY_PAID_ON_RECEIPT && isCdek
+            ? "Доставку СДЭК вы оплачиваете при получении — в пункте выдачи или курьеру. Здесь показана ориентировочная цена по тарифу СДЭК."
+            : deliveryInPay
             ? "Доставка СДЭК входит в оплату."
             : isCdek
               ? "Стоимость доставки СДЭК появится, когда вы выберете город."

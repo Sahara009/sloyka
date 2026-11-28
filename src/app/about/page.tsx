@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
-import { Shape } from "@/components/ui/Shape";
 import { Ticker } from "@/components/ui/Ticker";
 
 export const metadata: Metadata = { title: "История бренда", description: "Sloyka — семейный бренд из Санкт-Петербурга: авторские подставки, подиумы, фотореквизит и предметы декора из пластика.", alternates: { canonical: "/about" } };
 
-// Тексты — заказчик, 26.11
+// Тексты — заказчик, 26.11. Вёрстка фото (28.11): без масок-фигур — фото целиком, «полароиды» с лентой, плитки и мозаика
+const lines = [
+  { href: "/catalog?line=podium", src: "/photos/podium-tower.webp", tag: "Podium", title: "Sloyka Podium", text: "Столики для тортов и модульные десертные столики для дома, праздников и фотосессий.", tone: "blue" },
+  { href: "/catalog?line=market", src: "/photos/market-stand.webp", tag: "Market", title: "Sloyka Market", text: "Стенды для маркетов, кофеен и мастеров — с вашим логотипом.", tone: "sage" },
+  { href: "/catalog?line=home", src: "/photos/waffle-desk-raspberry.webp", tag: "Art Decor", title: "Art Decor", text: "Органайзеры-вафли и шкатулки — сладкий декор для дома и рабочего стола.", tone: "blush" },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -26,10 +31,18 @@ export default function AboutPage() {
               Сегодня мы разрабатываем и производим авторские подставки, подиумы, фотореквизит и предметы декора из пластика.
             </p>
           </Reveal>
-          <Reveal effect="drip">
-            <Shape shape="arch" outline="var(--caramel)" bg="var(--cream)" ratio="4 / 5">
-              <Photo src="/photos/fleur-trio.webp" alt="Подиумы Fleur" eager className="cover" />
-            </Shape>
+          {/* коллаж из трёх «полароидов» с малярной лентой */}
+          <Reveal effect="fade" className="about-collage">
+            <figure className="polaroid polaroid--a">
+              <Photo src="/photos/fleur-trio.webp" alt="" eager />
+            </figure>
+            <figure className="polaroid polaroid--b">
+              <Photo src="/photos/scene-pastel.webp" alt="" eager />
+            </figure>
+            <figure className="polaroid polaroid--c">
+              <Photo src="/photos/stands-closeup.webp" alt="" />
+              <figcaption>25 цветов</figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>
@@ -37,44 +50,35 @@ export default function AboutPage() {
       <Ticker items={["сегодня одна сборка", "завтра другая", "детали меняются", "25 цветов"]} tone="blue" />
 
       <section className="section">
-        <div className="container facts">
-          <Reveal className="fact">
-            <Shape shape="scallop" bg="var(--blue-100)">
-              <Photo src="/products/set-fleur-muff.webp" alt="" />
-            </Shape>
-            <h3>Sloyka Podium</h3>
-            <p className="muted">Столики для тортов и модульные десертные столики для дома, праздников и фотосессий.</p>
-          </Reveal>
-          <Reveal className="fact" delay={120}>
-            <Shape shape="clover" bg="var(--sage-100)">
-              <Photo src="/products/stand-paris.webp" alt="" />
-            </Shape>
-            <h3>Sloyka Market</h3>
-            <p className="muted">Стенды для маркетов, кофеен и мастеров — с вашим логотипом.</p>
-          </Reveal>
-          <Reveal className="fact" delay={240}>
-            <Shape shape="quatrefoil" bg="var(--blush-100)">
-              <Photo src="/products/waffle-tall-raspberry.webp" alt="" />
-            </Shape>
-            <h3>Art Decor</h3>
-            <p className="muted">Органайзеры-вафли и шкатулки — сладкий декор для дома и рабочего стола.</p>
-          </Reveal>
+        <div className="container about-lines">
+          {lines.map((l, i) => (
+            <Reveal key={l.href} delay={i * 120}>
+              <Link href={l.href} className={`about-tile about-tile--${l.tone}`}>
+                <span className="about-tile__img">
+                  <Photo src={l.src} alt={l.title} className="cover" />
+                  <span className="about-tile__tag">{l.tag}</span>
+                </span>
+                <span className="about-tile__body">
+                  <b>{l.title}</b>
+                  <span className="muted">{l.text}</span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </section>
 
       <section className="section--tight">
-        <div className="container about-photos">
-          {[
-            { src: "/photos/cake-2000.webp", alt: "Торт на подставке Sloyka", shape: "arch" as const },
-            { src: "/photos/boxes-houses.webp", alt: "Шкатулки-домики", shape: "rounded" as const },
-            { src: "/photos/stands-closeup.webp", alt: "Подставки Sloyka в разных цветах", shape: "arch" as const },
-          ].map((p, i) => (
-            <Reveal key={p.src} effect="drip" delay={i * 140}>
-              <Shape shape={p.shape} ratio="3 / 4" bg="var(--cream)">
-                <Photo src={p.src} alt={p.alt} className="cover" />
-              </Shape>
-            </Reveal>
-          ))}
+        <div className="container about-bento">
+          <Reveal effect="drip" className="about-bento__big">
+            <Photo src="/photos/cake-2000.webp" alt="Торт на подставке Sloyka" className="cover" />
+          </Reveal>
+          <Reveal effect="drip" delay={120}>
+            <Photo src="/photos/boxes-houses.webp" alt="Шкатулки-домики" className="cover" />
+          </Reveal>
+          <Reveal effect="drip" delay={240}>
+            <Photo src="/photos/how-legs.webp" alt="Ножки Sloyka разных форм" className="cover" />
+          </Reveal>
         </div>
       </section>
 

@@ -3,7 +3,7 @@
  * Ключи СДЭК: CDEK_ACCOUNT / CDEK_SECURE из личного кабинета (договор с СДЭК).
  * Для проверки без договора: CDEK_TEST=1 — тестовый контур api.edu.cdek.ru с публичными тестовыми ключами из документации СДЭК.
  * Решение 03.11: пункт выдачи выбирается списком по городу (без карты, ключ Яндекс Карт не нужен) — /v2/deliverypoints.
- * Доставка СДЭК входит в оплату заказа.
+ * Доставку СДЭК оплачивает получатель при получении (settings.DELIVERY_PAID_ON_RECEIPT); на сайте — ориентировочная цена.
  * TODO: сверить коды тарифов с договором заказчика (136 — склад-склад/ПВЗ, 137 — склад-дверь/курьер).
  */
 import { ORIGIN } from "@/data/shipping";
@@ -11,7 +11,7 @@ import type { Packing } from "@/lib/shipping";
 
 export type DeliveryMethod = "cdek-pvz" | "cdek-courier" | "ozon-pvz" | "wb-pvz";
 
-const CDEK_API = process.env.CDEK_TEST === "1" ? "https://api.edu.cdek.ru/v2" : "https://api.cdek.ru/v2";
+export const CDEK_API = process.env.CDEK_TEST === "1" ? "https://api.edu.cdek.ru/v2" : "https://api.cdek.ru/v2";
 export const CDEK_TARIFFS: Record<"cdek-pvz" | "cdek-courier", number> = { "cdek-pvz": 136, "cdek-courier": 137 };
 
 export function cdekConfigured() {

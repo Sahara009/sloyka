@@ -19,13 +19,14 @@ import { site } from "@/lib/format";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/* Направления на главной: фото, фигура и фон-узор у каждого свои. Wish добавим, когда появятся товары */
-const lines: { id: Line; text: string; image: string; shape: ShapeName; outline: string; bg: string; pattern: string }[] = [
+/* Направления на главной: фото (27.11 — настоящие фото вместо мутных вырезок), фигура и фон-узор у каждого свои. Wish добавим, когда появятся товары */
+const lines: { id: Line; text: string; image: string; shape: ShapeName; outline: string; bg: string; pattern: string; ratio?: string }[] = [
   {
     id: "podium",
     text: "Столики для тортов Muffin и Marble, дизайнерские Milano и Rossi, модульные столики-конструкторы, подиумы Penny.",
-    image: "/products/set-cappottina-pumpkin-muff.webp",
+    image: "/photos/podium-tower.webp", // 28.11: три яруса с логотипами
     shape: "scallop",
+    ratio: "3 / 4",
     outline: "var(--blue-400)",
     bg: "var(--milk)",
     pattern: "bg-gingham",
@@ -33,8 +34,9 @@ const lines: { id: Line; text: string; image: string; shape: ShapeName; outline:
   {
     id: "market",
     text: "Стойки из базы и подиумов, конструктор стоек, вывески, тейблтенты и колесо фортуны для маркетов и витрин.",
-    image: "/products/stand-babylon-crown.webp",
+    image: "/photos/market-stand.webp", // 28.11: стойка с маркизой целиком — фигура повыше
     shape: "arch-scallop",
+    ratio: "3 / 4",
     outline: "var(--sage-400)",
     bg: "var(--milk)",
     pattern: "bg-stripes-sage",
@@ -42,7 +44,7 @@ const lines: { id: Line; text: string; image: string; shape: ShapeName; outline:
   {
     id: "home",
     text: "Вафельная коллекция: органайзеры с подтёками глазури, шкатулки и домашний декор.",
-    image: "/products/waffle-tall-raspberry.webp",
+    image: "/photos/waffle-desk-raspberry.webp",
     shape: "cloud",
     outline: "var(--bordeaux-300)",
     bg: "var(--milk)",
@@ -228,7 +230,7 @@ export default async function HomePage() {
                       Смотреть <ArrowIcon />
                     </span>
                   </div>
-                  <Shape shape={l.shape} outline={l.outline} bg={l.bg} className="line-card__art">
+                  <Shape shape={l.shape} outline={l.outline} bg={l.bg} ratio={l.ratio} className="line-card__art">
                     <Photo src={l.image} alt={lineTitles[l.id]} className={l.image.startsWith("/photos/") ? "cover" : undefined} />
                   </Shape>
                 </Link>
@@ -250,15 +252,16 @@ export default async function HomePage() {
             </Reveal>
             <div className="how__steps">
               {[
-                { src: "/products/podium-fleur.webp", t: "1. Столешница", d: "Bonbon, Fleur или Cappottina" },
-                { src: "/products/leg-muff.webp", t: "2. Ножка", d: "от 8 до 14 см, можно в два яруса" },
-                { src: "/products/insert-flower.webp", t: "3. Допы", d: "вкладыши Fleur и шарики BonBon" },
+                // 28.11: живые фото вместо старых вырезок
+                { src: "/photos/how-top.webp", pos: "50% 55%", t: "1. Столешница", d: "Bonbon, Fleur или Cappottina" },
+                { src: "/photos/how-legs.webp", pos: "50% 62%", t: "2. Ножка", d: "от 8 до 14 см, можно в два яруса" },
+                { src: "/photos/how-inserts.webp", pos: "50% 45%", t: "3. Допы", d: "вкладыши Fleur и шарики BonBon" },
               ].map((s, i) => (
                 <Reveal key={s.t} effect="scale" delay={i * 160} className="how__step-wrap">
                   {i > 0 && <span className="how__plus">+</span>}
                   <div className="how__step">
                     <Shape shape="clover" bg="var(--milk)">
-                      <Photo src={s.src} alt="" />
+                      <Photo src={s.src} alt="" className="cover" style={{ objectPosition: s.pos }} />
                     </Shape>
                     <p>
                       <b>{s.t}</b>
@@ -283,7 +286,7 @@ export default async function HomePage() {
       <section className="section">
         <div className="container">
           <Reveal effect="drip" className="scene">
-            <Photo src="/photos/scene-table.webp" alt="Десертные столики Sloyka Podium на деревянном столе" className="scene__img" />
+            <Photo src="/photos/scene-pastel.webp" alt="Столики Sloyka Podium в пастельных цветах с логотипом и мини-подиумы" className="scene__img" />
             <div className="scene__card">
               <p className="eyebrow">Sloyka Podium</p>
               <p className="scene__title">

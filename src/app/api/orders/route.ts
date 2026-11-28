@@ -10,11 +10,11 @@ import { PriceError, unitPrice } from "@/lib/pricing";
 import { getProduct } from "@/lib/server/catalog";
 import { db, hasDb } from "@/lib/server/db";
 import { applyPromoCode } from "@/data/promocodes";
-import { GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId } from "@/data/settings";
+import { GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId, DELIVERY_PAID_ON_RECEIPT, cdekReceiverPrice, cdekRecipientDelivery } from "@/data/settings";
 
 const refSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("product"), slug: z.string(), option: z.string().optional(), logo: z.boolean().optional() }),
-  z.object({ kind: z.literal("home"), podium: z.string(), legs: z.array(z.string()).min(1).max(2), extra: z.string().nullable().optional() }),
+  z.object({ kind: z.literal("home"), podium: z.string(), legs: z.array(z.string()).min(1).max(2), extra: z.string().nullable().optional(), logo: z.boolean().optional() }),
   z.object({ kind: z.literal("market"), base: z.string(), podiums: z.array(z.string()).max(8), crown: z.boolean() }),
 ]);
 
@@ -152,6 +152,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Укажите телефон, к которому привязано приложение Ozon / Wildberries" }, { status: 400 });
     deliveryAddress = `${deliveryAddress} · телефон в приложении: ${body.delivery.marketplacePhone} · доставку оформить в Telegram/Instagram, оплачивается отдельно`;
   }
+  // доставку оплачивает получатель в СДЭК — в платёж и сумму заказа не входит, цену пишем в адрес для справки
+  if (DELIVERY_PAID_ON_RECEIPT && deliveryPrice) {
+    deliveryAddress = `${deliveryAddress} · доставку оплачивает получатель: тариф ${deliveryPrice} ₽, в СДЭК «за доставку» ${cdekRecipientDelivery(deliveryPrice, packing.boxes.length)} ₽ + галка «за комиссию банка», с получателя ≈ ${cdekReceiverPrice(deliveryPrice, packing.boxes.length)} ₽`;
+    deliveryPrice = undefined;
+  }
   const toPay = amount + (deliveryPrice ?? 0);
 
   let orderId: string | undefined;
@@ -170,6 +175,7 @@ export async function POST(req: Request) {
         deliveryQuote: body.delivery.quote,
         deliveryPrice,
         deliveryPoint: body.delivery.pointCode,
+        cdekCityCode: isCdek ? body.delivery.cityCode : undefined,
         packing: packing.boxes.map((b) => ({ box: b.box.id, weight: b.weight })),
         weight: packing.weight,
         comment: [body.comment, promo.discount ? `Промокод ${body.promoCode}: −${promo.discount} ₽` : "", giftLine].filter(Boolean).join("\n") || undefined,

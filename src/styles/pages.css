@@ -361,10 +361,49 @@
 }
 
 .about-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; margin: 24px 0 48px; }
-.about-hero .shape { max-width: 420px; justify-self: center; }
+/* 28.11: «История бренда» — фото без масок-фигур */
+.about-collage { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1 / 1.05; justify-self: center; }
+.polaroid {
+  position: absolute; margin: 0; padding: 10px 10px 34px; background: var(--paper); border-radius: 6px;
+  box-shadow: 0 18px 36px -22px rgba(74, 46, 34, .55), 0 2px 6px rgba(74, 46, 34, .08);
+}
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: var(--ff-script, var(--ff-heading)); font-size: 18px; color: var(--choc-700); }
+/* малярная лента сверху */
+.polaroid::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-4deg);
+  background: rgba(236, 210, 174, .78); box-shadow: 0 1px 2px rgba(74, 46, 34, .12);
+  -webkit-mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
+          mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
+}
+.polaroid--a { width: 54%; left: 0; top: 6%; transform: rotate(-6deg); z-index: 1; }
+.polaroid--b { width: 52%; right: 0; top: 0; transform: rotate(5deg); z-index: 2; }
+.polaroid--b::before { background: rgba(205, 222, 236, .85); transform: translateX(-50%) rotate(3deg); }
+.polaroid--c { width: 46%; left: 26%; bottom: 0; transform: rotate(-1.5deg); z-index: 3; }
+.polaroid--c::before { background: rgba(232, 238, 223, .9); }
+.about-collage .polaroid { transition: transform .35s ease; }
+.about-collage:hover .polaroid--a { transform: rotate(-8deg) translate(-6px, -4px); }
+.about-collage:hover .polaroid--b { transform: rotate(7deg) translate(6px, -4px); }
+
+.about-lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); }
+.about-tile { display: flex; flex-direction: column; height: 100%; padding: 10px; border-radius: calc(var(--radius) + 6px); background: var(--milk); border: 1.5px solid var(--line); color: inherit; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.about-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.about-tile--blue { background: var(--blue-100); }
+.about-tile--sage { background: var(--sage-100); }
+.about-tile--blush { background: var(--blush-100); }
+.about-tile__img { position: relative; display: block; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; }
+.about-tile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.about-tile:hover .about-tile__img img { transform: scale(1.04); }
+.about-tile__tag { position: absolute; left: 12px; top: 12px; padding: 5px 12px; border-radius: 999px; background: var(--paper); font: 700 12px/1.2 var(--ff-body); letter-spacing: .06em; text-transform: uppercase; color: var(--choc); }
+.about-tile__body { display: grid; gap: 6px; padding: 14px 8px 8px; }
+.about-tile__body b { font-family: var(--ff-heading); font-size: 22px; }
+
+.about-bento { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); aspect-ratio: 16 / 10; }
+.about-bento > * { position: relative; border-radius: calc(var(--radius) + 6px); overflow: hidden; border: 1.5px solid var(--line); }
+.about-bento__big { grid-row: span 2; }
+.about-bento img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lead { font-size: 19px; color: var(--choc-700); }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; text-align: center; }
-.fact .shape { max-width: 220px; margin: 0 auto 16px; }
 .about-quote { padding: clamp(56px, 8vw, 100px) 0; text-align: center; }
 .about-quote blockquote {
   max-width: 760px;
@@ -380,6 +419,12 @@
 @media (max-width: 860px) {
   .about-hero,
   .facts { grid-template-columns: 1fr; }
+  .about-collage { max-width: 340px; margin-top: 12px; }
+  .about-tile__img { aspect-ratio: 5 / 6; }
+  .about-lines { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; }
+  .about-bento { aspect-ratio: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .about-bento__big { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
+  .about-bento > :not(.about-bento__big) { aspect-ratio: 3 / 4; }
 }
 
 .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 24px; }
@@ -401,10 +446,18 @@
 .shape__inner > img.cover,
 .shape__inner > img.pcard__photo,
 .shape__inner > img.product__img.is-photo { width: 100% !important; height: 100% !important; object-fit: cover; }
+/* iPhone (Safari): фото внутри фигуры — растягиваем на всю фигуру абсолютом (проценты высоты в grid Safari считает иначе,
+   и фото не доходило до верха арки) */
+.shape__inner > img.cover,
+.shape__inner > img.pcard__photo,
+.shape__inner > img.product__img.is-photo,
+.shape__inner > .crop-photo { position: absolute; inset: 0; width: 100% !important; height: 100% !important; aspect-ratio: auto; }
 .opt__art img { width: 100%; height: 100%; object-fit: contain; }
 .cart__art img { width: 100%; height: 100%; object-fit: contain; }
 .decor-card__art { display: grid; place-items: center; padding: 12px; }
 .decor-card__art img, .decor-card__art svg { width: 100%; height: 100%; object-fit: contain; }
+.decor-card__art--photo { padding: 0; aspect-ratio: 3 / 4; overflow: hidden; }
+.decor-card__art--photo img { object-fit: cover; }
 .decor-grid > .reveal > .decor-card, .lines > .reveal > .line-card { height: 100%; }
 .counter__img { width: 56px; height: 42px; object-fit: contain; flex: none; }
 .counter > div:nth-child(2) { flex: 1; }
@@ -456,22 +509,19 @@
   .how__step-wrap { flex-direction: column; align-items: center; }
 }
 
-.scene { position: relative; border-radius: calc(var(--radius) + 8px); overflow: hidden; border: 1.5px solid var(--line); }
-.scene__img { display: block; width: 100%; height: auto; aspect-ratio: 1179 / 490; object-fit: cover; }
+/* 28.11: вертикальное фото — на компьютере фото слева, карточка справа; на телефоне фото сверху */
+.scene { position: relative; border-radius: calc(var(--radius) + 8px); overflow: hidden; border: 1.5px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; background: var(--milk); }
+.scene__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
 .scene__card {
-  position: absolute;
-  left: clamp(16px, 4vw, 40px);
-  bottom: clamp(16px, 4vw, 40px);
-  max-width: 400px;
-  padding: 20px 24px;
-  border-radius: var(--radius);
-  background: var(--milk);
-  box-shadow: var(--shadow);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px);
 }
 .scene__title { font-family: var(--ff-heading); font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.1; margin: 4px 0 14px; }
 @media (max-width: 640px) {
-  .scene__img { aspect-ratio: 4 / 3; }
-  .scene__card { position: static; max-width: none; border-radius: 0; box-shadow: none; }
+  .scene { grid-template-columns: minmax(0, 1fr); }
+  .scene__img { aspect-ratio: 1 / 1; }
+  .scene__card { max-width: none; padding: 20px 24px; }
 }
 
 .waffles { margin: clamp(24px, 4vw, 48px) 0; }
@@ -552,11 +602,8 @@
   .logo-strip__viewport { overflow-x: auto; }
 }
 
-.about-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 24px); }
-.about-photos > :nth-child(2) { margin-top: 40px; }
+
 @media (max-width: 640px) {
-  .about-photos { grid-template-columns: 1fr 1fr; }
-  .about-photos > :nth-child(3) { display: none; }
 }
 
 /* ---------- палитра полосками ---------- */
@@ -960,6 +1007,12 @@
 /* подарок к заказу от 10 000 ₽ */
 .gift-pick { border: 1.5px dashed var(--line, #d9cbb8); border-radius: 14px; padding: 12px 14px; margin: 14px 0; display: grid; gap: 6px; }
 .gift-pick legend { font-weight: 700; padding: 0 6px; }
+.gift-pick__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gift-pick__item { position: relative; display: grid; gap: 6px; align-content: start; padding: 6px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; font-size: 13px; line-height: 1.25; background: var(--paper); }
+.gift-pick__item.is-active { border-color: var(--choc); box-shadow: 0 0 0 2px var(--choc) inset; }
+.gift-pick__item input { position: absolute; opacity: 0; pointer-events: none; }
+.gift-pick__item:has(input:focus-visible) { outline: 2px solid var(--blue-400); outline-offset: 2px; }
+.gift-pick__item img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 8px; }
 
 /* где удобнее связаться */
 .contact-pick { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -983,3 +1036,18 @@
 .memo-figs figcaption { font-size: 0.85rem; color: var(--muted, #7a6a62); margin-top: 6px; line-height: 1.3; }
 
 .legal p { white-space: pre-line; }
+
+/* телефон: маленькая копия картинки товара внизу экрана, пока листаешь цвета (27.11) */
+.product__peek { display: none; }
+@media (max-width: 860px) {
+  .product__peek {
+    display: block; position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
+    width: 112px; padding: 6px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--paper);
+    box-shadow: 0 10px 28px rgba(43, 27, 20, .22); cursor: pointer; animation: fade-in .2s;
+  }
+  .product__peek .shape { pointer-events: none; }
+}
+
+/* конструктор столиков: логотип на столешнице (28.11) */
+.cfg-logo { margin: 0 0 16px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 14px; }
+.cfg-logo .logo-note { margin: 8px 0 0; }

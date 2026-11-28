@@ -6,14 +6,42 @@
 export const MIN_ORDER_TOTAL = 300;
 
 /*
+ * Доставку СДЭК оплачивает получатель при получении (заказчик, 27.11): через ЮKassa идёт только товар,
+ * чтобы доставка не считалась доходом самозанятого и с неё не бралась комиссия.
+ * На сайте показываем ориентировочную цену по тарифу СДЭК. false — доставка снова входит в оплату.
+ */
+export const DELIVERY_PAID_ON_RECEIPT = true;
+
+/*
+ * Сколько заплатит получатель в СДЭК (заказчик, 27.11, по кабинету: договор «Интернет-магазин», оплата с получателя за доставку):
+ * тариф 360 ₽ → +НДС 7% = 385,20 → +15 ₽ за каждую коробку (наклейку печатают на ПВЗ) → галка «за комиссию банка» 5%:
+ * сумма делится на 0,95. Без наклейки: 385,20 / 0,95 = 405,47 ₽ — как в кабинете. Страховку (объявленную стоимость) не считаем.
+ */
+export const CDEK_FEES = { vat: 0.07, perBox: 15, bankFee: 0.05 };
+/** Сколько указывать в СДЭК «за доставку» с получателя (без комиссии банка) */
+export function cdekRecipientDelivery(tariff: number, boxes = 1) {
+  return Math.round((tariff * (1 + CDEK_FEES.vat) + CDEK_FEES.perBox * Math.max(1, boxes)) * 100) / 100;
+}
+/** Итог для покупателя при получении: доставка + комиссия банка 5% */
+export function cdekReceiverPrice(tariff: number, boxes = 1) {
+  return Math.ceil(cdekRecipientDelivery(tariff, boxes) / (1 - CDEK_FEES.bankFee));
+}
+
+/*
+ * Объявленная стоимость товаров в отправлении СДЭК (страховка). false — 0 ₽, как сейчас в кабинете заказчика (27.11);
+ * true — цена товаров из заказа (СДЭК возьмёт сбор за объявленную стоимость с отправителя).
+ */
+export const CDEK_DECLARE_VALUE = false;
+
+/*
  * Подарок к заказу (заказчик, 11.11): от 10 000 ₽ за товары (после промокода) — один подарок на выбор.
  * Акция не афишируется: блок выбора появляется только в корзине, когда сумма набрана.
- * Цвета и формы подарка уточняем с покупателем в личке.
+ * Цвета и формы подарка уточняем с покупателем в личке. Фото — чтобы было понятно, что это (27.11).
  */
 export const GIFT_THRESHOLD = 10000;
 export const GIFTS = [
-  { id: "minies3", label: "Набор Minies — 3 любых" },
-  { id: "penny18", label: "Penny 18 см" },
-  { id: "cachette2", label: "2 шкатулки Cachette" },
+  { id: "minies3", label: "Набор Minies — 3 любых", photo: "/photos/minies-set-2.webp" },
+  { id: "penny18", label: "Penny 18 см", photo: "/photos/penny-one-1.webp" },
+  { id: "cachette2", label: "2 шкатулки Cachette", photo: "/photos/cachette-set-pastel.webp" },
 ] as const;
 export type GiftId = (typeof GIFTS)[number]["id"];

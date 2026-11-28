@@ -41,13 +41,37 @@
 .admin-login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
 .admin-login__card { width: min(380px, 100%); padding: 32px; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); display: grid; gap: 14px; }
 .admin-login__card h1 { font-size: 26px; margin: 0; }
+.admin-login__methods { display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-login__methods .chip { margin: 0; cursor: pointer; }
+.admin-qr { width: 220px; max-width: 100%; margin: 8px 0; }
+.admin-qr svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.admin-codes { background: #fff8e6; }
+.admin-codes ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.admin-codes code { font-size: 16px; letter-spacing: .04em; }
+.admin-devices { list-style: none; padding: 0; margin: 10px 0 14px; display: grid; gap: 10px; }
+.admin-devices li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.admin-devices li .pill { margin-left: 8px; }
 @media (max-width: 860px) {
-  .admin { grid-template-columns: 1fr; }
-  .admin__side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .admin__side nav { grid-auto-flow: column; }
-  .admin__status { margin-top: 0; }
-  .admin-grid { grid-template-columns: 1fr; }
-  .admin-table { display: block; overflow-x: auto; }
+  /* телефон: ничего не должно вылезать за экран (minmax(0, 1fr) — иначе длинные строки раздувают колонку) */
+  .admin { grid-template-columns: minmax(0, 1fr); }
+  .admin__side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; }
+  .admin__logo { width: 92px; }
+  .admin__side nav { order: 5; flex-basis: 100%; display: flex; gap: 4px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+  .admin__side nav a { flex: none; padding: 7px 12px; font-size: 15px; background: var(--paper); }
+  .admin__status { margin-top: 0; font-size: 11px; }
+  .admin__main { padding: 18px 14px 40px; overflow-wrap: anywhere; }
+  .admin__main h1 { font-size: 24px; gap: 8px; }
+  .admin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .admin-card { padding: 12px 14px; }
+  .admin-card b { font-size: 22px; }
+  .admin-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-box { padding: 14px; }
+  .admin-total { text-align: left; }
+  .admin-table { display: block; overflow-x: auto; white-space: nowrap; font-size: 13px; }
+  .admin-table td, .admin-table th { padding: 8px 10px; }
+  .admin-box .admin-table { display: table; white-space: normal; }
+  .admin-inline select, .admin-form select, .admin-form input, .admin__main input { max-width: 100%; min-width: 0; }
+  .admin-inline select { width: 100%; }
 }
 .admin-ok { color: #2f6b3a; font-size: 14px; }
 .admin-refund { margin-top: 8px; border: 1px dashed var(--line, #d9cfc0); border-radius: 12px; padding: 10px 14px; }

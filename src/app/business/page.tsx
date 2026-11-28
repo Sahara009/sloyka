@@ -105,9 +105,16 @@ export default async function BusinessPage() {
             {decor.map((p, i) => (
               <Reveal key={p.slug} delay={i * 80}>
               <Link href={`/catalog/${p.slug}`} className="decor-card">
-                <div className="decor-card__art">
-                  <ProductVisual product={p} />
-                </div>
+                {/* фото целиком, без вырезки (27.11): старые вырезанные картинки были мутными */}
+                {p.cover ? (
+                  <div className="decor-card__art decor-card__art--photo">
+                    <Photo src={p.cover} alt={p.name} />
+                  </div>
+                ) : (
+                  <div className="decor-card__art">
+                    <ProductVisual product={p} />
+                  </div>
+                )}
                 <div>
                   <h3>{p.name}</h3>
                   <p className="muted small">{p.short}</p>

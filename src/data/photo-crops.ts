@@ -93,6 +93,7 @@ export const photoCrops: Record<string, [number, number, number]> = {
   "/photos/mk-amphitheatre.webp": [0.002, 0.194, 0.998],
   "/photos/mk-babylon.webp": [0.0, 0.147, 1.0],
   "/photos/mk-boutique-jewelry.webp": [0.0, 0.083, 1.0],
+  "/photos/mk-diadem-front.webp": [0.013, 0.23, 0.982],
   "/photos/mk-cascade-1.webp": [0.0, 0.266, 1.0],
   "/photos/mk-cascade-2.webp": [0.0, 0.197, 1.0],
   "/photos/mk-cascade-3.webp": [0.0, 0.16, 1.0],

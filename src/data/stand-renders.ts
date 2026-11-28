@@ -171,3 +171,19 @@ export function standScene({ base, slots, colors, inserts }: StandSceneInput) {
   };
   return { layers: out, box: { x: box.x, y: box.y, w: box.r - box.x, h: box.b - box.y } };
 }
+
+/** Подиум Диадема отдельно (страница товара): подиум и две вставки, каждая в своём цвете (заказчик, 11.11) */
+export function diademScene(colors: { podium: string; l: string; r: string }, inserts: { l: DiademInsert; r: DiademInsert }) {
+  const layers: StandLayer[] = [
+    ["s", "podium-diadem", colors.podium],
+    ["l", `diadem-${inserts.l}-l`, colors.l],
+    ["r", `diadem-${inserts.r}-r`, colors.r],
+  ].map(([key, name, color]) => {
+    const [x, y, w, h] = srParts[name];
+    return { key, src: srSrc(name), color, x, y, w, h };
+  });
+  const bx = Math.min(...layers.map((l) => l.x));
+  const by = Math.min(...layers.map((l) => l.y));
+  const box = { x: bx, y: by, w: Math.max(...layers.map((l) => l.x + l.w)) - bx, h: Math.max(...layers.map((l) => l.y + l.h)) - by };
+  return { layers, box };
+}

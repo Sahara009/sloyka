@@ -4,15 +4,16 @@ import { notFound } from "next/navigation";
 import { db, hasDb } from "@/lib/server/db";
 import { formatPrice } from "@/lib/format";
 import { boxes as boxList } from "@/data/shipping";
-import { refundOrder, updateOrder, updateOrderPacking } from "../../../actions";
+import { cdekShipmentAction, refundOrder, updateOrder, updateOrderPacking } from "../../../actions";
+import { cdekConfigured } from "@/lib/integrations/delivery";
 import { dateFmt, deliveryLabels, paymentLabels, statusLabels } from "../../../labels";
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ refund?: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ refund?: string; cdek?: string }> };
 
 export default async function AdminOrder({ params, searchParams }: Props) {
   if (!hasDb) notFound();
   const { id } = await params;
-  const { refund: refundMsg } = await searchParams;
+  const { refund: refundMsg, cdek: cdekMsg } = await searchParams;
   const order = await db().order.findUnique({ where: { id }, include: { items: true } });
   if (!order) notFound();
   const total = order.amount + (order.deliveryPrice ?? 0);
@@ -140,6 +141,58 @@ export default async function AdminOrder({ params, searchParams }: Props) {
             ))}
             <button className="btn btn--sm">Сохранить</button>
           </form>
+          {order.deliveryMethod.startsWith("cdek-") && cdekConfigured() && (
+            <div id="cdek">
+              <h2>Отправление СДЭК</h2>
+              {cdekMsg && <p className={cdekMsg.startsWith("Ошибка") || cdekMsg.startsWith("СДЭК не") ? "error" : "admin-ok"}>{cdekMsg}</p>}
+              <p>
+                {order.cdekUuid
+                  ? order.cdekState === "INVALID"
+                    ? "СДЭК не принял заказ"
+                    : order.trackNumber && order.cdekState === "SUCCESSFUL"
+                      ? `Создано, номер СДЭК ${order.trackNumber}`
+                      : "Отправлено в СДЭК, ждём номер"
+                  : order.cdekState === "CANCELLED"
+                    ? "Отправление отменено"
+                    : "Ещё не создано"}
+                {order.cdekError && <span className="error small"><br />{order.cdekError}</span>}
+              </p>
+              <p className="muted small">
+                Создаётся с оплатой доставки получателем по коробкам выше. Поменяли коробку после создания — отмените и создайте заново.
+                Посылку сдать в пункт СДЭК, наклейку печатают там.
+              </p>
+              <div className="admin-inline">
+                {!order.cdekUuid && order.paymentStatus === "succeeded" && (
+                  <form action={cdekShipmentAction}>
+                    <input type="hidden" name="id" value={order.id} />
+                    <input type="hidden" name="op" value="create" />
+                    <button className="btn btn--sm">{order.cdekTries > 0 ? "Создать заново" : "Создать в СДЭК"}</button>
+                  </form>
+                )}
+                {order.cdekUuid && (
+                  <form action={cdekShipmentAction}>
+                    <input type="hidden" name="id" value={order.id} />
+                    <input type="hidden" name="op" value="refresh" />
+                    <button className="btn btn--sm btn--ghost">Обновить статус</button>
+                  </form>
+                )}
+              </div>
+              {order.cdekUuid && (
+                <details className="admin-refund">
+                  <summary>Отменить отправление</summary>
+                  <form action={cdekShipmentAction} className="admin-form">
+                    <input type="hidden" name="id" value={order.id} />
+                    <input type="hidden" name="op" value="cancel" />
+                    <label className="check">
+                      <input type="checkbox" name="confirm" required />
+                      <span>Отменить заказ в СДЭК (только пока посылку не сдали в пункт)</span>
+                    </label>
+                    <button className="btn btn--sm">Отменить в СДЭК</button>
+                  </form>
+                </details>
+              )}
+            </div>
+          )}
           {order.comment && (
             <>
               <h2>Комментарий</h2>
