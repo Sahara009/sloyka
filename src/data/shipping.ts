@@ -108,6 +108,10 @@ export const productWeights: Record<string, number> = {
   ...sizes("rossi", [16, 24], [271, 688]),
   ...sizes("podium-rossi", [16, 24], [103, 265]),
   ...sizes("modular", [16, 22], [175, 368]),
+  // топпер цифра-безе: 5,5 см — 4–7 г, 3 см — 1–2 г; заказчик (29.11) просил средние: 6 и 2 г
+  ...sizes("topper-number", ["6", "35"], [6, 2]),
+  // топпер-леденец: большой Ø 5 см — 6–7 г, маленький Ø 3 см — 3–4 г (заказчик, 29.11), берём верхнюю границу
+  ...sizes("topper-lollipop", ["big", "small"], [7, 4]),
   "modular-plus": 443,
   "podium-i": 372,
   "podium-i-stand": 618,
@@ -152,6 +156,9 @@ export const productWeights: Record<string, number> = {
 };
 
 /** Шкатулка Cachette в упаковке: 6 × 6 × 7 см + крышка до 3 см, + 1 см по сторонам (вес — пока примерно) */
+// топпер цифра-безе: высота с палочкой 13,5 см (большая) / 7,5 см (маленькая), считаем по большой
+productPhysics["topper-number"] = { length: 14, width: 6, height: 1.5, weight: 6 };
+productPhysics["topper-lollipop"] = { length: 14, width: 6, height: 1.5, weight: 7 }; // высота с палочкой 13,5 / 8 см
 Object.assign(productPhysics, Object.fromEntries(["baguette", "cafe", "columns", "circus"].map((id) => [`cachette-${id}`, { length: 7, width: 7, height: 11, weight: 120 }])));
 export const kindPhysics: Record<string, Physics> = {
   set: { length: 24.5, width: 24.5, height: 18, weight: 900 },

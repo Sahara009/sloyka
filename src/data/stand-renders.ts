@@ -187,3 +187,11 @@ export function diademScene(colors: { podium: string; l: string; r: string }, in
   const box = { x: bx, y: by, w: Math.max(...layers.map((l) => l.x + l.w)) - bx, h: Math.max(...layers.map((l) => l.y + l.h)) - by };
   return { layers, box };
 }
+
+/** Одиночный подиум Market (страница товара): деталь из рендеров стоек, перекрашенная в выбранный цвет (заказчик, 29.11) */
+export function podiumSoloScene(slug: string, color: string) {
+  const part = srParts[slug];
+  if (!part) return null;
+  const [x, y, w, h] = part;
+  return { layers: [{ key: "p", src: srSrc(slug), color, x, y, w, h }] as StandLayer[], box: { x, y, w, h } };
+}

@@ -14,7 +14,7 @@ import { Tinted } from "@/components/ui/Tinted";
 import { StandView } from "@/components/constructor/StandView";
 import { marketBases } from "@/data/parts";
 import { slotsFromPicked } from "@/data/market-rules";
-import { diademInserts, diademScene, type DiademInsert } from "@/data/stand-renders";
+import { diademInserts, diademScene, podiumSoloScene, type DiademInsert } from "@/data/stand-renders";
 import { formatPrice, site } from "@/lib/format";
 import { SetSlots } from "./SetSlots";
 
@@ -58,6 +58,8 @@ export function ProductView({ product, children }: { product: Product; children?
   // подиум Диадема отдельным товаром: те же вставки и раздельные цвета, что в готовых стойках
   const diademSolo = product.slug === "podium-diadem";
   const hasDiadem = !!preset?.podiums.includes("diadem") || diademSolo;
+  // остальные одиночные подиумы Market — деталь из рендеров стоек в выбранном цвете (заказчик, 29.11)
+  const soloPodium = !diademSolo && product.line === "market" && !!podiumSoloScene(product.slug, "white");
   const insertName = (id: DiademInsert) => diademInserts.find((x) => x.id === id)!.name;
   // набор «собери сам» (шкатулки Cachette): по позиции на шкатулку; по умолчанию — все модели по кругу в Pastel
   const asm = product.assortment;
@@ -179,9 +181,11 @@ export function ProductView({ product, children }: { product: Product; children?
             crown: preset.crown ? { post: colorOf("crown"), cap1: colorOf("crown-cap1"), cap2: colorOf("crown-cap2") } : null,
           }}
         />
-      ) : diademSolo && !shot ? (
+      ) : (diademSolo || soloPodium) && !shot ? (
         (() => {
-          const { layers, box } = diademScene({ podium: colorOf("top"), l: colorOf("diadem-l"), r: colorOf("diadem-r") }, inserts);
+          const { layers, box } = diademSolo
+            ? diademScene({ podium: colorOf("top"), l: colorOf("diadem-l"), r: colorOf("diadem-r") }, inserts)
+            : podiumSoloScene(product.slug, colorOf(zones[0]?.id ?? "main"))!;
           return (
             <span className="stand-view product__stand" style={{ aspectRatio: `${box.w} / ${box.h}`, ["--a" as string]: (box.w / box.h).toFixed(3) }} role="img" aria-label={product.name}>
               {layers.map((l) => (
