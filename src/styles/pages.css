@@ -1051,3 +1051,7 @@
 /* конструктор столиков: логотип на столешнице (28.11) */
 .cfg-logo { margin: 0 0 16px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 14px; }
 .cfg-logo .logo-note { margin: 8px 0 0; }
+
+/* конструкторы: сброс сборки (30.11) */
+.cfg__reset { align-self: flex-end; margin: 8px 14px 0; padding: 4px 2px; border: 0; background: none; font: 600 14px/1.2 var(--ff-body); color: var(--choc-700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cfg__reset:hover { color: var(--caramel); }

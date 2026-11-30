@@ -59,8 +59,9 @@ export function Constructor() {
 
 /* ---------------- общие кусочки ---------------- */
 
-function Steps({ steps, active, onChange }: { steps: { id: string; title: string; value?: string }[]; active: string; onChange: (id: string) => void }) {
+function Steps({ steps, active, onChange, onReset }: { steps: { id: string; title: string; value?: string }[]; active: string; onChange: (id: string) => void; onReset?: () => void }) {
   return (
+    <>
     <ol className="cfg__steps">
       {steps.map((s, i) => (
         <li key={s.id}>
@@ -74,6 +75,13 @@ function Steps({ steps, active, onChange }: { steps: { id: string; title: string
         </li>
       ))}
     </ol>
+    {onReset && (
+      // сброс сборки к «нулевой» (заказчик, 30.11)
+      <button type="button" className="cfg__reset" onClick={onReset}>
+        ↺ Сбросить сборку
+      </button>
+    )}
+    </>
   );
 }
 
@@ -243,13 +251,15 @@ const colorFromCode = (s: string) => allColors[parseInt(s, 36)]?.id;
 function HomeBuilder() {
   const { add } = useCart();
   const [step, setStep] = useState("podium");
-  const [podium, setPodium] = useState<PodiumId>("fleur");
-  const [mainLeg, setMainLeg] = useState<LegId>("muff");
-  const [topLeg, setTopLeg] = useState<LegId | null>("pumpkin");
+  // «нулевая» сборка при входе (заказчик, 30.11): BonBon + Souffle, без второго яруса
+  const [podium, setPodium] = useState<PodiumId>("bonbon");
+  const [mainLeg, setMainLeg] = useState<LegId>("souffle");
+  const [topLeg, setTopLeg] = useState<LegId | null>(null);
   const [extra, setExtra] = useState<HomeExtraId | null>(null);
   // логотип на столешнице (Classic, Cappottina) — заказчик, 28.11
   const [homeLogo, setHomeLogo] = useState(false);
-  const [colors, setColors] = useState<Record<Part, string>>({ podium: "white", leg: "cherry", top: "pumpkin-spice", insert: "white", balls1: "white", balls2: "cherry", spare: "cherry" });
+  const HOME_COLORS: Record<Part, string> = { podium: "white", leg: "cherry", top: "pumpkin-spice", insert: "white", balls1: "white", balls2: "cherry", spare: "cherry" };
+  const [colors, setColors] = useState<Record<Part, string>>(HOME_COLORS);
   const [paint, setPaint] = useState<Part>("podium");
   // доп. шарики BonBon (заказчик, 17.11): отдельным набором одного цвета, 6 или 12 шт.
   const [spare, setSpare] = useState<"6" | "12" | null>(null);
@@ -371,7 +381,23 @@ function HomeBuilder() {
       </div>
 
       <div className="cfg__panel">
-        <Steps steps={steps} active={step} onChange={setStep} />
+        <Steps
+          steps={steps}
+          active={step}
+          onChange={setStep}
+          onReset={() => {
+            setPodium("bonbon");
+            setMainLeg("souffle");
+            setTopLeg(null);
+            setExtra(null);
+            setHomeLogo(false);
+            setSpare(null);
+            setColors(HOME_COLORS);
+            setPaint("podium");
+            setStep("podium");
+            window.history.replaceState(null, "", window.location.pathname);
+          }}
+        />
 
         <div className="cfg__body">
           {step === "podium" && (
@@ -535,7 +561,8 @@ function MarketBuilder() {
   const [step, setStep] = useState("base");
   const [baseId, setBaseId] = useState(marketBases[0].id);
   // ярусы сверху вниз (заказчик, 04.11): [верхний ярус, …, ярус 1, приставной]; null — пусто
-  const [slots, setSlots] = useState<(string | null)[]>(["marseille-25", "marseille-25", null]);
+  // «нулевая» сборка при входе (заказчик, 30.11): только ножки, без подиумов
+  const [slots, setSlots] = useState<(string | null)[]>(() => Array(marketBases[0].levels + 1).fill(null));
   const [slotColors, setSlotColors] = useState<string[]>(() => Array(4).fill("raspberry-yogurt"));
   const [active, setActive] = useState(0);
   // верх стойки: корона или диадема — либо одно, либо другое
@@ -685,13 +712,32 @@ function MarketBuilder() {
               }}
             />
           </div>
-          <span className="cfg__height">{picked.length} подиума</span>
+          <span className="cfg__height">{picked.length ? `${picked.length} ${picked.length === 1 ? "подиум" : picked.length < 5 ? "подиума" : "подиумов"}` : "без подиумов"}</span>
         </div>
         <p className="cfg__name">Стенд {base.name}</p>
       </div>
 
       <div className="cfg__panel">
-        <Steps steps={steps} active={step} onChange={setStep} />
+        <Steps
+          steps={steps}
+          active={step}
+          onChange={setStep}
+          onReset={() => {
+            // ножки оставляем, всё остальное — с нуля
+            setSlots(Array(levels + 1).fill(null));
+            setTop("none");
+            setActive(0);
+            setSlotColors(Array(4).fill("raspberry-yogurt"));
+            setColor("raspberry-yogurt");
+            setExtraColors({ logo: "white", crown: "raspberry-yogurt", cap1: "raspberry-yogurt", cap2: "white" });
+            setGiftLogo(true);
+            setInserts({ l: "pusety", r: "chains" });
+            setInsColors({ l: null, r: null });
+            setPaint("legs");
+            setStep("base");
+            window.history.replaceState(null, "", window.location.pathname + "?line=market");
+          }}
+        />
         <div className="cfg__body">
           {step === "base" && (
             <>
