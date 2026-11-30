@@ -9,6 +9,12 @@
 import { formatPrice, site } from "@/lib/format";
 import { contactLabels, type ContactVia } from "@/lib/contact";
 
+/**
+ * Адрес Telegram API. Если с сервера api.telegram.org недоступен (в РФ бывает), можно указать прокси
+ * в TELEGRAM_API_BASE, например https://<воркер>.workers.dev — он должен пересылать запросы на api.telegram.org.
+ */
+export const telegramApiBase = () => (process.env.TELEGRAM_API_BASE || "https://api.telegram.org").replace(/\/$/, "");
+
 export function telegramConfigured() {
   return Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
 }
@@ -28,10 +34,12 @@ export async function sendTo(chatIds: string[], html: string): Promise<boolean> 
   const ok = await Promise.all(
     chats.map(async (chat_id) => {
       try {
-        const res = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        const res = await fetch(`${telegramApiBase()}/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chat_id, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
+          // не держим заказ и оплату, если Telegram недоступен с сервера (30.11)
+          signal: AbortSignal.timeout(6000),
         });
         if (!res.ok) console.warn("[telegram]", res.status, await res.text());
         return res.ok;

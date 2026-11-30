@@ -13,8 +13,11 @@ if [ -z "$SECRET" ]; then
   systemctl restart sloyka
   sleep 5
 fi
-curl -s "https://api.telegram.org/bot$TOKEN/setWebhook" \
-  --data-urlencode "url=https://sloyka-home.ru/api/telegram/webhook" \
+# если Telegram с сервера недоступен — всё через посредника Cloudflare (TELEGRAM_API_BASE), нажатия кнопок тоже
+BASE=$(grep '^TELEGRAM_API_BASE=' "$ENVF" | cut -d= -f2- || true)
+if [ -n "$BASE" ]; then API="${BASE%/}"; HOOK="${BASE%/}/hook"; else API="https://api.telegram.org"; HOOK="https://sloyka-home.ru/api/telegram/webhook"; fi
+curl -s --max-time 20 "$API/bot$TOKEN/setWebhook" \
+  --data-urlencode "url=$HOOK" \
   --data-urlencode "secret_token=$SECRET" \
   --data-urlencode 'allowed_updates=["callback_query"]'
 echo

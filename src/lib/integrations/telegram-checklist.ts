@@ -6,8 +6,9 @@
  * Состояние хранится в самом сообщении — базе ничего не нужно.
  */
 import { site } from "@/lib/format";
+import { telegramApiBase } from "./telegram";
 
-const TG = () => `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}`;
+const TG = () => `${telegramApiBase()}/bot${process.env.TELEGRAM_BOT_TOKEN}`;
 export const OPEN = "⬜";
 export const DONE = "✅";
 
@@ -81,7 +82,11 @@ export function parseChecklist(text: string) {
 }
 
 export async function tgCall(method: string, body: unknown) {
-  const res = await fetch(`${TG()}/${method}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const res = await fetch(`${TG()}/${method}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(6000) }).catch((e) => {
+    console.warn("[telegram]", method, e instanceof Error ? e.message : e);
+    return null;
+  });
+  if (!res) return false;
   if (!res.ok) console.warn("[telegram]", method, res.status, await res.text().catch(() => ""));
   return res.ok;
 }
