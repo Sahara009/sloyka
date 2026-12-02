@@ -24,6 +24,8 @@ export const boxes: Box[] = [
   { id: "32", name: "32×32×13 — большие столики 28–30 см", length: 32, width: 32, height: 13, maxWeight: 10000 },
   { id: "25", name: "25×25×20 — столики 20–24 см, BonBon, Fleur и прочие заказы", length: 25, width: 25, height: 20, maxWeight: 10000 },
   { id: "30", name: "30×30×20 — столик 25,5 см, Cappottina, большие наборы-солянки", length: 30, width: 30, height: 20, maxWeight: 15000 },
+  // заказчик (01.12): новая коробка под стойки Market — влезают две стойки целиком
+  { id: "40x20", name: "40×20×20 — стойки Market (до двух целиком)", length: 40, width: 20, height: 20, maxWeight: 15000 },
 ];
 
 /**

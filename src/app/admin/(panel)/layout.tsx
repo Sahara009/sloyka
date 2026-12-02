@@ -14,6 +14,7 @@ const nav = [
   { href: "/admin/orders", label: "Заказы" },
   { href: "/admin/requests", label: "Заявки" },
   { href: "/admin/products", label: "Товары" },
+  { href: "/admin/photos", label: "Фото" },
   { href: "/admin/shipping", label: "Доставка" },
   { href: "/admin/colors", label: "Цвета" },
   { href: "/admin/security", label: "Безопасность" },

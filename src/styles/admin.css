@@ -71,6 +71,10 @@
   .admin-table td, .admin-table th { padding: 8px 10px; }
   .admin-box .admin-table { display: table; white-space: normal; }
   .admin-inline select, .admin-form select, .admin-form input, .admin__main input { max-width: 100%; min-width: 0; }
+  /* iPhone: поля мельче 16px Safari при нажатии увеличивает — страница «разъезжается» и не влезает в экран */
+  .admin__main input, .admin__main select, .admin__main textarea, .admin-login input { font-size: 16px; }
+  /* в составе заказа количество и сумма — в одну строку («4 700 ₽», а не столбиком) */
+  .admin-box .admin-table td + td { white-space: nowrap; }
   .admin-inline select { width: 100%; }
 }
 .admin-ok { color: #2f6b3a; font-size: 14px; }
@@ -92,3 +96,48 @@
 .ctune__photo { display: grid; place-items: center; height: 110px; border: 1.5px dashed var(--line); border-radius: 12px; cursor: pointer; overflow: hidden; text-align: center; }
 .ctune__photo img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .ctune__row { grid-template-columns: 1fr; } .ctune__photo { height: 90px; } }
+
+/* ---------- Фото: кадры карточек ---------- */
+.admin-photos { list-style: none; padding: 0; margin: 8px 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.admin-photos a { display: grid; gap: 6px; color: inherit; text-decoration: none; }
+.admin-photos .crop-photo { border-radius: 14px; background: var(--blue-100); }
+.admin-photos a:hover .crop-photo { outline: 3px solid var(--blue-400); }
+.admin-photos__name { font-size: 13px; line-height: 1.3; }
+.admin-photos__tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.admin-photos__tags .pill { font-size: 11px; padding: 2px 8px; }
+
+.frame-ed { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.frame-ed__stage { padding: 12%; background: repeating-conic-gradient(#e9e9ee 0% 25%, #f6f6f9 0% 50%) 0 0 / 20px 20px; border-radius: 14px; overflow: hidden; margin: 10px 0; }
+.frame-ed__img { position: relative; }
+.frame-ed__img > img { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }
+.frame-ed__frame { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(30, 20, 15, 0.5); cursor: move; touch-action: none; }
+.frame-ed__arch { position: absolute; inset: 0; border: 2px dashed rgba(255, 255, 255, 0.85); border-bottom: 0; pointer-events: none; }
+.frame-ed__zoom { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.frame-ed__zoom input { flex: 1; }
+.frame-ed__previews { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+.frame-ed__previews figure { margin: 0; width: 200px; text-align: center; font-size: 13px; }
+.frame-ed__previews figcaption { margin-top: 6px; }
+.frame-ed__sq { display: block; border-radius: 22px; overflow: hidden; }
+@media (max-width: 900px) {
+  .frame-ed { grid-template-columns: minmax(0, 1fr); }
+  .frame-ed__previews figure { width: calc(50% - 8px); }
+}
+
+/* ---------- Доставка: проверка упаковки и вместимость ---------- */
+.pack-check__list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+.pack-check__list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: var(--paper); }
+.pack-check__list b { min-width: 20px; text-align: center; }
+.pack-check__result { display: grid; gap: 10px; margin-top: 14px; }
+.pack-check__box { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); }
+.pack-check__bar { display: block; height: 8px; border-radius: 99px; background: var(--blue-100); overflow: hidden; }
+.pack-check__bar span { display: block; height: 100%; background: var(--blue-400); }
+.cap-tools { margin: 8px 0 12px; }
+.cap-tools input[type="search"] { min-width: 220px; }
+.cap-group { margin-bottom: 10px; }
+.cap-group summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.cap-scroll { overflow-x: auto; }
+.cap-table td:first-child { min-width: 170px; }
+.cap-table th { white-space: nowrap; font-size: 12px; }
+.cap-cell { width: 52px; padding: 4px 6px; text-align: center; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; }
+.cap-cell::placeholder { color: #b9aea6; }
+.cap-cell.is-dirty { border-color: var(--caramel); background: #fff6e8; }

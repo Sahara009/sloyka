@@ -3,7 +3,7 @@ import { effectivePrice, hasPriceFrom, promoActive, type Product } from "@/data/
 import { ProductVisual } from "@/components/art/ProductArt";
 import { Shape, type ShapeName } from "@/components/ui/Shape";
 import { formatPrice } from "@/lib/format";
-import { CropPhoto } from "@/components/ui/Photo";
+import { CropPhoto } from "@/components/ui/CropPhoto";
 
 const shapes: ShapeName[] = ["quatrefoil", "arch-scallop", "clover", "scallop"];
 const tones = [
@@ -18,7 +18,7 @@ const tones = [
 export function ProductCard({ product, index = 0, simple }: { product: Product; index?: number; simple?: boolean }) {
   const tone = tones[index % tones.length];
   const from = hasPriceFrom(product);
-  // фото с фоном — в спокойную арку, чтобы узорная маска его не съедала
+  // фото с фоном — в спокойную арку, чтобы узорная маска его не съедала; кадр тот же, что в каталоге (правится в админке «Фото»)
   const pic = product.cover ?? product.image;
   const isPhoto = !!pic?.startsWith("/photos/");
   return (
@@ -33,7 +33,11 @@ export function ProductCard({ product, index = 0, simple }: { product: Product; 
         </span>
       ) : (
       <Shape shape={isPhoto ? "arch" : shapes[index % shapes.length]} outline={tone.outline} bg={tone.bg} stroke={4}>
-        <ProductVisual product={product} image={pic} className={isPhoto ? "pcard__photo" : "pcard__art"} />
+        {isPhoto && pic ? (
+          <CropPhoto src={pic} alt={product.name} className="pcard__photo" />
+        ) : (
+          <ProductVisual product={product} image={pic} className="pcard__art" />
+        )}
       </Shape>
       )}
       {promoActive(product) ? (

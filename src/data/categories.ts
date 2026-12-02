@@ -55,8 +55,8 @@ export function categoriesOf(p: Product): string[] {
     case "design":
       return designStands.includes(p.slug) ? ["design"] : ["podiums"];
     case "modular":
-      // подиумы Sloyka Podium показываем и в Dessert Stand (элементы), и в «Подиумах»
-      return ["podium-bonbon", "podium-fleur", "podium-cappottina"].includes(p.slug) ? ["dessert", "podiums"] : ["dessert"];
+      // подиумы Sloyka Podium показываем и в Dessert Stand (элементы), и в «Подиумах» (Classic — тоже, заказчик 01.12)
+      return ["podium-bonbon", "podium-fleur", "podium-cappottina", "podium-classic"].includes(p.slug) ? ["dessert", "podiums"] : ["dessert"];
     case "stands":
       return ["stands"];
     case "decor":

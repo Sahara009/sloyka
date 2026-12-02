@@ -49,8 +49,8 @@ export async function POST(req: Request) {
   const withKind = await Promise.all(
     items.map(async (i) => ({ qty: i.qty, ref: i.ref as never, kind: i.ref.kind === "product" ? (await getProduct(i.ref.slug))?.kind : undefined })),
   );
-  const { boxes, zones } = await getShippingData();
-  const packing = pack(withKind, boxes);
+  const { boxes, zones, capacity } = await getShippingData();
+  const packing = pack(withKind, boxes, capacity);
   const ozon = marketplaceRange("ozon", city, packing, zones);
 
   const options: QuoteOption[] = [];

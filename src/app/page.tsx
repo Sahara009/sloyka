@@ -12,6 +12,7 @@ import { Faq } from "@/components/ui/Faq";
 import { LogoStrip } from "@/components/ui/LogoStrip";
 import { PaletteStripes } from "@/components/ui/PaletteStripes";
 import { Shape, type ShapeName } from "@/components/ui/Shape";
+import { CropPhoto } from "@/components/ui/CropPhoto";
 import { WavyTicker } from "@/components/ui/WavyTicker";
 import { lineNotes, lineTitles, type Line } from "@/data/products";
 import { getProducts } from "@/lib/server/catalog";
@@ -180,7 +181,7 @@ export default async function HomePage() {
           </Reveal>
           <Reveal effect="drip">
             <Shape shape="arch" outline="var(--blue-400)" bg="var(--milk)" ratio="4 / 5">
-              <Photo src="/photos/dei-dolci-white.webp" alt="Cappottina на ножке Grande" className="cover" />
+              <CropPhoto src="/photos/dei-dolci-white.webp" alt="Cappottina на ножке Grande" aspect={0.8} />
             </Shape>
           </Reveal>
         </div>

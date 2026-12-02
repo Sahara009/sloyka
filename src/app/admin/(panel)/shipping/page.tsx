@@ -1,28 +1,36 @@
-import { partPhysics } from "@/data/shipping";
 import { getShippingData } from "@/lib/server/shipping";
+import { capacityRows } from "@/lib/shipping";
+import { hasDb } from "@/lib/server/db";
 import { formatPrice } from "@/lib/format";
+import { ShippingTools } from "./ShippingTools";
 
 /**
- * Доставка: коробки, зоны Ozon/WB и вес/габариты деталей.
- * Пока только просмотр. Следующий шаг — формы редактирования (как у товаров).
- * Если база подключена и заполнена (npm run db:seed) — показываем данные из базы.
+ * Доставка: проверка упаковки, вместимость коробок (правится здесь), коробки и зоны Ozon/WB.
+ * Если база подключена и заполнена (npm run db:seed) — коробки и зоны из базы.
  */
 export default async function AdminShipping() {
-  const { boxes, zones, fromDb } = await getShippingData();
+  const { boxes, zones, capacity } = await getShippingData();
   const range = (r?: [number, number]) => (r ? `${formatPrice(r[0])} – ${formatPrice(r[1])}` : "—");
 
   return (
     <>
       <h1>Доставка</h1>
-      <p className="admin-note">
-        Цифры — черновик, их нужно заменить на реальные (размеры коробок, вес деталей, вилки Ozon/WB). Сейчас они в{" "}
-        <code>src/data/shipping.ts</code>
-        {fromDb ? ", а на сайте используются из базы" : ""}. СДЭК считается точно по API, когда в .env.local есть CDEK_ACCOUNT и CDEK_SECURE.
-      </p>
+      <section className="admin-box">
+        <h2>Как сайт выбирает коробку</h2>
+        <ol className="small">
+          <li>Заказ раскладывается на детали: сборка столика — подиум, ножки, вкладыш; стойка — ножки, подиумы, корона.</li>
+          <li>Для каждой коробки сайт складывает, сколько места занимает каждая деталь (по таблице «Вместимость коробок» ниже).</li>
+          <li>Берёт самую маленькую коробку, куда влезает весь заказ. Не влезает в одну — раскладывает по нескольким.</li>
+          <li>Вес деталей + 10 % и 150 г на упаковку — и с этими коробками и весом считает цену СДЭК.</li>
+        </ol>
+        <p className="muted small">В конкретном заказе коробку и вес всегда можно поменять вручную — на странице заказа.</p>
+      </section>
+
+      <ShippingTools rows={capacityRows()} boxes={boxes} capacity={capacity} canSave={hasDb} />
 
       <section className="admin-box">
         <h2>Коробки</h2>
-        <p className="muted small">Сайт берёт самую маленькую коробку, в которую помещается весь заказ (детали с пометкой «вкладывается» почти не занимают места).</p>
+        <p className="muted small">Размеры внутри. Поменять размеры или добавить коробку — через меня.</p>
         <table className="admin-table">
           <thead>
             <tr>
@@ -82,31 +90,6 @@ export default async function AdminShipping() {
         </table>
       </section>
 
-      <section className="admin-box">
-        <h2>Вес и габариты деталей</h2>
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Деталь</th>
-              <th>Габариты, см</th>
-              <th>Вес, г</th>
-              <th>Вкладывается</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Object.entries(partPhysics).map(([id, p]) => (
-              <tr key={id}>
-                <td>{id}</td>
-                <td>
-                  {p.length} × {p.width} × {p.height}
-                </td>
-                <td>{p.weight}</td>
-                <td>{p.nests ? "да" : "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
     </>
   );
 }

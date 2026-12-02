@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { FramesProvider } from "@/components/ui/FramesProvider";
+import { getPhotoFrames } from "@/lib/server/frames";
 import { Analytics } from "@/components/consent/Analytics";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { ClickSpark } from "@/components/ui/ClickSpark";
@@ -48,7 +50,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const frames = await getPhotoFrames();
   return (
     <html lang="ru" className={`${heading.variable} ${body.variable} ${spooky.variable}`} suppressHydrationWarning>
       <head>
@@ -59,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <Preloader />
         {DEMO && <div className="demo-badge">демо-версия · заказы и заявки не отправляются</div>}
+        <FramesProvider frames={frames}>
         <CartProvider>
           <SiteChrome
             header={<Header />}
@@ -76,6 +80,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </SiteChrome>
         </CartProvider>
+        </FramesProvider>
       </body>
     </html>
   );

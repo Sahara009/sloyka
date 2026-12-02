@@ -1,6 +1,7 @@
 // Фирменная палитра пластика Sloyka (25 цветов, 5 групп).
 // HEX подобраны по картинке палитры — уточнить у заказчика точные значения.
 
+// 01.12: 16 оттенков подкручены заказчиком в админке «Цвета» — чтобы рендер был похож на настоящий пластик
 export type PaletteColor = { id: string; name: string; hex: string };
 export type PaletteGroup = { id: string; title: string; subtitle: string; colors: PaletteColor[] };
 
@@ -10,10 +11,10 @@ export const palette: PaletteGroup[] = [
     title: "Milk",
     subtitle: "молочные нейтральные",
     colors: [
-      { id: "white", name: "Белый", hex: "#FFFFFF" },
+      { id: "white", name: "Белый", hex: "#F1F0FF" },
       { id: "powder", name: "Пудра", hex: "#F1E1D9" },
       { id: "marzipan", name: "Марципан", hex: "#F7F2E8" },
-      { id: "ivory", name: "Слоновая кость", hex: "#EADFC4" },
+      { id: "ivory", name: "Слоновая кость", hex: "#E5D7B3" },
     ],
   },
   {
@@ -21,12 +22,12 @@ export const palette: PaletteGroup[] = [
     title: "Pastel",
     subtitle: "мягкие цветные",
     colors: [
-      { id: "butter", name: "Сливочное масло", hex: "#F8E5A4" },
-      { id: "pistachio", name: "Фисташка", hex: "#E2F5AC" },
-      { id: "ice", name: "Ледяной", hex: "#AEDAE1" },
-      { id: "raspberry-yogurt", name: "Малиновый йогурт", hex: "#E5C1CC" },
-      { id: "flamingo", name: "Фламинго", hex: "#F9BBDF" },
-      { id: "blueberry-yogurt", name: "Черничный йогурт", hex: "#B5A1F0" },
+      { id: "butter", name: "Сливочное масло", hex: "#FEFFB8" },
+      { id: "pistachio", name: "Фисташка", hex: "#E4FF99" },
+      { id: "ice", name: "Ледяной", hex: "#C0EFF7" },
+      { id: "raspberry-yogurt", name: "Малиновый йогурт", hex: "#F5D6DF" },
+      { id: "flamingo", name: "Фламинго", hex: "#FFB8E1" },
+      { id: "blueberry-yogurt", name: "Черничный йогурт", hex: "#EEB3FF" },
     ],
   },
   {
@@ -34,8 +35,8 @@ export const palette: PaletteGroup[] = [
     title: "Pop",
     subtitle: "яркие акценты",
     colors: [
-      { id: "green-apple", name: "Зелёное яблоко", hex: "#70E664" },
-      { id: "strawberry-yogurt", name: "Клубничный йогурт", hex: "#DB3D58" },
+      { id: "green-apple", name: "Зелёное яблоко", hex: "#7EFF70" },
+      { id: "strawberry-yogurt", name: "Клубничный йогурт", hex: "#EE536D" },
       { id: "cherry", name: "Вишня", hex: "#A92A2D" },
     ],
   },
@@ -44,11 +45,11 @@ export const palette: PaletteGroup[] = [
     title: "Sweet",
     subtitle: "тёплые и вкусные",
     colors: [
-      { id: "pumpkin-spice", name: "Пряная тыква", hex: "#CA6E49" },
+      { id: "pumpkin-spice", name: "Пряная тыква", hex: "#D2724B" },
       { id: "caramel", name: "Карамель", hex: "#D89E66" },
       { id: "latte", name: "Латте", hex: "#D0A77B" },
-      { id: "brownie", name: "Брауни", hex: "#7D5B4A" },
-      { id: "dark-chocolate", name: "Горький шоколад", hex: "#584B41" },
+      { id: "brownie", name: "Брауни", hex: "#896552" },
+      { id: "dark-chocolate", name: "Горький шоколад", hex: "#6E5C4E" },
     ],
   },
   {
@@ -56,13 +57,13 @@ export const palette: PaletteGroup[] = [
     title: "Deep",
     subtitle: "глубокие и контрастные",
     colors: [
-      { id: "grey", name: "Серый", hex: "#8C9CA5" },
-      { id: "bronze", name: "Бронза", hex: "#7E6537" },
+      { id: "grey", name: "Серый", hex: "#A8B5BD" },
+      { id: "bronze", name: "Бронза", hex: "#8A6F3D" },
       { id: "kombu", name: "Комбу", hex: "#54572B" },
       { id: "sea", name: "Морской", hex: "#196BAE" },
       { id: "pacific", name: "Тихий океан", hex: "#152B47" },
       { id: "blackberry", name: "Ежевичный сироп", hex: "#3F295D" },
-      { id: "black", name: "Чёрный", hex: "#191919" },
+      { id: "black", name: "Чёрный", hex: "#292929" },
     ],
   },
 ];

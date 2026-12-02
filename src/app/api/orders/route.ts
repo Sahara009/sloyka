@@ -113,9 +113,11 @@ export async function POST(req: Request) {
   const giftLine = body.gift && amount >= GIFT_THRESHOLD ? `Подарок: ${GIFTS.find((g) => g.id === body.gift)!.label}` : "";
   const number = `SL-${Date.now().toString(36).toUpperCase()}`;
   const products = await Promise.all(items.map((i) => (i.ref.kind === "product" ? getProduct(i.ref.slug) : undefined)));
+  const shipData = await getShippingData();
   const packing = pack(
     items.map((i, k) => ({ ref: i.ref as never, qty: i.qty, kind: products[k]?.kind })),
-    (await getShippingData()).boxes,
+    shipData.boxes,
+    shipData.capacity,
   );
 
   // доставка СДЭК: цену не берём из браузера — считаем заново

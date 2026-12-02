@@ -39,7 +39,7 @@ export function Constructor() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    if (q.get("line") === "market" || q.get("b")?.startsWith("M")) setMode("market");
+    if (q.get("line") === "market" || q.get("b")?.startsWith("M") || sharedState()?.m === "m") setMode("market");
   }, []);
 
   return (
@@ -58,6 +58,21 @@ export function Constructor() {
 }
 
 /* ---------------- общие кусочки ---------------- */
+
+/** Сборка в ссылке: /constructor?s=… — открывает ровно то, что собрали (все детали и цвета) */
+const packState = (o: unknown) =>
+  btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+function sharedState(): Record<string, unknown> | null {
+  const s = new URLSearchParams(window.location.search).get("s");
+  if (!s) return null;
+  try {
+    const v = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
+    return v && typeof v === "object" ? v : null;
+  } catch {
+    return null;
+  }
+}
+const okColor = (v: unknown, d: string) => (typeof v === "string" && allColors.some((c) => c.id === v) ? v : d);
 
 function Steps({ steps, active, onChange, onReset }: { steps: { id: string; title: string; value?: string }[]; active: string; onChange: (id: string) => void; onReset?: () => void }) {
   return (
@@ -151,19 +166,20 @@ function ColorGrid({ value, onChange }: { value: string; onChange: (id: string) 
   );
 }
 
-function Bar({ total, code, lines, onAdd, nextLabel, onNext, blocked }: { total: number; code: string; lines: [string, number][]; onAdd: () => void; nextLabel?: string; onNext?: () => void; /** причина, почему сборку нельзя положить в корзину */ blocked?: string | null }) {
+function Bar({ total, code, share, lines, onAdd, nextLabel, onNext, blocked }: { total: number; code: string; /** сборка для ссылки (packState) */ share: string; lines: [string, number][]; onAdd: () => void; nextLabel?: string; onNext?: () => void; /** причина, почему сборку нельзя положить в корзину */ blocked?: string | null }) {
   const [added, setAdded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(false);
 
   const copy = async () => {
-    const url = `${window.location.origin}/constructor?b=${encodeURIComponent(code)}`;
+    // только ссылка: её можно вставить в браузер или отправить нам — откроется эта же сборка
+    const url = `${window.location.origin}/constructor?s=${share}`;
     try {
-      await navigator.clipboard.writeText(`${code}\n${url}`);
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.prompt("Скопируйте код сборки", url);
+      window.prompt("Ссылка на сборку", url);
     }
   };
 
@@ -188,8 +204,8 @@ function Bar({ total, code, lines, onAdd, nextLabel, onNext, blocked }: { total:
         </ul>
       )}
       <div className="cfg-bar__actions">
-        <button type="button" className="btn btn--ghost btn--sm" onClick={copy} title="Код сборки можно отправить нам в директ">
-          {copied ? "Скопировано ✓" : "Скопировать код"}
+        <button type="button" className="btn btn--ghost btn--sm" onClick={copy} title="Ссылка на эту сборку — откроется со всеми деталями и цветами. Можно отправить нам в директ">
+          {copied ? "Ссылка скопирована ✓" : "Поделиться сборкой"}
         </button>
         {onNext && (
           <button type="button" className="btn btn--ghost btn--sm" onClick={onNext}>
@@ -269,6 +285,20 @@ function HomeBuilder() {
   // ?preset=slug — готовая сборка из каталога; ?b=код — сборка по коду
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    const sh = sharedState();
+    if (sh?.m === "h") {
+      const pod = podiums.find((x) => x.id === sh.p);
+      const leg = legs.find((x) => x.id === sh.l);
+      if (pod) setPodium(pod.id);
+      if (leg) setMainLeg(leg.id);
+      setTopLeg(legs.find((x) => x.id === sh.t)?.id ?? null);
+      setExtra(homeExtras.find((x) => x.id === sh.e)?.id ?? null);
+      const c = (sh.c ?? {}) as Record<string, unknown>;
+      setColors(Object.fromEntries(Object.entries(HOME_COLORS).map(([k, d]) => [k, okColor(c[k], d)])) as Record<Part, string>);
+      setHomeLogo(sh.g === true);
+      setSpare(sh.x === "6" || sh.x === "12" ? sh.x : null);
+      return;
+    }
     const code = q.get("b");
     if (code?.startsWith("H-")) {
       const [, p, l, t, e, c] = code.split("-");
@@ -323,6 +353,7 @@ function HomeBuilder() {
   const total = lines.reduce((s, [, p]) => s + p, 0);
   const height = L.height + (T?.height ?? 0);
   const name = [P.name, T?.name, L.name].filter(Boolean).join(" + ");
+  const share = packState({ m: "h", p: podium, l: mainLeg, t: topLeg, e: extra, c: colors, g: homeLogo, x: spare });
   const code = ["H", P.id.slice(0, 3).toUpperCase(), L.id.slice(0, 3).toUpperCase(), T ? T.id.slice(0, 3).toUpperCase() : "0", E ? E.id.slice(0, 3).toUpperCase() : "0", [colors.podium, colors.leg, colors.top, colors.insert, colors.balls1, colors.balls2].map(codeColor).join("")].join("-");
 
   const steps = [
@@ -521,6 +552,7 @@ function HomeBuilder() {
         <Bar
           total={total}
           code={code}
+          share={share}
           lines={lines}
           nextLabel={next ? steps.find((s) => s.id === next)!.title : undefined}
           onNext={next ? () => setStep(next) : undefined}
@@ -597,8 +629,31 @@ function MarketBuilder() {
     setActive(0);
   };
 
-  // ?preset=slug готовой стойки из каталога — открываем её в конструкторе
+  // ?s=… — сборка по ссылке «Поделиться»; ?preset=slug готовой стойки из каталога — открываем её в конструкторе
   useEffect(() => {
+    const sh = sharedState();
+    if (sh?.m === "m") {
+      const b = marketBases.find((x) => x.id === sh.b);
+      if (!b) return;
+      const raw = Array.isArray(sh.s) ? sh.s : [];
+      const sl = Array.from({ length: b.levels + 1 }, (_, k) => (typeof raw[k] === "string" && marketPodiums.some((p) => p.id === raw[k]) ? (raw[k] as string) : null));
+      setBaseId(b.id);
+      setSlots(sl);
+      const sc = Array.isArray(sh.sc) ? sh.sc : [];
+      setSlotColors(Array.from({ length: 4 }, (_, k) => okColor(sc[k], "raspberry-yogurt")));
+      setTop(sh.tp === "crown" || sh.tp === "diadem" ? sh.tp : "none");
+      setColor(okColor(sh.c, "raspberry-yogurt"));
+      const ec = (sh.ec ?? {}) as Record<string, unknown>;
+      setExtraColors({ logo: okColor(ec.logo, "white"), crown: okColor(ec.crown, "raspberry-yogurt"), cap1: okColor(ec.cap1, "raspberry-yogurt"), cap2: okColor(ec.cap2, "white") });
+      setGiftLogo(sh.gl !== false);
+      const ins = (sh.in ?? {}) as Record<string, unknown>;
+      const okIns = (v: unknown, d: DiademInsert) => (diademInserts.some((x) => x.id === v) ? (v as DiademInsert) : d);
+      setInserts({ l: okIns(ins.l, "pusety"), r: okIns(ins.r, "chains") });
+      const ic = (sh.ic ?? {}) as Record<string, unknown>;
+      setInsColors({ l: ic.l ? okColor(ic.l, "white") : null, r: ic.r ? okColor(ic.r, "white") : null });
+      setStep("podiums");
+      return;
+    }
     const p = productBySlug(new URLSearchParams(window.location.search).get("preset") ?? "");
     if (!p?.marketPreset) return;
     const b = marketBases.find((x) => x.id === p.marketPreset!.base)!;
@@ -681,6 +736,7 @@ function MarketBuilder() {
   };
   const total = lines.reduce((s, [, p]) => s + p, 0);
   const pickedColors = [...filled].reverse().map((k) => slotColors[k] ?? color); // снизу вверх, как picked
+  const share = packState({ m: "m", b: baseId, s: slots, sc: slotColors, tp: top, c: color, ec: extraColors, gl: giftLogo, in: inserts, ic: insColors });
   const code = ["M", base.id.slice(0, 3).toUpperCase(), picked.length, withCrown ? "C" : "0", [color, ...pickedColors].map(codeColor).join("")].join("-");
 
   const steps = [
@@ -878,6 +934,7 @@ function MarketBuilder() {
           blocked={problem}
           total={total}
           code={code}
+          share={share}
           lines={lines}
           nextLabel={next ? steps.find((s) => s.id === next)!.title : undefined}
           onNext={next ? () => setStep(next) : undefined}
