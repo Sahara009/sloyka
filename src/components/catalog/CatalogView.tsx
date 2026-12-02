@@ -16,12 +16,12 @@ type Tab = "all" | "promo" | Line;
 /** Картинка и цвет плитки для каждой линейки */
 const lineLook: Record<Tab, { img?: string; tone: string }> = {
   all: { tone: "var(--blue-200)" },
-  // рендеры и фото заказчика (08.11)
-  promo: { img: "/products/render/fleur-moti.webp", tone: "var(--blush-100)" },
-  home: { img: "/photos/waffle-desk-clean-raspberry.webp", tone: "var(--cream)" },
-  market: { img: "/products/render/stand-semiramis.webp", tone: "var(--blush-100)" },
-  podium: { img: "/products/render/bonbon-stand.webp", tone: "var(--blue-100)" },
-  topper: { img: "/photos/topper-numbers-tray.webp", tone: "var(--blue-100)" },
+  // 02.12: квадратные превью из тех же фото, что в больших блоках направлений на главной; «Акции» — Марсельеза
+  promo: { img: "/photos/tile-promo.webp", tone: "var(--blush-100)" },
+  home: { img: "/photos/tile-home.webp", tone: "var(--cream)" },
+  market: { img: "/photos/tile-market.webp", tone: "var(--blush-100)" },
+  podium: { img: "/photos/tile-podium.webp", tone: "var(--blue-100)" },
+  topper: { img: "/photos/tile-topper.webp", tone: "var(--blue-100)" },
   wish: { img: "/photos/keychain-macaron-stand.webp", tone: "var(--sage-100)" },
 };
 
