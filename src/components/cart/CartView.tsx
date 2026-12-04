@@ -12,8 +12,8 @@ import { formatPrice, site } from "@/lib/format";
 import { useCart } from "./CartProvider";
 
 const deliveryOptions = [
-  { id: "cdek-pvz", label: "СДЭК — пункт выдачи", hint: DELIVERY_PAID_ON_RECEIPT ? "Оплата при получении, по тарифу СДЭК" : "Цена по тарифу СДЭК, входит в оплату" },
-  { id: "cdek-courier", label: "СДЭК — курьер до двери", hint: DELIVERY_PAID_ON_RECEIPT ? "Оплата при получении, по тарифу СДЭК" : "Цена по тарифу СДЭК, входит в оплату" },
+  { id: "cdek-pvz", label: "СДЭК — пункт выдачи", hint: DELIVERY_PAID_ON_RECEIPT ? "Оплата при получении, точная цена — перед отправкой" : "Цена по тарифу СДЭК, входит в оплату" },
+  { id: "cdek-courier", label: "СДЭК — курьер до двери", hint: DELIVERY_PAID_ON_RECEIPT ? "Оплата при получении, точная цена — перед отправкой" : "Цена по тарифу СДЭК, входит в оплату" },
   // Ozon и Wildberries отключены (26.11): в оферте доставка только СДЭК. Вернуть — раскомментировать.
   // { id: "ozon-pvz", label: "Ozon — пункт выдачи", hint: "Оплачивается отдельно, оформим в Telegram или Instagram" },
   // { id: "wb-pvz", label: "Wildberries — пункт выдачи", hint: "Оплачивается отдельно, оформим в Telegram или Instagram" },
@@ -23,7 +23,13 @@ type QuoteOption = { method: string; price?: number; min?: number; max?: number;
 type Quote = { zone: string; weight: number; boxes: { id: string; name: string; size: string }[]; options: QuoteOption[] };
 
 const quoteText = (o?: QuoteOption) =>
-  !o ? "" : o.price !== undefined ? formatPrice(o.price) : `≈ ${formatPrice(o.min ?? 0).replace(/\s₽$/, "")}–${formatPrice(o.max ?? 0)}`;
+  !o
+    ? ""
+    : o.price !== undefined
+      ? formatPrice(o.price)
+      : o.min === o.max
+        ? `≈ ${formatPrice(o.min ?? 0)}`
+        : `≈ ${formatPrice(o.min ?? 0).replace(/\s₽$/, "")}–${formatPrice(o.max ?? 0)}`;
 
 type Status =
   | { type: "idle" }
@@ -554,7 +560,7 @@ export function CartView() {
         )}
         <p className="muted small">
           {DELIVERY_PAID_ON_RECEIPT && isCdek
-            ? "Доставку СДЭК вы оплачиваете при получении — в пункте выдачи или курьеру. Здесь показана ориентировочная цена по тарифу СДЭК."
+            ? "Доставку СДЭК вы оплачиваете при получении — в пункте выдачи или курьеру. Упаковку собираем перед отправкой, поэтому здесь вилка по тарифу СДЭК, а точную стоимость скажем перед отправкой."
             : deliveryInPay
             ? "Доставка СДЭК входит в оплату."
             : isCdek

@@ -1059,3 +1059,8 @@
 /* конструкторы: сброс сборки (30.11) */
 .cfg__reset { align-self: flex-end; margin: 8px 14px 0; padding: 4px 2px; border: 0; background: none; font: 600 14px/1.2 var(--ff-body); color: var(--choc-700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .cfg__reset:hover { color: var(--caramel); }
+
+/* фото заказа перед отправкой (страница по секретной ссылке) — 04.12 */
+.order-photos__list { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.order-photos__list li { display: grid; gap: 6px; }
+.order-photos__list img { width: 100%; height: auto; border-radius: 18px; display: block; }

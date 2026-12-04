@@ -246,7 +246,6 @@ const homeSets: SetDef[] = [
     name: "Cappottina Dei Dolci",
     hit: true,
     image: photo("set-cappottina-dei-dolci"),
-    gallery: [photo("insta-dei-dolci")],
     note: "Высокая фруктовница с ножкой в два яруса.",
   },
   {

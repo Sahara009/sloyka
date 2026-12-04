@@ -17,7 +17,10 @@ export async function updateOrder(formData: FormData) {
   const status = String(formData.get("status")) as (typeof statuses)[number];
   if (!statuses.includes(status)) return;
   const trackNumber = String(formData.get("trackNumber") ?? "").trim() || null;
-  await db().order.update({ where: { id }, data: { status, trackNumber } });
+  // если оплату отметили вручную (например, уведомление ЮKassa не дошло) — от этого момента считаем срок готовности
+  const cur = await db().order.findUnique({ where: { id }, select: { paidAt: true } });
+  const setPaid = !cur?.paidAt && ["PAID", "IN_PRODUCTION"].includes(status) ? { paidAt: new Date() } : {};
+  await db().order.update({ where: { id }, data: { status, trackNumber, ...setPaid } });
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
 }

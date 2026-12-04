@@ -141,3 +141,14 @@
 .cap-cell { width: 52px; padding: 4px 6px; text-align: center; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; }
 .cap-cell::placeholder { color: #b9aea6; }
 .cap-cell.is-dirty { border-color: var(--caramel); background: #fff6e8; }
+
+/* загрузка фото (товары, фото заказа перед отправкой) — 04.12 */
+.admin-upload { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 18px; }
+.admin-gallery { list-style: none; padding: 0; margin: 8px 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.admin-gallery li { display: grid; gap: 6px; align-content: start; }
+.admin-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: var(--blue-100); height: auto; }
+.admin-gallery .pill { justify-self: start; font-size: 11px; padding: 2px 8px; }
+.admin-gallery .is-hidden img { opacity: .35; }
+.admin-gallery .admin-inline { gap: 6px; }
+.admin-share { display: grid; gap: 8px; margin-top: 8px; }
+.admin-share input { width: 100%; padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); font-size: 13px; }

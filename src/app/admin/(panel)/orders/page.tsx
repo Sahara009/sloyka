@@ -2,6 +2,7 @@ import Link from "next/link";
 import { db, hasDb } from "@/lib/server/db";
 import { formatPrice } from "@/lib/format";
 import { dateFmt, deliveryLabels, statusLabels } from "../../labels";
+import { fmtDate, readyBy } from "@/lib/order-dates";
 
 type Props = { searchParams: Promise<{ status?: string }> };
 
@@ -42,6 +43,7 @@ export default async function AdminOrders({ searchParams }: Props) {
               <th>Позиций</th>
               <th>Сумма</th>
               <th>Статус</th>
+              <th>Готов до</th>
             </tr>
           </thead>
           <tbody>
@@ -62,6 +64,7 @@ export default async function AdminOrders({ searchParams }: Props) {
                 <td>
                   <span className={`pill pill--${o.status.toLowerCase()}`}>{statusLabels[o.status]}</span>
                 </td>
+                <td>{o.paidAt && !["SHIPPED", "DONE", "CANCELLED"].includes(o.status) ? fmtDate(readyBy(o.paidAt)) : "—"}</td>
               </tr>
             ))}
           </tbody>

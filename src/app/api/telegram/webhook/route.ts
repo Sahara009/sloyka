@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const { number, lines, done } = parseChecklist(cb.message.text);
+  const { number, lines, done, meta } = parseChecklist(cb.message.text);
   const i = Number(cb.data.slice(3));
   if (!lines.length || !(i >= 0 && i < lines.length)) {
     await tgCall("answerCallbackQuery", { callback_query_id: cb.id });
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   await tgCall("editMessageText", {
     chat_id: cb.message.chat.id,
     message_id: cb.message.message_id,
-    text: checklistText(number, lines, done),
+    text: checklistText(number, lines, done, meta),
     reply_markup: checklistKeyboard(done, orderId),
   });
   await tgCall("answerCallbackQuery", { callback_query_id: cb.id, text: done[i] ? `Готово: ${i + 1}` : `Снято: ${i + 1}` });

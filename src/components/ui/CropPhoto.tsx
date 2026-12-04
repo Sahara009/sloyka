@@ -1,10 +1,9 @@
 "use client";
 
-import { imageSizes } from "@/data/images";
 import { photoCrops } from "@/data/photo-crops";
 import { frameLayout, type Frame } from "@/lib/frame";
 import { useFrames } from "./FramesProvider";
-import { Photo } from "./Photo";
+import { Photo, photoSize } from "./Photo";
 
 /**
  * Фото в рамке с товаром по центру. Кадр: из админки («Фото») → из data/photo-crops.ts → обрезка по центру.
@@ -14,7 +13,7 @@ import { Photo } from "./Photo";
 export function CropPhoto({ src, alt, className, eager, aspect = 1, frame }: { src: string; alt: string; className?: string; eager?: boolean; aspect?: number; frame?: Frame }) {
   const frames = useFrames();
   const f = frame ?? frames[src] ?? photoCrops[src];
-  const size = (imageSizes[src] ?? [600, 600]) as [number, number];
+  const size = photoSize(src);
   const box = { aspectRatio: String(aspect) };
   if (!f) {
     return (

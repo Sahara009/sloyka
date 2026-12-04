@@ -25,3 +25,12 @@ export function contactLink(via: ContactVia, phone: string, handle?: string | nu
   if (via === "instagram") return nick ? `https://instagram.com/${nick}` : null;
   return nick ? `https://vk.com/${nick}` : null;
 }
+
+/**
+ * Отправить покупателю ссылку (фото перед отправкой). WhatsApp — сразу в чат с номером и готовым текстом;
+ * Telegram — окно «переслать», где выбрать чат покупателя (написать конкретному человеку с текстом Telegram не даёт).
+ */
+export function shareLink(via: "telegram" | "whatsapp", phone: string, url: string, text: string): string {
+  if (via === "whatsapp") return `https://wa.me/${digits(phone)}?text=${encodeURIComponent(`${text}\n${url}`)}`;
+  return `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+}

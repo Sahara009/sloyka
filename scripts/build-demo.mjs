@@ -44,6 +44,9 @@ export default function ColorsPage() {
 // на статическом сайте нет сервера: убираем API и админку
 rmSync(join(tmp, "src/app/api"), { recursive: true, force: true });
 rmSync(join(tmp, "src/app/admin"), { recursive: true, force: true });
+// загруженные фото и фото заказов живут только на сервере
+rmSync(join(tmp, "src/app/uploads"), { recursive: true, force: true });
+rmSync(join(tmp, "src/app/order-photos"), { recursive: true, force: true });
 // robots/sitemap: делаем статическими
 for (const f of ["robots.ts", "sitemap.ts"]) {
   const p = join(tmp, "src/app", f);

@@ -55,15 +55,47 @@ async function overrides(): Promise<Map<string, Override>> {
 const applyOverride = (p: Product, o?: Override): Product =>
   o ? { ...p, price: o.price ?? p.price, hit: o.hit, hidden: p.hidden || !o.active } : p;
 
+/*
+ * Фото из админки (ProductPhoto): загруженные добавляются в галерею товара (одно можно сделать обложкой каталога),
+ * фото из файлов сайта можно скрыть. Читаем все строки разом — их немного.
+ */
+type PhotoRow = { slug: string; src: string; isCover: boolean; hidden: boolean; sort: number; createdAt: Date };
+async function photoRows(): Promise<Map<string, PhotoRow[]>> {
+  if (!hasDb) return new Map();
+  try {
+    const rows = await db().productPhoto.findMany({ orderBy: [{ sort: "asc" }, { createdAt: "asc" }] });
+    const m = new Map<string, PhotoRow[]>();
+    for (const r of rows) m.set(r.slug, [...(m.get(r.slug) ?? []), r]);
+    return m;
+  } catch (e) {
+    console.warn("[catalog] фото из админки не прочитаны:", e instanceof Error ? e.message : e);
+    return new Map();
+  }
+}
+export function applyPhotos(p: Product, rows?: PhotoRow[]): Product {
+  if (!rows?.length) return p;
+  const hidden = new Set(rows.filter((r) => r.hidden).map((r) => r.src));
+  const uploaded = rows.filter((r) => !r.hidden && r.src.startsWith("/uploads/"));
+  const ok = (s?: string) => (s && !hidden.has(s) ? s : undefined);
+  const cover = uploaded.find((r) => r.isCover)?.src ?? ok(p.cover);
+  const gallery = [...uploaded.map((r) => r.src), ...(p.gallery ?? []).filter((s) => !hidden.has(s))];
+  // главное фото скрыли — на его место обложка или первое загруженное
+  const image = p.image && hidden.has(p.image) ? (cover ?? uploaded[0]?.src) : p.image;
+  return { ...p, image, cover, gallery: gallery.length ? gallery : undefined };
+}
+
 /** Товары для витрины; includeHidden — со скрытыми (админка, страницы по прямой ссылке) */
 export async function getProducts(opts?: { includeHidden?: boolean }): Promise<Product[]> {
   if (!fromDb) {
-    const ov = await overrides();
-    const list = staticProducts.map((p) => applyOverride(p, ov.get(p.slug)));
+    const [ov, ph] = await Promise.all([overrides(), photoRows()]);
+    const list = staticProducts.map((p) => applyPhotos(applyOverride(p, ov.get(p.slug)), ph.get(p.slug)));
     return opts?.includeHidden ? list : list.filter((p) => !p.hidden);
   }
-  const rows = await db().product.findMany({ where: { active: true }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }] });
-  return rows.map(toProduct);
+  const [rows, ph] = await Promise.all([
+    db().product.findMany({ where: { active: true }, orderBy: [{ sort: "asc" }, { createdAt: "asc" }] }),
+    photoRows(),
+  ]);
+  return rows.map((r) => applyPhotos(toProduct(r), ph.get(r.slug)));
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
@@ -73,10 +105,10 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
     const o = (await overrides()).get(slug);
     // снят с продажи в админке — страницы и покупки нет
     if (o && !o.active) return undefined;
-    return applyOverride(p, o);
+    return applyPhotos(applyOverride(p, o), (await photoRows()).get(slug));
   }
   const row = await db().product.findFirst({ where: { slug, active: true } });
-  return row ? toProduct(row) : undefined;
+  return row ? applyPhotos(toProduct(row), (await photoRows()).get(slug)) : undefined;
 }
 
 export const catalogSource = fromDb ? "db" : "static";

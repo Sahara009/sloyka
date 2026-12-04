@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CloseIcon, SearchIcon } from "@/components/ui/Icons";
-import { Photo } from "@/components/ui/Photo";
+import { Photo, isRealPhoto } from "@/components/ui/Photo";
 import { formatPrice } from "@/lib/format";
 
 type Hit = { slug: string; name: string; short: string; price: number | null; image: string | null };
@@ -89,7 +89,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
             {hits.map((h) => (
               <li key={h.slug}>
                 <Link href={`/catalog/${h.slug}`} onClick={onClose} className="search__hit">
-                  <span className="search__pic">{h.image && <Photo src={h.image} alt="" className={h.image.startsWith("/photos/") ? "cover" : ""} />}</span>
+                  <span className="search__pic">{h.image && <Photo src={h.image} alt="" className={isRealPhoto(h.image) ? "cover" : ""} />}</span>
                   <span>
                     <b>{h.name}</b>
                     <small>{h.short}</small>

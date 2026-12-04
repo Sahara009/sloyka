@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Photo } from "@/components/ui/Photo";
+import { Photo, isRealPhoto } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowIcon, SearchIcon } from "@/components/ui/Icons";
 import { categories, categoriesOf } from "@/data/categories";
@@ -101,7 +101,7 @@ export function CatalogView({ products }: { products: Product[] }) {
               }}
             >
               <span className={`line-tile__pic ${id === "all" ? "bg-stripes-blue" : ""}`}>
-                {look.img && <Photo src={look.img} alt="" className={look.img.startsWith("/photos/") ? "cover" : ""} />}
+                {look.img && <Photo src={look.img} alt="" className={isRealPhoto(look.img) ? "cover" : ""} />}
                 {id === "all" && <b>{count}</b>}
               </span>
               <span className="line-tile__text">

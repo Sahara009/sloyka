@@ -6,7 +6,8 @@ import { updateProduct } from "../../actions";
 
 /**
  * Товары. Когда каталог берётся из базы (CATALOG_SOURCE=db) — цены, наличие и «хит» правятся прямо здесь.
- * Следующий шаг: полная форма товара (описание, фото, размеры) и загрузка фото.
+ * Фото товара — по ссылке «фото» у товара (загрузка, обложка, скрыть старые).
+ * Следующий шаг: полная форма товара (описание, размеры).
  */
 export default async function AdminProducts() {
   const editable = catalogEditable;
@@ -46,6 +47,14 @@ export default async function AdminProducts() {
                 <Link href={`/catalog/${p.slug}`} target="_blank">
                   {p.name}
                 </Link>
+                {editable && (
+                  <>
+                    {" · "}
+                    <Link href={`/admin/products/${p.slug}/photos`} className="small">
+                      фото
+                    </Link>
+                  </>
+                )}
               </td>
               <td>{lineTitles[p.line as keyof typeof lineTitles] ?? p.line}</td>
               {editable ? (

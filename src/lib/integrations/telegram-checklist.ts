@@ -7,6 +7,7 @@
  */
 import { site } from "@/lib/format";
 import { telegramApiBase } from "./telegram";
+import { fmtDate, fmtDateTime, readyBy } from "@/lib/order-dates";
 
 const TG = () => `${telegramApiBase()}/bot${process.env.TELEGRAM_BOT_TOKEN}`;
 export const OPEN = "⬜";
@@ -47,10 +48,12 @@ export function checklistLines(items: Item[]): string[] {
   return out;
 }
 
-export function checklistText(number: string, lines: string[], done: boolean[]) {
+/** meta — строки со сроками («🕒 Оформлен…», «⏳ Готовность…»), сохраняются при нажатии кнопок */
+export function checklistText(number: string, lines: string[], done: boolean[], meta: string[] = []) {
   const n = done.filter(Boolean).length;
   return [
     `📋 Заказ ${number} — в работу`,
+    ...meta,
     "",
     ...lines.map((l, i) => `${done[i] ? DONE : OPEN} ${i + 1}. ${l}`),
     "",
@@ -71,6 +74,7 @@ export function parseChecklist(text: string) {
   const number = text.match(/Заказ (\S+)/)?.[1] ?? "";
   const lines: string[] = [];
   const done: boolean[] = [];
+  const meta = text.split("\n").filter((r) => /^(🕒|💳|⏳)/u.test(r));
   for (const row of text.split("\n")) {
     const m = row.match(/^(⬜|✅) \d+\. (.+)$/u);
     if (m) {
@@ -78,7 +82,7 @@ export function parseChecklist(text: string) {
       lines.push(m[2]);
     }
   }
-  return { number, lines, done };
+  return { number, lines, done, meta };
 }
 
 export async function tgCall(method: string, body: unknown) {
@@ -92,12 +96,17 @@ export async function tgCall(method: string, body: unknown) {
 }
 
 /** Отправить чек-лист заказа всем получателям уведомлений */
-export async function sendOrderChecklist(o: { number: string; id?: string; items: Item[] }) {
+export async function sendOrderChecklist(o: { number: string; id?: string; items: Item[]; createdAt?: Date; paidAt?: Date }) {
   if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) return;
   const lines = checklistLines(o.items);
   if (!lines.length) return;
   const done = lines.map(() => false);
+  const paid = o.paidAt ?? new Date();
+  const meta = [
+    ...(o.createdAt ? [`🕒 Оформлен: ${fmtDateTime(o.createdAt)}`] : []),
+    `⏳ Готовность: до ${fmtDate(readyBy(paid))}`,
+  ];
   for (const chat_id of process.env.TELEGRAM_CHAT_ID.split(",").map((s) => s.trim()).filter(Boolean)) {
-    await tgCall("sendMessage", { chat_id, text: checklistText(o.number, lines, done), reply_markup: checklistKeyboard(done, o.id) }).catch(() => false);
+    await tgCall("sendMessage", { chat_id, text: checklistText(o.number, lines, done, meta), reply_markup: checklistKeyboard(done, o.id) }).catch(() => false);
   }
 }

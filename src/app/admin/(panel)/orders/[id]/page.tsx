@@ -6,7 +6,15 @@ import { formatPrice } from "@/lib/format";
 import { boxes as boxList } from "@/data/shipping";
 import { cdekShipmentAction, refundOrder, updateOrder, updateOrderPacking } from "../../../actions";
 import { cdekConfigured } from "@/lib/integrations/delivery";
-import { dateFmt, deliveryLabels, paymentLabels, statusLabels } from "../../../labels";
+import { fmtDate, fmtDateTime, readyBy } from "@/lib/order-dates";
+import { PackingEditor } from "@/components/admin/PackingEditor";
+import { PhotoUploader } from "@/components/admin/PhotoUploader";
+import { ShareLink } from "@/components/admin/ShareLink";
+import { Photo } from "@/components/ui/Photo";
+import { deleteOrderPhoto } from "../../../upload-actions";
+import { shareLink } from "@/lib/contact";
+import { site } from "@/lib/format";
+import { deliveryLabels, paymentLabels, statusLabels } from "../../../labels";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ refund?: string; cdek?: string }> };
 
@@ -14,10 +22,12 @@ export default async function AdminOrder({ params, searchParams }: Props) {
   if (!hasDb) notFound();
   const { id } = await params;
   const { refund: refundMsg, cdek: cdekMsg } = await searchParams;
-  const order = await db().order.findUnique({ where: { id }, include: { items: true } });
+  const order = await db().order.findUnique({ where: { id }, include: { items: true, photos: { orderBy: { createdAt: "asc" } } } });
   if (!order) notFound();
   const total = order.amount + (order.deliveryPrice ?? 0);
   const refundLeft = total - order.refunded;
+  const photosUrl = order.photoToken ? `${site.url}/order-photos/${order.photoToken}` : null;
+  const shareText = `Здравствуйте! Это Sloyka. Ваш заказ ${order.number} упакован, вот фото перед отправкой:`;
 
   return (
     <>
@@ -27,7 +37,16 @@ export default async function AdminOrder({ params, searchParams }: Props) {
       <h1>
         Заказ {order.number} <span className={`pill pill--${order.status.toLowerCase()}`}>{statusLabels[order.status]}</span>
       </h1>
-      <p className="muted">{dateFmt.format(order.createdAt)}</p>
+      <p className="muted">
+        Оформлен: {fmtDateTime(order.createdAt)}
+        {order.paidAt && (
+          <>
+            {" · "}Оплачен: {fmtDateTime(order.paidAt)}
+            {" · "}
+            <b>Готовность: до {fmtDate(readyBy(order.paidAt))}</b>
+          </>
+        )}
+      </p>
 
       <div className="admin-grid">
         <section className="admin-box">
@@ -122,23 +141,14 @@ export default async function AdminOrder({ params, searchParams }: Props) {
           </p>
           <h2>Упаковка</h2>
           <p className="muted small">
-            Сайт подобрал коробки по весу и габаритам. Если собрали по-другому — поменяйте, вес пересчитается для СДЭК.
+            Сайт подобрал коробки по весу и габаритам. Если собрали по-другому — поменяйте, добавьте или уберите коробку и сохраните: вес пересчитается для СДЭК.
           </p>
           <form action={updateOrderPacking} className="admin-inline">
             <input type="hidden" name="id" value={order.id} />
-            {(Array.isArray(order.packing) ? (order.packing as { box: string; weight: number }[]) : [{ box: "M", weight: order.weight ?? 0 }]).map((p, i) => (
-              <span key={i} className="admin-inline">
-                <select name="box" defaultValue={p.box} aria-label={`Коробка ${i + 1}`}>
-                  {boxList.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.name} · {b.length}×{b.width}×{b.height}
-                    </option>
-                  ))}
-                  <option value="custom">Нестандартная</option>
-                </select>
-                <input name="weight" type="number" min={0} defaultValue={p.weight} aria-label="Вес, г" style={{ width: 90 }} /> г
-              </span>
-            ))}
+            <PackingEditor
+              boxes={boxList.map(({ id, name, length, width, height }) => ({ id, name, length, width, height }))}
+              initial={Array.isArray(order.packing) ? (order.packing as { box: string; weight: number }[]) : [{ box: "M", weight: order.weight ?? 0 }]}
+            />
             <button className="btn btn--sm">Сохранить</button>
           </form>
           {order.deliveryMethod.startsWith("cdek-") && cdekConfigured() && (
@@ -220,6 +230,43 @@ export default async function AdminOrder({ params, searchParams }: Props) {
           </form>
         </section>
       </div>
+      <section className="admin-box" id="photos">
+        <h2>Фото перед отправкой</h2>
+        <p className="muted small">
+          Снимите заказ перед упаковкой и коробку — с телефона прямо отсюда. Фото сжимаются до ~300 КБ, у каждого дата и время.
+          Покупателю уходит секретная ссылка. Через год фото удаляются сами.
+        </p>
+        <PhotoUploader kind="order" target={order.id} label="Добавить фото" />
+        {order.photos.length > 0 && (
+          <ul className="admin-gallery">
+            {order.photos.map((p) => (
+              <li key={p.id}>
+                <a href={p.src} target="_blank" rel="noreferrer">
+                  <Photo src={p.src} alt="" />
+                </a>
+                <span className="muted small">{fmtDateTime(p.createdAt)}</span>
+                <form action={deleteOrderPhoto}>
+                  <input type="hidden" name="id" value={p.id} />
+                  <button className="btn btn--sm btn--ghost">Удалить</button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+        {photosUrl && order.photos.length > 0 && (
+          <div className="admin-share">
+            <ShareLink url={photosUrl} />
+            <span className="admin-inline">
+              <a className="btn btn--sm" href={shareLink("telegram", order.phone, photosUrl, shareText)} target="_blank" rel="noreferrer">
+                Отправить в Telegram
+              </a>
+              <a className="btn btn--sm" href={shareLink("whatsapp", order.phone, photosUrl, shareText)} target="_blank" rel="noreferrer">
+                Отправить в WhatsApp
+              </a>
+            </span>
+          </div>
+        )}
+      </section>
     </>
   );
 }

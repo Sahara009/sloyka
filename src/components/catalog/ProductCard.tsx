@@ -4,6 +4,7 @@ import { ProductVisual } from "@/components/art/ProductArt";
 import { Shape, type ShapeName } from "@/components/ui/Shape";
 import { formatPrice } from "@/lib/format";
 import { CropPhoto } from "@/components/ui/CropPhoto";
+import { isRealPhoto } from "@/components/ui/Photo";
 
 const shapes: ShapeName[] = ["quatrefoil", "arch-scallop", "clover", "scallop"];
 const tones = [
@@ -20,7 +21,7 @@ export function ProductCard({ product, index = 0, simple }: { product: Product; 
   const from = hasPriceFrom(product);
   // фото с фоном — в спокойную арку, чтобы узорная маска его не съедала; кадр тот же, что в каталоге (правится в админке «Фото»)
   const pic = product.cover ?? product.image;
-  const isPhoto = !!pic?.startsWith("/photos/");
+  const isPhoto = isRealPhoto(pic);
   return (
     <Link href={`/catalog/${product.slug}`} className={`pcard ${simple ? "pcard--simple" : ""}`}>
       {simple ? (

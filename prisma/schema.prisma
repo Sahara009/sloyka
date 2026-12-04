@@ -146,6 +146,7 @@ model Order {
   paymentId       String? // id платежа в ЮKassa
   paymentProvider String? // yookassa
   paymentStatus   String? // pending | succeeded | canceled — как в ЮKassa
+  paidAt          DateTime? // когда оплачен — от него срок готовности (10 рабочих дней)
   refunded        Int         @default(0) // сколько вернули покупателю, ₽
   trackNumber     String?
   /// отправление в СДЭК (создаётся после оплаты или кнопкой в админке)
@@ -155,6 +156,9 @@ model Order {
   cdekError       String?
   cdekTries       Int         @default(0) // сколько раз создавали (номер в СДЭК: SL-XXX, SL-XXX-2…)
   items           OrderItem[]
+  /// секретная ссылка на фото перед отправкой: /order-photos/<photoToken>
+  photoToken      String?     @unique
+  photos          OrderPhoto[]
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
 
@@ -240,6 +244,35 @@ model AdminSession {
 }
 
 /// Кадр фото для карточек (админка → «Фото»): поверх кадров из src/data/photo-crops.ts
+/// Фото товаров, загруженные в админке (04.12). hidden=true у фото из файлов сайта — «убрать со страницы товара».
+model ProductPhoto {
+  id        String   @id @default(cuid())
+  slug      String // товар
+  src       String // /uploads/products/… (загружено) или /photos/… (фото из файлов сайта, которое скрыли)
+  width     Int      @default(0)
+  height    Int      @default(0)
+  sort      Int      @default(0)
+  isCover   Boolean  @default(false) // обложка в каталоге
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([slug])
+}
+
+/// Фото заказа перед отправкой (04.12): доказательство товарного вида. Удаляются сами через год.
+model OrderPhoto {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  src       String // /uploads/orders/<token>/<file>
+  width     Int      @default(0)
+  height    Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@index([createdAt])
+}
+
 model PhotoFrame {
   src       String   @id // путь фото, например /photos/mk-eden.webp
   left      Float // левый край кадра, в долях ширины фото

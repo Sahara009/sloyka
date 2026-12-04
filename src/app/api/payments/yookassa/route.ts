@@ -34,6 +34,8 @@ export async function POST(req: Request) {
         data: {
           paymentId: id,
           paymentStatus: "succeeded",
+          // когда оплачен — от этой даты считается срок готовности (04.12)
+          ...(order.paidAt ? {} : { paidAt: new Date() }),
           refunded: Math.round(p.refunded),
           // статус заказа двигаем только из «Новый», дальше им управляет менеджер
           ...(order.status === "NEW" ? { status: "PAID" as const } : {}),
@@ -42,11 +44,11 @@ export async function POST(req: Request) {
     }
     // отправление в СДЭК (если включено CDEK_AUTO_ORDERS) — ошибки пишутся в заказ, ответ ЮKassa не задерживаем
     if (first && order) void autoCreateCdekShipment(order.id);
-    if (first) await notify(paidText({ number: p.orderNumber, id: order?.id, total: p.amount, customerName: order?.customerName }));
+    if (first) await notify(paidText({ number: p.orderNumber, id: order?.id, total: p.amount, customerName: order?.customerName, createdAt: order?.createdAt }));
     // чек-лист «что напечатать» с кнопками (29.11)
     if (first && order) {
       const items = await db().orderItem.findMany({ where: { orderId: order.id } });
-      await sendOrderChecklist({ number: order.number, id: order.id, items: items.map((i) => ({ name: i.name, qty: i.qty, details: i.details, ref: i.ref })) }).catch(() => {});
+      await sendOrderChecklist({ number: order.number, id: order.id, items: items.map((i) => ({ name: i.name, qty: i.qty, details: i.details, ref: i.ref })), createdAt: order.createdAt }).catch(() => {});
     }
   } else if (p.status === "canceled") {
     if (order && order.paymentStatus !== "canceled" && order.paymentStatus !== "succeeded") {

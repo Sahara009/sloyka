@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ProductVisual } from "@/components/art/ProductArt";
 import { useCart } from "@/components/cart/CartProvider";
-import { Photo } from "@/components/ui/Photo";
+import { Photo, isRealPhoto } from "@/components/ui/Photo";
 import { Shape } from "@/components/ui/Shape";
 import { Swatches } from "@/components/ui/Swatches";
 import { allColors, colorById } from "@/data/palette";
@@ -128,7 +128,7 @@ export function ProductView({ product, children }: { product: Product; children?
     return list.length > 1 ? list : [];
   }, [product]);
 
-  const isPhoto = !!mainImage?.startsWith("/photos/");
+  const isPhoto = isRealPhoto(mainImage);
   const optionGroups = Array.from(new Set(product.options?.map((o) => o.group ?? "") ?? []));
 
   const onAdd = () => {

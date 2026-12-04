@@ -4,7 +4,7 @@ import { cdekConfigured, cdekQuote, type DeliveryMethod } from "@/lib/integratio
 import { marketplaceRange, pack } from "@/lib/shipping";
 import { getProduct } from "@/lib/server/catalog";
 import { getShippingData } from "@/lib/server/shipping";
-import { DELIVERY_PAID_ON_RECEIPT, cdekReceiverPrice } from "@/data/settings";
+import { DELIVERY_MARGIN_G, DELIVERY_PAID_ON_RECEIPT, cdekReceiverPrice } from "@/data/settings";
 
 const schema = z.object({
   city: z.string().trim().min(2).max(120),
@@ -57,11 +57,24 @@ export async function POST(req: Request) {
   let cdekExact = false;
   if (cdekConfigured()) {
     try {
-      const q = await cdekQuote(cityCode ?? city, packing);
-      // доставку платит получатель — показываем, сколько он заплатит в СДЭК (НДС, наклейки, комиссия банка)
-      for (const o of q)
-        options.push({ method: o.method, price: DELIVERY_PAID_ON_RECEIPT ? cdekReceiverPrice(o.price, packing.boxes.length) : o.price, days: o.days, approx: false });
-      cdekExact = q.length > 0;
+      const to = cityCode ?? city;
+      if (DELIVERY_PAID_ON_RECEIPT) {
+        // доставку платит получатель — показываем вилку того, что он заплатит в СДЭК (НДС, наклейки, комиссия банка):
+        // от — по подобранным коробкам, до — с запасом веса (упаковку собираем перед отправкой)
+        const padded = { ...packing, boxes: packing.boxes.map((b, i) => (i === 0 ? { ...b, weight: b.weight + DELIVERY_MARGIN_G } : b)) };
+        const [q, qMax] = await Promise.all([cdekQuote(to, packing), cdekQuote(to, padded).catch(() => [])]);
+        for (const o of q) {
+          const min = cdekReceiverPrice(o.price, packing.boxes.length);
+          const top = qMax.find((x) => x.method === o.method);
+          const max = Math.max(min, top ? cdekReceiverPrice(top.price, packing.boxes.length) : Math.round(min * 1.25));
+          options.push({ method: o.method, min, max, days: o.days, approx: false });
+        }
+        cdekExact = q.length > 0;
+      } else {
+        const q = await cdekQuote(to, packing);
+        for (const o of q) options.push({ method: o.method, price: o.price, days: o.days, approx: false });
+        cdekExact = q.length > 0;
+      }
     } catch (e) {
       console.warn("[delivery] СДЭК:", e instanceof Error ? e.message : e);
     }

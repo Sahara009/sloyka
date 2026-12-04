@@ -8,6 +8,7 @@
  */
 import { formatPrice, site } from "@/lib/format";
 import { contactLabels, type ContactVia } from "@/lib/contact";
+import { fmtDate, fmtDateTime, PRODUCTION_WORK_DAYS, readyBy } from "@/lib/order-dates";
 
 /**
  * Адрес Telegram API. Если с сервера api.telegram.org недоступен (в РФ бывает), можно указать прокси
@@ -68,6 +69,8 @@ type OrderInfo = {
   comment?: string | null;
   /** город — без адреса */
   city?: string;
+  /** когда оформлен (по умолчанию — сейчас) */
+  createdAt?: Date;
 };
 
 const adminLink = (o: { id?: string }) => (o.id ? `\n<a href="${site.url}/admin/orders/${o.id}">Открыть в админке</a>` : "");
@@ -82,11 +85,21 @@ export function newOrderText(o: OrderInfo) {
     // персональные данные покупателя в Telegram не отправляем (26.11, Политика): имя, телефон, почту, адрес и связь — смотреть в админке
     ...(o.contactVia ? [`📲 Удобная связь: ${contactLabels[o.contactVia]}`] : []),
     `📦 ${esc(o.delivery)}${o.city ? `, ${esc(o.city)}` : ""}`,
+    `🕒 Оформлен: ${fmtDateTime(o.createdAt ?? new Date())}`,
   ].join("\n") + adminLink(o);
 }
 
-export const paidText = (o: { number: string; id?: string; total: number; customerName?: string }) =>
-  `✅ <b>Оплачен заказ ${o.number}</b> — ${formatPrice(o.total)}` + adminLink(o);
+export const paidText = (o: { number: string; id?: string; total: number; customerName?: string; createdAt?: Date; paidAt?: Date }) => {
+  const paid = o.paidAt ?? new Date();
+  return (
+    [
+      `✅ <b>Оплачен заказ ${o.number}</b> — ${formatPrice(o.total)}`,
+      ...(o.createdAt ? [`🕒 Оформлен: ${fmtDateTime(o.createdAt)}`] : []),
+      `💳 Оплачен: ${fmtDateTime(paid)}`,
+      `⏳ Готовность: до ${fmtDate(readyBy(paid))} (${PRODUCTION_WORK_DAYS} рабочих дней)`,
+    ].join("\n") + adminLink(o)
+  );
+};
 
 export const canceledText = (o: { number: string; id?: string }) => `⚪️ Заказ ${o.number}: оплата не прошла или отменена` + adminLink(o);
 
