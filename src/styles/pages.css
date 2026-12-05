@@ -1064,3 +1064,26 @@
 .order-photos__list { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
 .order-photos__list li { display: grid; gap: 6px; }
 .order-photos__list img { width: 100%; height: auto; border-radius: 18px; display: block; }
+
+/* конструктор стоек на телефоне (заказчик, 05.12): картинка закреплена сверху, под ней строка ярусов —
+   листаешь подиумы и сразу переключаешь ярус, не поднимаясь наверх */
+.tier-strip { display: none; }
+@media (max-width: 900px) {
+  .cfg__stage-wrap.has-tiers .cfg__stage { aspect-ratio: 2 / 1; }
+  .cfg__stage-wrap.has-tiers .cfg__height { left: 10px; bottom: 10px; padding: 4px 10px; font-size: 12px; }
+  .tier-strip {
+    display: flex; gap: 6px; list-style: none; margin: 8px 0 0; padding: 0 0 2px; overflow-x: auto; scrollbar-width: none;
+  }
+  .tier-strip::-webkit-scrollbar { display: none; }
+  .tier-strip li {
+    flex: 1 0 auto; min-width: 0; display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper);
+  }
+  .tier-strip li.is-active { border-color: var(--choc); box-shadow: 0 0 0 1px var(--choc) inset; }
+  .tier-strip li.is-gap { border-color: var(--bordeaux); }
+  .tier-strip .tier-list__pick { display: grid; grid-template-columns: none; gap: 0; padding: 5px 8px 6px 10px; flex: 1; white-space: nowrap; }
+  .tier-strip .tier-list__pick .small { font-size: 10px; letter-spacing: .02em; }
+  .tier-strip .tier-list__pick b { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+  .tier-strip .link-btn { padding: 0 8px 0 2px; font-size: 13px; }
+  /* в панели тот же список не дублируем */
+  .cfg__stage-wrap.has-tiers ~ .cfg__panel .tier-list--slots { display: none; }
+}

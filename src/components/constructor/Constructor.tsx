@@ -749,9 +749,29 @@ function MarketBuilder() {
   const groups = Array.from(new Set(marketPodiums.map((p) => p.group)));
   const activeSlot = Math.min(active, levels);
 
+  // ярусы: в панели списком; на телефоне ещё и строкой под закреплённой картинкой (заказчик, 05.12) —
+  // чтобы, листая подиумы вниз, переключать ярус не возвращаясь наверх
+  const tierList = (cls: string, short = false) => (
+    <ol className={cls} aria-label="Ярусы сверху вниз">
+      {slots.map((id, k) => (
+        <li key={k} className={`${activeSlot === k ? "is-active" : ""} ${gap === k ? "is-gap" : ""}`}>
+          <button type="button" className="tier-list__pick" onClick={() => setActive(k)} disabled={k === 0 && top === "diadem"} aria-pressed={activeSlot === k}>
+            <span className="muted small">{short ? (k === levels ? "Приставной" : `Ярус ${levels - k}`) : slotLabel(k)}</span>
+            <b>{id ? podiumNames[id] : k === levels ? (short ? "—" : "не обязательно") : "выбрать"}</b>
+          </button>
+          {id && !(k === 0 && top === "diadem") && (
+            <button type="button" className="link-btn" onClick={() => pick(k, null)} aria-label={`Убрать ${podiumNames[id]}`}>
+              ✕
+            </button>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
     <div className="cfg__layout">
-      <div className="cfg__stage-wrap">
+      <div className={`cfg__stage-wrap ${step === "podiums" ? "has-tiers" : ""}`}>
         <div className="cfg__stage bg-stripes-sage">
           <div className="cfg__stack cfg__stack--market" key={baseId}>
             <StandView
@@ -771,6 +791,7 @@ function MarketBuilder() {
           <span className="cfg__height">{picked.length ? `${picked.length} ${picked.length === 1 ? "подиум" : picked.length < 5 ? "подиума" : "подиумов"}` : "без подиумов"}</span>
         </div>
         <p className="cfg__name">Стенд {base.name}</p>
+        {step === "podiums" && tierList("tier-strip", true)}
       </div>
 
       <div className="cfg__panel">
@@ -838,21 +859,7 @@ function MarketBuilder() {
                 ))}
               </div>
 
-              <ol className="tier-list tier-list--slots" aria-label="Ярусы сверху вниз">
-                {slots.map((id, k) => (
-                  <li key={k} className={`${activeSlot === k ? "is-active" : ""} ${gap === k ? "is-gap" : ""}`}>
-                    <button type="button" className="tier-list__pick" onClick={() => setActive(k)} disabled={k === 0 && top === "diadem"}>
-                      <span className="muted small">{slotLabel(k)}</span>
-                      <b>{id ? podiumNames[id] : k === levels ? "не обязательно" : "выбрать"}</b>
-                    </button>
-                    {id && !(k === 0 && top === "diadem") && (
-                      <button type="button" className="link-btn" onClick={() => pick(k, null)} aria-label={`Убрать ${podiumNames[id]}`}>
-                        ✕
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ol>
+              {tierList("tier-list tier-list--slots")}
               {problem && picked.length > 0 && <p className="error">{problem}</p>}
               {slots[0] === "diadem" && (
                 <div className="diadem-pick">

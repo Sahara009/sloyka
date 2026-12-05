@@ -7,7 +7,7 @@
  */
 export async function compressImage(file: File, maxSide: number, maxBytes: number): Promise<{ blob: Blob; w: number; h: number }> {
   // поворот по EXIF современные браузеры применяют сами
-  const bmp = await createImageBitmap(file);
+  const bmp = await decode(file);
   let side = maxSide;
   for (let attempt = 0; attempt < 6; attempt++) {
     const k = Math.min(1, side / Math.max(bmp.width, bmp.height));
@@ -18,7 +18,7 @@ export async function compressImage(file: File, maxSide: number, maxBytes: numbe
     const ctx = canvas.getContext("2d")!;
     ctx.fillStyle = "#fff"; // прозрачный PNG → белый фон
     ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(bmp, 0, 0, w, h);
+    ctx.drawImage("img" in bmp ? bmp.img : bmp, 0, 0, w, h);
     for (const q of [0.86, 0.78, 0.7, 0.6]) {
       let blob = await toBlob(canvas, "image/webp", q);
       if (blob.type !== "image/webp") blob = await toBlob(canvas, "image/jpeg", q);
@@ -31,6 +31,25 @@ export async function compressImage(file: File, maxSide: number, maxBytes: numbe
   }
   bmp.close();
   throw new Error("Не получилось сжать фото");
+}
+
+/** Открыть картинку. Если createImageBitmap не справился (старый Safari) — через обычный <img> */
+async function decode(file: File): Promise<ImageBitmap | { width: number; height: number; img: HTMLImageElement; close(): void }> {
+  try {
+    return await createImageBitmap(file);
+  } catch {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return { width: img.naturalWidth, height: img.naturalHeight, img, close: () => URL.revokeObjectURL(url) };
+    } catch {
+      URL.revokeObjectURL(url);
+      // чаще всего HEIC с iPhone на компьютере: Chrome и Windows его не открывают
+      throw new Error("браузер не может открыть этот формат — сохраните фото как JPG или загрузите с телефона");
+    }
+  }
 }
 
 const toBlob = (c: HTMLCanvasElement, type: string, q: number) =>

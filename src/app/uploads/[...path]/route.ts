@@ -11,7 +11,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path: s
   const ext = parts[parts.length - 1].split(".").pop()!.toLowerCase();
   if (!types[ext]) return new Response("Not found", { status: 404 });
   try {
-    const buf = await readFile(path.join(uploadDir(), ...parts));
+    const buf = await readFile(path.join(/*turbopackIgnore: true*/ uploadDir(), ...parts));
     return new Response(new Uint8Array(buf), {
       headers: {
         "Content-Type": types[ext],

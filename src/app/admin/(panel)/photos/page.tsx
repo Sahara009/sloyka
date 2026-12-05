@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { imageSizes } from "@/data/images";
 import { photoCrops } from "@/data/photo-crops";
-import { lineTitles, products, type Line } from "@/data/products";
+import { lineTitles, type Line } from "@/data/products";
 import { CropPhoto } from "@/components/ui/CropPhoto";
+import { isRealPhoto, photoSize } from "@/components/ui/Photo";
+import { getProducts } from "@/lib/server/catalog";
 import { autoFrame, type Frame } from "@/lib/frame";
 import { getPhotoFrames } from "@/lib/server/frames";
 import { hasDb } from "@/lib/server/db";
@@ -10,13 +11,17 @@ import { FrameEditor } from "./FrameEditor";
 
 type Item = { src: string; names: string[]; group: string; aspect: number };
 
-/** Фото, которые показываются в рамке: обложки товаров (каталог + арки на главной) и фото в блоке «Знакомьтесь» */
-function photoItems(): Item[] {
+/**
+ * Фото, которые показываются в рамке: обложки товаров (каталог + арки на главной) и фото в блоке «Знакомьтесь».
+ * Обложки — с учётом фото из админки (загруженная обложка, скрытые старые).
+ */
+async function photoItems(): Promise<Item[]> {
+  const products = await getProducts({ includeHidden: true });
   const map = new Map<string, Item>();
   map.set("/photos/dei-dolci-white.webp", { src: "/photos/dei-dolci-white.webp", names: ["Главная — блок «Знакомьтесь, Sloyka»"], group: "Главная", aspect: 0.8 });
   for (const p of products) {
     const pic = p.cover ?? p.image;
-    if (!pic?.startsWith("/photos/")) continue;
+    if (!pic || !isRealPhoto(pic)) continue;
     const it = map.get(pic) ?? { src: pic, names: [], group: lineTitles[p.line as Line] ?? p.line, aspect: 1 };
     if (!it.names.includes(p.name)) it.names.push(p.name);
     map.set(pic, it);
@@ -30,12 +35,12 @@ type Props = { searchParams: Promise<{ src?: string; msg?: string }> };
 
 export default async function AdminPhotos({ searchParams }: Props) {
   const { src, msg } = await searchParams;
-  const items = photoItems();
+  const items = await photoItems();
   const saved = await getPhotoFrames();
   const current = items.find((i) => i.src === src);
 
   if (current) {
-    const size = (imageSizes[current.src] ?? [600, 600]) as [number, number];
+    const size = photoSize(current.src);
     const fileFrame: Frame = photoCrops[current.src] ?? autoFrame(size);
     return (
       <>
@@ -73,7 +78,7 @@ export default async function AdminPhotos({ searchParams }: Props) {
             {items
               .filter((i) => i.group === g)
               .map((i) => {
-                const w = imageSizes[i.src]?.[0] ?? 0;
+                const w = photoSize(i.src)[0];
                 return (
                   <li key={i.src}>
                     <Link href={`/admin/photos?src=${encodeURIComponent(i.src)}`}>

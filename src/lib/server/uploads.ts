@@ -8,7 +8,7 @@ import { randomBytes } from "node:crypto";
  * UPLOAD_DIR (на сервере — /var/www/sloyka-uploads), локально — папка uploads в проекте.
  * Отдаются по адресу /uploads/… (src/app/uploads/[...path]/route.ts).
  */
-export const uploadDir = () => process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
+export const uploadDir = () => process.env.UPLOAD_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), "uploads");
 
 /** Пускаем только картинки: проверяем первые байты файла, а не расширение */
 export function imageType(buf: Buffer): "webp" | "jpg" | "png" | null {
@@ -30,19 +30,19 @@ export async function saveImage(subdir: string, buf: Buffer, w: number, h: numbe
   if (buf.length > MAX_UPLOAD) throw new Error("Файл слишком большой");
   const safe = subdir.replace(/[^a-z0-9/_-]/gi, "");
   const name = `${Date.now().toString(36)}${randomBytes(4).toString("hex")}-${Math.round(w)}x${Math.round(h)}.${ext}`;
-  const dir = path.join(uploadDir(), safe);
+  const dir = path.join(/*turbopackIgnore: true*/ uploadDir(), safe);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, name), buf);
+  await writeFile(path.join(/*turbopackIgnore: true*/ dir, name), buf);
   return `/uploads/${safe}/${name}`;
 }
 
 /** Удалить загруженный файл по его адресу /uploads/… (чужие пути не трогаем) */
 export async function deleteImage(src: string) {
   if (!src.startsWith("/uploads/") || src.includes("..")) return;
-  await rm(path.join(uploadDir(), src.slice("/uploads/".length)), { force: true });
+  await rm(path.join(/*turbopackIgnore: true*/ uploadDir(), src.slice("/uploads/".length)), { force: true });
 }
 
 export async function deleteDir(rel: string) {
   if (rel.includes("..") || !rel) return;
-  await rm(path.join(uploadDir(), rel), { recursive: true, force: true });
+  await rm(path.join(/*turbopackIgnore: true*/ uploadDir(), rel), { recursive: true, force: true });
 }
