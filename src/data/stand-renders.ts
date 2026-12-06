@@ -1,67 +1,83 @@
 /*
- * Рендеры стоек Sloyka Market (заказчик, 04.11): каждая деталь отдельно, одна камера (изометрия, без перспективы).
+ * Рендеры стоек Sloyka Market (заказчик, пересняты 06.12 с новой камеры): каждая деталь отдельно, одна камера (изометрия, без перспективы).
  * Сайт собирает стойку сам: ставит подиумы на ступени ножек по сантиметрам и перекрашивает каждую деталь.
  * Файлы: public/products/stand/<деталь>.webp (осветлены, обрезаны по силуэту, уменьшены в 0.6 раза).
- * parts — где деталь лежала в исходном кадре 1920×1080: [x, y, ширина, высота] в px кадра.
+ * parts — где деталь лежала в исходном кадре 2500×1500: [x, y, ширина, высота] в px кадра.
  * U, V, Z — куда смещается картинка на 1 см: вдоль подиума (вправо), вглубь (назад), вверх.
+ *   Посчитаны по самим рендерам: расстояние между боковинами 25/20 см, шаг полос навеса, высота боковин.
  * Q — точка кадра для ножек: середина по ширине, передний край, уровень стола.
  * Подиум стоит на ступени: задний край — по заднему краю ступени (ступень 7 см), низ — на высоте этажа;
  * Маркиза свисает на 3 см ниже этажа (drop). Приставной — на столе перед стойкой.
- * Ножки -21 не нужны: это те же боковины, сдвинутые на 2 см к центру.
+ * Ножки под подиумы 21 см — отдельные рендеры (-21): боковины ближе к центру.
+ * Корона: навес, крючки и таблички в исходном кадре стояли на уровне низа стоек — подняты на высоту стоек (25,33 см).
  */
 type XY = [number, number];
-export const SR = { U: [18.08, 4.12] as XY, V: [18.86, -3.73] as XY, Z: [0.0, -25.7] as XY };
+export const SR = { U: [16.4, 5.7] as XY, V: [18.72, -4.99] as XY, Z: [0.0, -23.71] as XY };
 export const STEP_CM = 7;
 
 export const srParts: Record<string, [number, number, number, number]> = {
-  "legs-babylon-l": [536, 204, 411, 640],
-  "legs-babylon-r": [970, 303, 412, 640],
-  "logo-paris-l": [716, 642, 199, 275],
-  "logo-paris-r": [1150, 740, 199, 275],
-  "legs-paris-l": [538, 458, 410, 512],
-  "legs-paris-r": [973, 558, 409, 511],
-  "legs-florence-l": [604, 504, 276, 433],
-  "legs-florence-r": [1039, 603, 276, 433],
-  "podium-cascade-1": [653, 463, 611, 213],
-  "podium-cascade-2": [653, 452, 610, 236],
-  "podium-cascade-3": [653, 441, 611, 259],
-  "podium-tribune-2": [667, 373, 586, 375],
-  "podium-tribune-3": [667, 373, 586, 375],
-  "podium-amphitheatre": [664, 377, 588, 372],
-  "podium-amphitheatre-6": [663, 268, 590, 372],
-  "podium-agora": [667, 392, 582, 345],
-  "podium-diadem": [667, 487, 582, 169],
-  "podium-marseille-21": [698, 507, 523, 130],
-  "podium-marseille-25": [661, 499, 599, 147],
-  "podium-marquise-21": [697, 466, 519, 199],
-  "podium-marquise-25": [657, 458, 595, 216],
-  "podium-loge-1": [667, 487, 582, 169],
-  "podium-loge-2": [667, 487, 582, 169],
-  "podium-loge-3": [667, 487, 582, 169],
-  "podium-patio-1": [662, 483, 589, 180],
-  "podium-patio-2": [664, 483, 589, 179],
-  "podium-patio-3": [663, 483, 589, 179],
-  "diadem-pusety-l": [806, 166, 191, 382],
-  "diadem-pusety-r": [1026, 217, 191, 382],
-  "diadem-chains-l": [788, 64, 227, 487],
-  "diadem-chains-r": [1009, 114, 227, 488],
-  "crown-post": [668, 284, 580, 780], // общий габарит стоек — по нему ставим корону
-  "crown-post-l": [668, 284, 580, 780], // левая стойка с переходником — за подиумами
-  "crown-post-r": [1162, 391, 60, 655], // правая стойка — перед подиумами (заказчик, 14.11)
-  // маркиза — 6 полос слева направо (рендер заказчика 13.11): нечётные — цвет 1, чётные — цвет 2
-  "crown-s1": [661, 178, 162, 192],
-  "crown-s2": [745, 197, 162, 192],
-  "crown-s3": [829, 217, 163, 191],
-  "crown-s4": [913, 236, 163, 192],
-  "crown-s5": [997, 255, 163, 192],
-  "crown-s6": [1081, 274, 163, 192],
+  "crown-frame-1": [1147, 379, 278, 240],
+  "crown-frame-2": [1125, 377, 321, 227],
+  "crown-hooks": [1155, 248, 286, 213],
+  "crown-plate-1": [1146, 375, 286, 247],
+  "crown-plate-2": [1126, 376, 326, 228],
+  "crown-plate-3": [1149, 361, 284, 250],
+  "crown-post": [1020, 199, 537, 778],
+  "crown-post-l": [1020, 199, 537, 778],
+  "crown-post-r": [1474, 348, 57, 613],
+  "crown-s1": [1023, 115, 153, 189],
+  "crown-s2": [1100, 141, 152, 190],
+  "crown-s3": [1176, 168, 153, 190],
+  "crown-s4": [1252, 195, 153, 189],
+  "crown-s5": [1329, 221, 153, 190],
+  "crown-s6": [1405, 248, 153, 190],
+  "diadem-chains-l": [1137, 391, 208, 466],
+  "diadem-chains-r": [1338, 461, 208, 466],
+  "diadem-pusety-l": [1154, 479, 175, 368],
+  "diadem-pusety-r": [1355, 549, 175, 368],
+  "legs-babylon-l": [880, 502, 407, 622],
+  "legs-babylon-l-21": [921, 516, 407, 623],
+  "legs-babylon-r": [1290, 644, 407, 623],
+  "legs-babylon-r-21": [1249, 630, 407, 623],
+  "legs-florence-l": [946, 602, 275, 422],
+  "legs-florence-l-21": [987, 616, 275, 422],
+  "legs-florence-r": [1356, 745, 274, 421],
+  "legs-florence-r-21": [1315, 731, 275, 421],
+  "legs-paris-l": [880, 561, 407, 504],
+  "legs-paris-l-21": [921, 575, 407, 504],
+  "legs-paris-r": [1290, 704, 407, 504],
+  "legs-paris-r-21": [1249, 689, 407, 504],
+  "logo-paris-l": [1079, 762, 157, 198],
+  "logo-paris-l-21": [1120, 776, 157, 199],
+  "logo-paris-r": [1489, 905, 157, 198],
+  "logo-paris-r-21": [1448, 890, 157, 199],
+  "podium-agora": [1018, 698, 541, 375],
+  "podium-amphitheatre": [1015, 685, 547, 401],
+  "podium-amphitheatre-12": [1015, 685, 547, 401],
+  "podium-amphitheatre-6": [1015, 685, 547, 401],
+  "podium-cascade-1": [1004, 754, 569, 257],
+  "podium-cascade-2": [1004, 748, 569, 275],
+  "podium-cascade-3": [1004, 740, 569, 296],
+  "podium-diadem": [1018, 776, 541, 214],
+  "podium-loge-1": [1018, 776, 541, 214],
+  "podium-loge-2": [1018, 776, 541, 214],
+  "podium-loge-3": [1018, 776, 541, 214],
+  "podium-marquise-21": [1045, 764, 484, 231],
+  "podium-marquise-25": [1010, 752, 553, 254],
+  "podium-marseille-21": [1045, 797, 489, 171],
+  "podium-marseille-25": [1011, 785, 557, 195],
+  "podium-patio-1": [1015, 786, 547, 222],
+  "podium-patio-2": [1015, 774, 547, 222],
+  "podium-patio-3": [1015, 774, 547, 222],
+  "podium-tribune-2": [1016, 680, 544, 405],
+  "podium-tribune-3": [1016, 680, 544, 405],
 };
 export const srSrc = (name: string) => `/products/stand/${name}.webp`;
 
-export const srBases: Record<string, { Q: XY; floors: number[]; L: string; R: string; logoL?: string; logoR?: string }> = {
-  babylon: {"Q": [758.7, 892.3], "floors": [7.5, 14.5, 21.5], "L": "legs-babylon-l", "R": "legs-babylon-r"},
-  paris: {"Q": [760.7, 1018.3], "floors": [5.5, 11, 16.5], "L": "legs-paris-l", "R": "legs-paris-r", "logoL": "logo-paris-l", "logoR": "logo-paris-r"},
-  florence: {"Q": [826.9, 985.3], "floors": [7.5, 14.5], "L": "legs-florence-l", "R": "legs-florence-r"},
+export const srBases: Record<string, { Q: XY; floors: number[]; logo?: boolean }> = {
+  babylon: { Q: [1089.9, 1193.5], floors: [7.5, 14.5, 21.5] },
+  paris: { Q: [1089.9, 1134.5], floors: [5.5, 11, 16.5], logo: true },
+  florence: { Q: [1155.9, 1093.5], floors: [7.5, 14.5] },
 };
 
 /** Габариты по матрице (глубина D, высота H, см) и свес вниз под этаж */
@@ -89,6 +105,15 @@ export const srPodiums: Record<string, { D: number; H: number; drop: number }> =
 /** Корона: стойки с переходником встают на верхний этаж у задней стенки, шапка — сверху */
 export const srCrown = { D: 6.49, H: 25.33 };
 
+/** Корона (заказчик, 06.12): навес на двух стойках + либо табличка под логотип (3 вида, у 1 и 2 есть рамка), либо 4 крючка */
+export type CrownKind = "plate-1" | "plate-2" | "plate-3" | "hooks";
+export const crownKinds: { id: CrownKind; name: string; frame: boolean }[] = [
+  { id: "plate-1", name: "Табличка 1 с рамкой", frame: true },
+  { id: "plate-2", name: "Табличка 2 с рамкой", frame: true },
+  { id: "plate-3", name: "Табличка 3", frame: false },
+  { id: "hooks", name: "4 крючка", frame: false },
+];
+
 export type DiademInsert = "pusety" | "chains";
 export const diademInserts: { id: DiademInsert; name: string }[] = [
   { id: "pusety", name: "для пусетов" },
@@ -100,7 +125,7 @@ export type StandSceneInput = {
   base: string;
   /** сверху вниз: [верхний ярус, …, ярус 1, приставной]; null — пусто */
   slots: (string | null)[];
-  colors: { legs: string; slots: string[]; logo?: string | null; crown?: { post: string; cap1: string; cap2: string } | null; diadem?: { l: string; r: string } | null };
+  colors: { legs: string; slots: string[]; logo?: string | null; crown?: { post: string; cap1: string; cap2: string; kind?: CrownKind; deco?: string; frame?: string } | null; diadem?: { l: string; r: string } | null };
   inserts?: { l: DiademInsert; r: DiademInsert };
 };
 
@@ -120,18 +145,17 @@ export function standScene({ base, slots, colors, inserts }: StandSceneInput) {
     const [x, y, w, h] = srParts[name];
     out.push({ key, src: srSrc(name), color, x: x + d[0], y: y + d[1], w, h });
   };
-  // узкие подиумы (21 см) — боковины ближе к центру на 2 см с каждой стороны
-  const narrow = slots.some((id) => id?.endsWith("-21"));
-  const sh = narrow ? proj(2, 0, 0) : ([0, 0] as XY);
-  const neg: XY = [-sh[0], -sh[1]];
+  // узкие подиумы (21 см) — ножки с боковинами ближе к центру (свой рендер)
+  const sfx = slots.some((id) => id?.endsWith("-21")) ? "-21" : "";
+  const z: XY = [0, 0];
   const top = b.floors[levels - 1];
   const crownD = add(add(b.Q, proj(0, STEP_CM * levels - srCrown.D / 2, top + srCrown.H / 2)), [-center("crown-post")[0], -center("crown-post")[1]]);
 
-  put("legs-l", b.L, colors.legs, sh);
-  if (b.logoL && colors.logo) put("logo-l", b.logoL, colors.logo, sh);
+  put("legs-l", `legs-${base}-l${sfx}`, colors.legs, z);
+  if (b.logo && colors.logo) put("logo-l", `logo-${base}-l${sfx}`, colors.logo, z);
   // правая (передняя) боковина — под ярусами, чтобы штырьки не торчали поверх подиумов (заказчик, 11.11)
-  put("legs-r", b.R, colors.legs, neg);
-  if (b.logoR && colors.logo) put("logo-r", b.logoR, colors.logo, neg);
+  put("legs-r", `legs-${base}-r${sfx}`, colors.legs, z);
+  if (b.logo && colors.logo) put("logo-r", `logo-${base}-r${sfx}`, colors.logo, z);
   // корона: переходник надевается на обе боковины сверху, на него — верхний подиум; стойки сзади (заказчик, 11.11)
   if (colors.crown) put("crown", "crown-post-l", colors.crown.post, crownD);
   // ярусы: дальние (верхние) раньше, ближние позже
@@ -155,6 +179,13 @@ export function standScene({ base, slots, colors, inserts }: StandSceneInput) {
     put("crown-r", "crown-post-r", colors.crown.post, crownD);
     // каждая следующая полоса перекрывает предыдущую (видим их правые торцы)
     for (let i = 1; i <= 6; i++) put(`cap${i}`, `crown-s${i}`, i % 2 ? colors.crown.cap1 : colors.crown.cap2, crownD);
+    const kind = colors.crown.kind ?? "plate-1";
+    const deco = colors.crown.deco ?? colors.crown.cap2;
+    if (kind === "hooks") put("hooks", "crown-hooks", deco, crownD);
+    else {
+      put("plate", `crown-${kind}`, deco, crownD);
+      if (crownKinds.find((k) => k.id === kind)?.frame) put("frame", `crown-frame-${kind.slice(-1)}`, colors.crown.frame ?? colors.crown.cap1, crownD);
+    }
   }
   const extra = slots[levels];
   if (extra) {

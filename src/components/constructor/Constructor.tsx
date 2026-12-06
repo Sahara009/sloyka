@@ -18,7 +18,7 @@ import {
 } from "@/data/parts";
 import { productBySlug } from "@/data/products";
 import { STAGE_UNITS, extraVisuals, legVisuals, podiumVisuals, type PartVisual } from "@/data/visuals";
-import { diademInserts, srSrc, type DiademInsert } from "@/data/stand-renders";
+import { crownKinds, diademInserts, srSrc, type CrownKind, type DiademInsert } from "@/data/stand-renders";
 import { StandView } from "./StandView";
 import { useCart } from "@/components/cart/CartProvider";
 import { Photo } from "@/components/ui/Photo";
@@ -603,7 +603,11 @@ function MarketBuilder() {
   // цвета (заказчик, 03.11): каждый подиум отдельно + ножки, логотип (Париж), корона
   const [color, setColor] = useState("raspberry-yogurt"); // ножки
   // корона: стойки с переходником — один цвет, шапка — 50/50 два цвета (заказчик, 03.11)
-  const [extraColors, setExtraColors] = useState<Record<"logo" | "crown" | "cap1" | "cap2", string>>({ logo: "white", crown: "raspberry-yogurt", cap1: "raspberry-yogurt", cap2: "white" });
+  // + табличка или крючки (deco) и рамка таблички (frame) — заказчик, 06.12
+  const [extraColors, setExtraColors] = useState<Record<"logo" | "crown" | "cap1" | "cap2" | "deco" | "frame", string>>({ logo: "white", crown: "raspberry-yogurt", cap1: "raspberry-yogurt", cap2: "white", deco: "white", frame: "raspberry-yogurt" });
+  // корона: табличка под логотип (3 вида) или 4 крючка
+  const [crownKind, setCrownKind] = useState<CrownKind>("plate-1");
+  const crownKindNow = crownKinds.find((k) => k.id === crownKind)!;
   const [paint, setPaint] = useState("legs");
   // ножки Париж: логотип в подарок, можно без него — останется вырез под наклейку (заказчик, 03.11)
   const [giftLogo, setGiftLogo] = useState(true);
@@ -644,7 +648,8 @@ function MarketBuilder() {
       setTop(sh.tp === "crown" || sh.tp === "diadem" ? sh.tp : "none");
       setColor(okColor(sh.c, "raspberry-yogurt"));
       const ec = (sh.ec ?? {}) as Record<string, unknown>;
-      setExtraColors({ logo: okColor(ec.logo, "white"), crown: okColor(ec.crown, "raspberry-yogurt"), cap1: okColor(ec.cap1, "raspberry-yogurt"), cap2: okColor(ec.cap2, "white") });
+      setExtraColors({ logo: okColor(ec.logo, "white"), crown: okColor(ec.crown, "raspberry-yogurt"), cap1: okColor(ec.cap1, "raspberry-yogurt"), cap2: okColor(ec.cap2, "white"), deco: okColor(ec.deco, "white"), frame: okColor(ec.frame, "raspberry-yogurt") });
+      if (crownKinds.some((k) => k.id === sh.ck)) setCrownKind(sh.ck as CrownKind);
       setGiftLogo(sh.gl !== false);
       const ins = (sh.in ?? {}) as Record<string, unknown>;
       const okIns = (v: unknown, d: DiademInsert) => (diademInserts.some((x) => x.id === v) ? (v as DiademInsert) : d);
@@ -698,7 +703,12 @@ function MarketBuilder() {
         base.price,
       ],
       ...(withCrown
-        ? [[`${crown.name} · стойки ${colorById(extraColors.crown).name}, шапка ${colorById(extraColors.cap1).name} / ${colorById(extraColors.cap2).name}`, crown.price] as [string, number]]
+        ? [
+            [
+              `${crown.name} · ${crownKindNow.name.toLowerCase()} (${colorById(extraColors.deco).name}${crownKindNow.frame ? `, рамка ${colorById(extraColors.frame).name}` : ""}) · стойки ${colorById(extraColors.crown).name}, навес ${colorById(extraColors.cap1).name} / ${colorById(extraColors.cap2).name}`,
+              crown.price,
+            ] as [string, number],
+          ]
         : []),
       ...filled.map((k) => {
         const p = marketPodiums.find((x) => x.id === slots[k])!;
@@ -707,15 +717,17 @@ function MarketBuilder() {
       }),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [base, slots, withCrown, color, slotColors, extraColors, giftLogo, inserts, insColors],
+    [base, slots, withCrown, color, slotColors, extraColors, giftLogo, inserts, insColors, crownKind],
   );
   const paintable = [
     { id: "legs", label: `Ножки ${base.name}`, value: color },
     ...(withCrown
       ? [
           { id: "crown", label: "Корона: стойки", value: extraColors.crown },
-          { id: "cap1", label: "Корона: шапка, ½ №1", value: extraColors.cap1 },
-          { id: "cap2", label: "Корона: шапка, ½ №2", value: extraColors.cap2 },
+          { id: "cap1", label: "Корона: навес, ½ №1", value: extraColors.cap1 },
+          { id: "cap2", label: "Корона: навес, ½ №2", value: extraColors.cap2 },
+          { id: "deco", label: crownKind === "hooks" ? "Корона: крючки" : "Корона: табличка", value: extraColors.deco },
+          ...(crownKindNow.frame ? [{ id: "frame", label: "Корона: рамка таблички", value: extraColors.frame }] : []),
         ]
       : []),
     ...filled.map((k) => ({ id: `s${k}`, label: `${slotLabel(k)} — ${podiumNames[slots[k]!]}`, value: slotColors[k] ?? color })),
@@ -731,12 +743,12 @@ function MarketBuilder() {
     const id = paintNow.id;
     if (id === "legs") setColor(c);
     else if (id === "il" || id === "ir") setInsColors((prev) => ({ ...prev, [id === "il" ? "l" : "r"]: c }));
-    else if (id === "logo" || id === "crown" || id === "cap1" || id === "cap2") setExtraColors((prev) => ({ ...prev, [id]: c }));
+    else if (id === "logo" || id === "crown" || id === "cap1" || id === "cap2" || id === "deco" || id === "frame") setExtraColors((prev) => ({ ...prev, [id]: c }));
     else setSlotColors((prev) => prev.map((x, k) => (`s${k}` === id ? c : x)));
   };
   const total = lines.reduce((s, [, p]) => s + p, 0);
   const pickedColors = [...filled].reverse().map((k) => slotColors[k] ?? color); // снизу вверх, как picked
-  const share = packState({ m: "m", b: baseId, s: slots, sc: slotColors, tp: top, c: color, ec: extraColors, gl: giftLogo, in: inserts, ic: insColors });
+  const share = packState({ m: "m", b: baseId, s: slots, sc: slotColors, tp: top, ck: crownKind, c: color, ec: extraColors, gl: giftLogo, in: inserts, ic: insColors });
   const code = ["M", base.id.slice(0, 3).toUpperCase(), picked.length, withCrown ? "C" : "0", [color, ...pickedColors].map(codeColor).join("")].join("-");
 
   const steps = [
@@ -783,7 +795,7 @@ function MarketBuilder() {
                 legs: color,
                 slots: slots.map((_, k) => slotColors[k] ?? color),
                 logo: baseId === "paris" ? color : null, // впадина под логотип — часть ножек
-                crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2 } : null,
+                crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2, kind: crownKind, deco: extraColors.deco, frame: extraColors.frame } : null,
                 diadem: slots[0] === "diadem" ? { l: insColor("l"), r: insColor("r") } : null,
               }}
             />
@@ -806,7 +818,8 @@ function MarketBuilder() {
             setActive(0);
             setSlotColors(Array(4).fill("raspberry-yogurt"));
             setColor("raspberry-yogurt");
-            setExtraColors({ logo: "white", crown: "raspberry-yogurt", cap1: "raspberry-yogurt", cap2: "white" });
+            setExtraColors({ logo: "white", crown: "raspberry-yogurt", cap1: "raspberry-yogurt", cap2: "white", deco: "white", frame: "raspberry-yogurt" });
+            setCrownKind("plate-1");
             setGiftLogo(true);
             setInserts({ l: "pusety", r: "chains" });
             setInsColors({ l: null, r: null });
@@ -858,6 +871,20 @@ function MarketBuilder() {
                   </button>
                 ))}
               </div>
+
+              {withCrown && (
+                <div className="diadem-pick">
+                  <p className="buy__label">Корона: под навесом табличка для логотипа или крючки</p>
+                  <div className="diadem-pick__row" role="radiogroup" aria-label="Вид короны">
+                    {crownKinds.map((k) => (
+                      <button key={k.id} type="button" role="radio" aria-checked={crownKind === k.id} className={`size ${crownKind === k.id ? "is-active" : ""}`} onClick={() => setCrownKind(k.id)}>
+                        {k.name}
+                      </button>
+                    ))}
+                  </div>
+                  {crownKind !== "hooks" && <p className="muted small">Логотип на табличку нанесём по вашему макету — пришлите его после оформления.</p>}
+                </div>
+              )}
 
               {tierList("tier-list tier-list--slots")}
               {problem && picked.length > 0 && <p className="error">{problem}</p>}
@@ -928,7 +955,7 @@ function MarketBuilder() {
                 className="link-btn"
                 onClick={() => {
                   setSlotColors((prev) => prev.map(() => color));
-                  setExtraColors((prev) => ({ ...prev, crown: color, cap1: color, cap2: color }));
+                  setExtraColors((prev) => ({ ...prev, crown: color, cap1: color, cap2: color, frame: color }));
                 }}
               >
                 Сделать подиумы и корону в цвет ножек
@@ -947,7 +974,7 @@ function MarketBuilder() {
           onNext={next ? () => setStep(next) : undefined}
           onAdd={() =>
             add({
-              key: `market:${baseId}:${slots.map((id, k) => (id ? `${id}.${slotColors[k] ?? color}` : "_")).join("+")}:${slots[0] === "diadem" ? `${inserts.l}.${insColor("l")}.${inserts.r}.${insColor("r")}` : ""}:${withCrown}:${color}:${Object.values(extraColors).join(".")}:${baseId === "paris" && !giftLogo ? "nologo" : ""}`,
+              key: `market:${baseId}:${slots.map((id, k) => (id ? `${id}.${slotColors[k] ?? color}` : "_")).join("+")}:${slots[0] === "diadem" ? `${inserts.l}.${insColor("l")}.${inserts.r}.${insColor("r")}` : ""}:${withCrown ? crownKind : false}:${color}:${Object.values(extraColors).join(".")}:${baseId === "paris" && !giftLogo ? "nologo" : ""}`,
               name: `Стенд ${base.name}`,
               price: total,
               details: [...lines.map(([n]) => n), `Код сборки: ${code}`],
