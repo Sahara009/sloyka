@@ -129,6 +129,19 @@ export function ProductView({ product, children }: { product: Product; children?
   }, [product]);
 
   const isPhoto = isRealPhoto(mainImage);
+  // готовая стойка: слоты сверху вниз ← подиумы сборки снизу вверх (зоны p1…pN) и цвета деталей
+  const presetLevels = preset ? marketBases.find((b) => b.id === preset.base)!.levels : 0;
+  const presetSlots = preset ? slotsFromPicked(preset.podiums, presetLevels) : null;
+  const standColors = preset
+    ? {
+        legs: colorOf("legs"),
+        slots: slotsFromPicked(preset.podiums.map((_, i) => `p${i + 1}`), presetLevels).map((z) => (z ? colorOf(z) : colorOf("legs"))),
+        // Париж: подложка под логотип — цвет ножек
+        logo: preset.base === "paris" ? colorOf("legs") : null,
+        diadem: hasDiadem ? { l: colorOf("diadem-l"), r: colorOf("diadem-r") } : null,
+        crown: preset.crown ? { post: colorOf("crown"), cap1: colorOf("crown-cap1"), cap2: colorOf("crown-cap2") } : null,
+      }
+    : null;
   const optionGroups = Array.from(new Set(product.options?.map((o) => o.group ?? "") ?? []));
 
   const onAdd = () => {
@@ -152,6 +165,12 @@ export function ProductView({ product, children }: { product: Product; children?
         price: unit,
         details,
         image: variant?.image ?? option?.image ?? product.image,
+        // в корзине — та же картинка в выбранных цветах (заказчик, 07.12)
+        view: preset
+          ? { kind: "market", base: preset.base, inserts, slots: presetSlots!, colors: standColors! }
+          : !variant?.image && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z))
+            ? { kind: "layers", layers: layerZones.map((z) => ({ src: layerSrc(z)!, color: colorOf(z.sameAs ?? z.id) })) }
+            : undefined,
         ref: { kind: "product", slug: product.slug, option: optionId, logo: logo > 0 },
         art: product.art?.type === "table" ? { ...product.art, podiumColor: color, legColor: color2 } : product.art,
       },
@@ -170,16 +189,8 @@ export function ProductView({ product, children }: { product: Product; children?
           className="product__stand"
           base={preset.base}
           inserts={inserts}
-          // слоты сверху вниз ← подиумы сборки снизу вверх (зоны p1…pN)
-          slots={slotsFromPicked(preset.podiums, marketBases.find((b) => b.id === preset.base)!.levels)}
-          colors={{
-            legs: colorOf("legs"),
-            slots: slotsFromPicked(preset.podiums.map((_, i) => `p${i + 1}`), marketBases.find((b) => b.id === preset.base)!.levels).map((z) => (z ? colorOf(z) : colorOf("legs"))),
-            // Париж: впадина под логотип — цвет ножек; сам логотип вклеивается отдельно
-            logo: preset.base === "paris" ? colorOf("legs") : null,
-            diadem: hasDiadem ? { l: colorOf("diadem-l"), r: colorOf("diadem-r") } : null,
-            crown: preset.crown ? { post: colorOf("crown"), cap1: colorOf("crown-cap1"), cap2: colorOf("crown-cap2") } : null,
-          }}
+          slots={presetSlots!}
+          colors={standColors!}
         />
       ) : (diademSolo || soloPodium) && !shot ? (
         (() => {

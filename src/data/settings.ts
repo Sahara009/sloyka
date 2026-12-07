@@ -39,7 +39,7 @@ export function cdekReceiverPrice(tariff: number, boxes = 1) {
  * CDEK_INSURANCE_RATE — доля от объявленной стоимости (из тарифа заказчика; 0 — не добавлять).
  */
 export const CDEK_DECLARE_VALUE = true;
-export const CDEK_INSURANCE_RATE = 0; // TODO: ставку сбора уточнить у заказчика (например 0.0075 = 0,75 %)
+export const CDEK_INSURANCE_RATE = 0.0075; // 0,75 % (заказчик, 07.12: с 2000 ₽ — 15 ₽ + НДС)
 
 /*
  * Подарок к заказу (заказчик, 11.11): от 10 000 ₽ за товары (после промокода) — один подарок на выбор.

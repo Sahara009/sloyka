@@ -3,6 +3,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Art } from "@/data/products";
 import type { ItemRef } from "@/lib/pricing";
+import type { StandSceneInput } from "@/data/stand-renders";
+import type { HomeView } from "@/components/constructor/HomeStack";
+
+/** Как нарисовать позицию в корзине в выбранных цветах (заказчик, 07.12): сборка стойки, столик или слои товара */
+export type CartView =
+  | ({ kind: "market" } & StandSceneInput)
+  | ({ kind: "home" } & HomeView)
+  | { kind: "layers"; layers: { src: string; color: string }[] };
 
 export type CartItem = {
   /** Уникальный ключ позиции: товар + выбранные опции */
@@ -16,6 +24,8 @@ export type CartItem = {
   ref?: ItemRef;
   /** Фото товара (без фона) */
   image?: string;
+  /** Картинка в выбранных цветах — если есть, показываем её вместо фото */
+  view?: CartView;
   slug?: string;
 };
 

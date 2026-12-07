@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { ProductArt } from "@/components/art/ProductArt";
 import { Drip } from "@/components/ui/Drip";
 import { CloseIcon } from "@/components/ui/Icons";
-import { Photo } from "@/components/ui/Photo";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "./CartProvider";
+import { ItemArt } from "./ItemArt";
 
 /** Корзина-дровер: выезжает справа по кнопке в шапке и после «В корзину» */
 export function CartDrawer() {
@@ -72,7 +71,7 @@ export function CartDrawer() {
             <ul className="drawer__list">
               {items.map((i) => (
                 <li key={i.key} className="drawer__item">
-                  <div className="drawer__img">{i.image ? <Photo src={i.image} alt="" /> : i.art && <ProductArt art={i.art} />}</div>
+                  <div className="drawer__img"><ItemArt item={i} /></div>
                   <div className="drawer__info">
                     <p className="drawer__name">{i.name}</p>
                     {i.details && <p className="muted small">{i.details.join(" · ")}</p>}

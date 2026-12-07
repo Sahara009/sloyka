@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { ProductArt } from "@/components/art/ProductArt";
 import { Photo } from "@/components/ui/Photo";
 import { DEMO, demoQuote } from "@/lib/demo";
 import { applyPromoCode, findPromoCode } from "@/data/promocodes";
@@ -10,6 +9,7 @@ import { contactLabels, handleHint, handleRequired, type ContactVia } from "@/li
 import { DELIVERY_PAID_ON_RECEIPT, GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId } from "@/data/settings";
 import { formatPrice, site } from "@/lib/format";
 import { useCart } from "./CartProvider";
+import { ItemArt } from "./ItemArt";
 
 const deliveryOptions = [
   { id: "cdek-pvz", label: "СДЭК — пункт выдачи", hint: DELIVERY_PAID_ON_RECEIPT ? "Оплата при получении, точная цена — перед отправкой" : "Цена по тарифу СДЭК, входит в оплату" },
@@ -336,7 +336,7 @@ export function CartView() {
       <ul className="cart__list">
         {items.map((i) => (
           <li key={i.key} className="cart__item">
-            <div className="cart__art">{i.image ? <Photo src={i.image} alt={i.name} /> : i.art && <ProductArt art={i.art} />}</div>
+            <div className="cart__art"><ItemArt item={i} /></div>
             <div>
               <p className="cart__name">{i.name}</p>
               {i.details && (

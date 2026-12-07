@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { gapIn, pickedFromSlots, pruneBelow, slotReason, slotsFromPicked, validateStand } from "@/data/market-rules";
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { allColors, colorById, palette } from "@/data/palette";
 import {
   crown,
@@ -17,9 +17,10 @@ import {
   type PodiumId,
 } from "@/data/parts";
 import { productBySlug } from "@/data/products";
-import { STAGE_UNITS, extraVisuals, legVisuals, podiumVisuals, type PartVisual } from "@/data/visuals";
+import { legVisuals, podiumVisuals } from "@/data/visuals";
 import { crownKinds, diademInserts, srSrc, type CrownKind, type DiademInsert } from "@/data/stand-renders";
 import { StandView } from "./StandView";
+import { HomeStack } from "./HomeStack";
 import { useCart } from "@/components/cart/CartProvider";
 import { Photo } from "@/components/ui/Photo";
 import { Tinted } from "@/components/ui/Tinted";
@@ -231,32 +232,6 @@ function Bar({ total, code, share, lines, onAdd, nextLabel, onNext, blocked }: {
   );
 }
 
-/** Деталь на сцене: размер в процентах от ширины сцены, остальное — перекраска */
-function Piece({ v, color, className, style }: { v: PartVisual; color: string; className?: string; style?: CSSProperties }) {
-  const hex = colorById(color).hex;
-  return <Tinted base={v.base} color={hex} photo={v.photos?.[color]} className={className} style={{ width: `${(v.width / STAGE_UNITS) * 100}%`, ...style }} />;
-}
-
-/** Высота детали в единицах сцены (по пропорциям фото) */
-function unitsHeight(v: PartVisual) {
-  const [w, h] = imageSizes[v.base] ?? [1, 1];
-  return (h / w) * v.width;
-}
-
-/**
- * Раскладка столбика сверху вниз: детали стоят вплотную, как закрученные — стык не виден
- * (tuck верхней + head нижней). Отрицательный margin в % считается от ширины сцены —
- * поэтому всё в одних «единицах сцены».
- */
-function stackLayout<T extends { v: PartVisual }>(items: T[]) {
-  return items.map((it, i) => {
-    const prev = items[i - 1];
-    // низ верхней детали ниже точки крепления + штырь этой детали над её верхней гранью
-    const overlap = prev ? (prev.v.tuck * unitsHeight(prev.v) + (it.v.head ?? 0) * unitsHeight(it.v)) / STAGE_UNITS * 100 : 0;
-    return { ...it, style: { marginTop: overlap ? `-${overlap}%` : undefined, zIndex: items.length - i } as CSSProperties };
-  });
-}
-
 /* ---------------- Sloyka Podium: модульные столики ---------------- */
 
 type Part = "podium" | "leg" | "top" | "insert" | "balls1" | "balls2" | "spare";
@@ -379,31 +354,7 @@ function HomeBuilder() {
     <div className="cfg__layout">
       <div className="cfg__stage-wrap">
         <div className="cfg__stage bg-stripes-blue" aria-label={`Превью: ${name}`}>
-          <div className="cfg__stack" key={`${podium}-${mainLeg}-${topLeg}-${extra}`}>
-            {stackLayout([
-              { v: podiumVisuals[podium], color: colors.podium, key: "p" },
-              ...(T ? [{ v: legVisuals[T.id], color: colors.top, key: "t" }] : []),
-              { v: legVisuals[L.id], color: colors.leg, key: "l" },
-            ]).map(({ v, color, key, style }) => (
-              <span key={key} className="cfg__slot" style={{ ...style, width: `${(v.width / STAGE_UNITS) * 100}%` }}>
-                {/* шарики BonBon — под подиумом (в DOM раньше), вкладыш Fleur — поверх; это слои того же кадра, красятся отдельно */}
-                {key === "p" &&
-                  Object.entries(v.overlays ?? {})
-                    .filter(([id]) => id.startsWith("balls"))
-                    .map(([id, src]) => <Piece key={id} v={{ base: src, width: STAGE_UNITS, tuck: 0 }} color={id === "balls1" ? colors.balls1 : colors.balls2} className="cfg__overlay" />)}
-                <Piece v={{ ...v, width: STAGE_UNITS }} color={color} className="cfg__piece" />
-                {key === "p" && E && v.overlays?.[E.id] && <Piece v={{ base: v.overlays[E.id], width: STAGE_UNITS, tuck: 0 }} color={colors.insert} className="cfg__overlay" />}
-              </span>
-            ))}
-            {E?.id === "attico" && (
-              <Piece
-                v={extraVisuals.attico}
-                color={colors.podium}
-                className="cfg__piece cfg__piece--attico"
-                style={{ marginTop: `-${unitsHeight(legVisuals[L.id]) * 0.62 / STAGE_UNITS * 100}%`, zIndex: 5 }}
-              />
-            )}
-          </div>
+          <HomeStack key={`${podium}-${mainLeg}-${topLeg}-${extra}`} podium={podium} leg={mainLeg} top={topLeg} extra={extra} colors={colors} />
 
           <span className="cfg__height">↕ {height} см</span>
         </div>
@@ -564,6 +515,7 @@ function HomeBuilder() {
               price: total - (spareOpt?.price ?? 0),
               details: [...main.map(([n]) => n), `Код сборки: ${code}`],
               image: `/products/podium-${podium}.webp`,
+              view: { kind: "home", podium, leg: mainLeg, top: topLeg, extra, colors },
               art: { type: "table", podium, legs: T ? [mainLeg, T.id] : [mainLeg], podiumColor: colors.podium, legColor: colors.leg, extra: extra ?? undefined },
               ref: { kind: "home", podium, legs: T ? [mainLeg, T.id] : [mainLeg], extra, ...(withLogo ? { logo: true } : {}) },
             });
@@ -699,7 +651,7 @@ function MarketBuilder() {
   const lines: [string, number][] = useMemo(
     () => [
       [
-        `Ножки ${base.name} · ${colorById(color).name}${base.id === "paris" ? (giftLogo ? " · логотип в подарок (макет согласуем)" : " · без логотипа (вырез под наклейку)") : ""}`,
+        `Ножки ${base.name} · ${colorById(color).name}${base.id === "paris" ? `, подложка ${colorById(extraColors.logo).name}` : ""}${base.id === "paris" ? (giftLogo ? " · логотип в подарок (макет согласуем)" : " · без логотипа (вырез под наклейку)") : ""}`,
         base.price,
       ],
       ...(withCrown
@@ -721,6 +673,8 @@ function MarketBuilder() {
   );
   const paintable = [
     { id: "legs", label: `Ножки ${base.name}`, value: color },
+    // Париж: круглая подложка на наружной стороне передней ножки — свой цвет (заказчик, 07.12)
+    ...(base.id === "paris" ? [{ id: "logo", label: "Ножки Париж: подложка", value: extraColors.logo }] : []),
     ...(withCrown
       ? [
           { id: "crown", label: "Корона: стойки", value: extraColors.crown },
@@ -794,7 +748,7 @@ function MarketBuilder() {
               colors={{
                 legs: color,
                 slots: slots.map((_, k) => slotColors[k] ?? color),
-                logo: baseId === "paris" ? color : null, // впадина под логотип — часть ножек
+                logo: baseId === "paris" ? extraColors.logo : null, // подложка Парижа — свой цвет
                 crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2, kind: crownKind, deco: extraColors.deco, frame: extraColors.frame } : null,
                 diadem: slots[0] === "diadem" ? { l: insColor("l"), r: insColor("r") } : null,
               }}
@@ -955,7 +909,7 @@ function MarketBuilder() {
                 className="link-btn"
                 onClick={() => {
                   setSlotColors((prev) => prev.map(() => color));
-                  setExtraColors((prev) => ({ ...prev, crown: color, cap1: color, cap2: color, frame: color }));
+                  setExtraColors((prev) => ({ ...prev, logo: color, crown: color, cap1: color, cap2: color, frame: color }));
                 }}
               >
                 Сделать подиумы и корону в цвет ножек
@@ -979,6 +933,19 @@ function MarketBuilder() {
               price: total,
               details: [...lines.map(([n]) => n), `Код сборки: ${code}`],
               image: `/products/base-${baseId}.webp`,
+              view: {
+                kind: "market",
+                base: baseId,
+                slots,
+                inserts,
+                colors: {
+                  legs: color,
+                  slots: slots.map((_, k) => slotColors[k] ?? color),
+                  logo: baseId === "paris" ? extraColors.logo : null,
+                  crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2, kind: crownKind, deco: extraColors.deco, frame: extraColors.frame } : null,
+                  diadem: slots[0] === "diadem" ? { l: insColor("l"), r: insColor("r") } : null,
+                },
+              },
               art: { type: "stand", levels, colors: pickedColors.slice(-levels), crown: withCrown },
               ref: { kind: "market", base: baseId, podiums: picked, crown: withCrown },
             })

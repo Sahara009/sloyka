@@ -1,7 +1,8 @@
 /*
  * Рендеры стоек Sloyka Market (заказчик, пересняты 06.12 с новой камеры): каждая деталь отдельно, одна камера (изометрия, без перспективы).
  * Сайт собирает стойку сам: ставит подиумы на ступени ножек по сантиметрам и перекрашивает каждую деталь.
- * Файлы: public/products/stand/<деталь>.webp (осветлены, обрезаны по силуэту, уменьшены в 0.6 раза).
+ * Файлы: public/products/stand/<деталь>.webp (каждая деталь приведена к белому и осветлена — материал в рендере серый,
+ *   обрезаны по силуэту, уменьшены в 0.6 раза).
  * parts — где деталь лежала в исходном кадре 2500×1500: [x, y, ширина, высота] в px кадра.
  * U, V, Z — куда смещается картинка на 1 см: вдоль подиума (вправо), вглубь (назад), вверх.
  *   Посчитаны по самим рендерам: расстояние между боковинами 25/20 см, шаг полос навеса, высота боковин.
@@ -82,14 +83,14 @@ export const srBases: Record<string, { Q: XY; floors: number[]; logo?: boolean }
 
 /** Габариты по матрице (глубина D, высота H, см) и свес вниз под этаж */
 export const srPodiums: Record<string, { D: number; H: number; drop: number }> = {
-  "cascade-1": { D: 8, H: 3, drop: 0 },
-  "cascade-2": { D: 8, H: 4, drop: 0 },
-  "cascade-3": { D: 8, H: 5, drop: 0 },
+  "cascade-1": { D: 8.5, H: 3, drop: 0 },
+  "cascade-2": { D: 8.5, H: 3.8, drop: 0 },
+  "cascade-3": { D: 8.5, H: 4.7, drop: 0 },
   "tribune-2": { D: 7, H: 9.5, drop: 0 },
   "tribune-3": { D: 7, H: 9.5, drop: 0 },
   "amphitheatre": { D: 7, H: 9.5, drop: 0 },
   "amphitheatre-6": { D: 7, H: 9.5, drop: 0 },
-  "agora": { D: 7, H: 9.5, drop: 0 },
+  "agora": { D: 7, H: 8.3, drop: 0 }, // по рендеру (07.12): с 9,5 Агора «парила»
   "diadem": { D: 7, H: 1.5, drop: 0 },
   "marseille-21": { D: 8, H: 0.5, drop: 0 },
   "marseille-25": { D: 8, H: 0.5, drop: 0 },
@@ -152,7 +153,7 @@ export function standScene({ base, slots, colors, inserts }: StandSceneInput) {
   const crownD = add(add(b.Q, proj(0, STEP_CM * levels - srCrown.D / 2, top + srCrown.H / 2)), [-center("crown-post")[0], -center("crown-post")[1]]);
 
   put("legs-l", `legs-${base}-l${sfx}`, colors.legs, z);
-  if (b.logo && colors.logo) put("logo-l", `logo-${base}-l${sfx}`, colors.logo, z);
+  // подложка Парижа только с наружной стороны — на задней ножке её не видно (заказчик, 07.12)
   // правая (передняя) боковина — под ярусами, чтобы штырьки не торчали поверх подиумов (заказчик, 11.11)
   put("legs-r", `legs-${base}-r${sfx}`, colors.legs, z);
   if (b.logo && colors.logo) put("logo-r", `logo-${base}-r${sfx}`, colors.logo, z);
@@ -178,7 +179,7 @@ export function standScene({ base, slots, colors, inserts }: StandSceneInput) {
   if (colors.crown) {
     put("crown-r", "crown-post-r", colors.crown.post, crownD);
     // каждая следующая полоса перекрывает предыдущую (видим их правые торцы)
-    for (let i = 1; i <= 6; i++) put(`cap${i}`, `crown-s${i}`, i % 2 ? colors.crown.cap1 : colors.crown.cap2, crownD);
+    // крючки и табличка висят под навесом: рисуем их до навеса, чтобы верх уходил под него (заказчик, 07.12)
     const kind = colors.crown.kind ?? "plate-1";
     const deco = colors.crown.deco ?? colors.crown.cap2;
     if (kind === "hooks") put("hooks", "crown-hooks", deco, crownD);
@@ -186,6 +187,7 @@ export function standScene({ base, slots, colors, inserts }: StandSceneInput) {
       put("plate", `crown-${kind}`, deco, crownD);
       if (crownKinds.find((k) => k.id === kind)?.frame) put("frame", `crown-frame-${kind.slice(-1)}`, colors.crown.frame ?? colors.crown.cap1, crownD);
     }
+    for (let i = 1; i <= 6; i++) put(`cap${i}`, `crown-s${i}`, i % 2 ? colors.crown.cap1 : colors.crown.cap2, crownD);
   }
   const extra = slots[levels];
   if (extra) {
