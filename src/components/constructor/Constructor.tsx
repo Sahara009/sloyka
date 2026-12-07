@@ -19,7 +19,7 @@ import {
 import { productBySlug } from "@/data/products";
 import { legVisuals, podiumVisuals } from "@/data/visuals";
 import { crownKinds, diademInserts, srSrc, type CrownKind, type DiademInsert } from "@/data/stand-renders";
-import { StandView } from "./StandView";
+import { StandView, type StandPin } from "./StandView";
 import { HomeStack } from "./HomeStack";
 import { useCart } from "@/components/cart/CartProvider";
 import { Photo } from "@/components/ui/Photo";
@@ -561,6 +561,8 @@ function MarketBuilder() {
   const [crownKind, setCrownKind] = useState<CrownKind>("plate-1");
   const crownKindNow = crownKinds.find((k) => k.id === crownKind)!;
   const [paint, setPaint] = useState("legs");
+  // метки деталей на картинке: включаются кнопкой, выключаются — чистый предпросмотр (заказчик, 07.12)
+  const [showPins, setShowPins] = useState(false);
   // ножки Париж: логотип в подарок, можно без него — останется вырез под наклейку (заказчик, 03.11)
   const [giftLogo, setGiftLogo] = useState(true);
   // диадема: две вставки — слева и справа, каждая для пусетов или для цепочек (заказчик, 04.11)
@@ -651,7 +653,7 @@ function MarketBuilder() {
   const lines: [string, number][] = useMemo(
     () => [
       [
-        `Ножки ${base.name} · ${colorById(color).name}${base.id === "paris" ? `, подложка ${colorById(extraColors.logo).name}` : ""}${base.id === "paris" ? (giftLogo ? " · логотип в подарок (макет согласуем)" : " · без логотипа (вырез под наклейку)") : ""}`,
+        `Ножки ${base.name} · ${colorById(color).name}${base.id === "paris" && giftLogo ? `, подложка ${colorById(extraColors.logo).name}` : ""}${base.id === "paris" ? (giftLogo ? " · логотип в подарок (макет согласуем)" : " · без логотипа (вырез под наклейку)") : ""}`,
         base.price,
       ],
       ...(withCrown
@@ -671,31 +673,53 @@ function MarketBuilder() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [base, slots, withCrown, color, slotColors, extraColors, giftLogo, inserts, insColors, crownKind],
   );
-  const paintable = [
-    { id: "legs", label: `Ножки ${base.name}`, value: color },
-    // Париж: круглая подложка на наружной стороне передней ножки — свой цвет (заказчик, 07.12)
-    ...(base.id === "paris" ? [{ id: "logo", label: "Ножки Париж: подложка", value: extraColors.logo }] : []),
+  // что красим — по группам (заказчик, 07.12: в «полном фарше» длинный список путал покупателей)
+  type Paint = { id: string; label: string; group: "Ножки" | "Ярусы" | "Корона" | "Диадема"; short: string; sub?: string; value: string };
+  const paintable: Paint[] = [
+    { id: "legs", label: `Ножки ${base.name}`, group: "Ножки", short: base.name, value: color },
+    // Париж: подложка под логотип на наружной стороне передней ножки — только если выбран логотип
+    ...(base.id === "paris" && giftLogo ? [{ id: "logo", label: "Ножки Париж: подложка", group: "Ножки" as const, short: "Подложка логотипа", value: extraColors.logo }] : []),
+    // «все ярусы сразу» — одним нажатием, если ярусов больше одного
+    ...(filled.length > 1 ? [{ id: "tiers", label: "Все ярусы сразу", group: "Ярусы" as const, short: "Все сразу", value: slotColors[filled[0]] ?? color }] : []),
+    ...filled.map((k) => ({ id: `s${k}`, label: `${slotLabel(k)} — ${podiumNames[slots[k]!]}`, group: "Ярусы" as const, short: slotLabel(k), sub: podiumNames[slots[k]!], value: slotColors[k] ?? color })),
     ...(withCrown
       ? [
-          { id: "crown", label: "Корона: стойки", value: extraColors.crown },
-          { id: "cap1", label: "Корона: навес, ½ №1", value: extraColors.cap1 },
-          { id: "cap2", label: "Корона: навес, ½ №2", value: extraColors.cap2 },
-          { id: "deco", label: crownKind === "hooks" ? "Корона: крючки" : "Корона: табличка", value: extraColors.deco },
-          ...(crownKindNow.frame ? [{ id: "frame", label: "Корона: рамка таблички", value: extraColors.frame }] : []),
+          { id: "crown", label: "Корона: стойки", group: "Корона" as const, short: "Стойки", value: extraColors.crown },
+          { id: "cap1", label: "Корона: навес, ½ №1", group: "Корона" as const, short: "Навес, полоса 1", value: extraColors.cap1 },
+          { id: "cap2", label: "Корона: навес, ½ №2", group: "Корона" as const, short: "Навес, полоса 2", value: extraColors.cap2 },
+          { id: "deco", label: crownKind === "hooks" ? "Корона: крючки" : "Корона: табличка", group: "Корона" as const, short: crownKind === "hooks" ? "Крючки" : "Табличка", value: extraColors.deco },
+          ...(crownKindNow.frame ? [{ id: "frame", label: "Корона: рамка таблички", group: "Корона" as const, short: "Рамка таблички", value: extraColors.frame }] : []),
         ]
       : []),
-    ...filled.map((k) => ({ id: `s${k}`, label: `${slotLabel(k)} — ${podiumNames[slots[k]!]}`, value: slotColors[k] ?? color })),
     ...(slots[0] === "diadem"
       ? [
-          { id: "il", label: "Диадема: вставка слева", value: insColor("l") },
-          { id: "ir", label: "Диадема: вставка справа", value: insColor("r") },
+          { id: "il", label: "Диадема: вставка слева", group: "Диадема" as const, short: "Вставка слева", value: insColor("l") },
+          { id: "ir", label: "Диадема: вставка справа", group: "Диадема" as const, short: "Вставка справа", value: insColor("r") },
         ]
       : []),
   ];
+  // метки прямо на картинке: нажал на деталь — выбрал её (шаг «Цвета», заказчик 07.12)
+  const pinAt: Record<string, { layer: string; at: [number, number] }> = {
+    legs: { layer: "legs-r", at: [0.78, 0.8] },
+    logo: { layer: "logo-r", at: [0.5, 0.5] },
+    // метки короны разнесены, чтобы не слипались: навес — по краям, стойка — внизу, рамка — на левом краю таблички
+    crown: { layer: "crown-r", at: [0.5, 0.78] },
+    cap1: { layer: "cap1", at: [0.4, 0.3] },
+    cap2: { layer: "cap6", at: [0.55, 0.3] },
+    deco: { layer: crownKind === "hooks" ? "hooks" : "plate", at: [0.55, 0.55] },
+    frame: { layer: "frame", at: [0.03, 0.75] },
+    il: { layer: "s0-l", at: [0.5, 0.25] },
+    ir: { layer: "s0-r", at: [0.5, 0.25] },
+  };
+  const pinsOf = (): StandPin[] => paintable
+    .filter((p) => p.id !== "tiers")
+    .map((p) => ({ id: p.id, ...(pinAt[p.id] ?? { layer: p.id, at: [0.14, 0.55] as [number, number] }), label: p.label, color: p.value, active: p.id === paintNow.id }));
+  const paintGroups = (["Ножки", "Ярусы", "Корона", "Диадема"] as const).map((g) => ({ g, items: paintable.filter((p) => p.group === g) })).filter((x) => x.items.length);
   const paintNow = paintable.find((x) => x.id === paint) ?? paintable[0];
   const setPaintColor = (c: string) => {
     const id = paintNow.id;
     if (id === "legs") setColor(c);
+    else if (id === "tiers") setSlotColors((prev) => prev.map((x, k) => (slots[k] ? c : x)));
     else if (id === "il" || id === "ir") setInsColors((prev) => ({ ...prev, [id === "il" ? "l" : "r"]: c }));
     else if (id === "logo" || id === "crown" || id === "cap1" || id === "cap2" || id === "deco" || id === "frame") setExtraColors((prev) => ({ ...prev, [id]: c }));
     else setSlotColors((prev) => prev.map((x, k) => (`s${k}` === id ? c : x)));
@@ -737,24 +761,31 @@ function MarketBuilder() {
 
   return (
     <div className="cfg__layout">
-      <div className={`cfg__stage-wrap ${step === "podiums" ? "has-tiers" : ""}`}>
+      <div className={`cfg__stage-wrap ${step === "podiums" ? "has-tiers" : ""} ${step === "color" ? "is-paint" : ""}`}>
         <div className="cfg__stage bg-stripes-sage">
           <div className="cfg__stack cfg__stack--market" key={baseId}>
             <StandView
               label={`Стенд ${base.name}`}
+              pins={step === "color" && showPins ? pinsOf() : undefined}
+              onPin={(id) => setPaint(id)}
               base={baseId}
               slots={slots}
               inserts={inserts}
               colors={{
                 legs: color,
                 slots: slots.map((_, k) => slotColors[k] ?? color),
-                logo: baseId === "paris" ? extraColors.logo : null, // подложка Парижа — свой цвет
+                logo: baseId === "paris" && giftLogo ? extraColors.logo : null, // подложка Парижа — только с логотипом, свой цвет
                 crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2, kind: crownKind, deco: extraColors.deco, frame: extraColors.frame } : null,
                 diadem: slots[0] === "diadem" ? { l: insColor("l"), r: insColor("r") } : null,
               }}
             />
           </div>
           <span className="cfg__height">{picked.length ? `${picked.length} ${picked.length === 1 ? "подиум" : picked.length < 5 ? "подиума" : "подиумов"}` : "без подиумов"}</span>
+          {step === "color" && (
+            <button type="button" className={`cfg__pins-toggle ${showPins ? "is-on" : ""}`} aria-pressed={showPins} onClick={() => setShowPins((v) => !v)}>
+              {showPins ? "Готово" : "Красить по картинке"}
+            </button>
+          )}
         </div>
         <p className="cfg__name">Стенд {base.name}</p>
         {step === "podiums" && tierList("tier-strip", true)}
@@ -894,15 +925,23 @@ function MarketBuilder() {
 
           {step === "color" && (
             <>
-              <div className="cfg-parts" role="tablist" aria-label="Что красим">
-                {paintable.map((p) => (
-                  <button key={p.id} type="button" role="tab" aria-selected={paintNow.id === p.id} className={paintNow.id === p.id ? "is-active" : ""} onClick={() => setPaint(p.id)}>
-                    <i style={{ background: colorById(p.value).hex }} />
-                    {p.label}
-                    <small>{colorById(p.value).name}</small>
-                  </button>
-                ))}
-              </div>
+              {paintGroups.map(({ g, items }) => (
+                <div key={g} className="paint-group">
+                  <p className="paint-group__title">{g}</p>
+                  <div className="cfg-parts cfg-parts--row" role="tablist" aria-label={`Что красим: ${g.toLowerCase()}`}>
+                    {items.map((p) => (
+                      <button key={p.id} type="button" role="tab" aria-label={p.label} aria-selected={paintNow.id === p.id} className={paintNow.id === p.id ? "is-active" : ""} onClick={() => setPaint(p.id)}>
+                        <i style={{ background: colorById(p.value).hex }} />
+                        {p.short}
+                        <small>{p.sub ? `${p.sub} · ` : ""}{colorById(p.value).name}</small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <p className="paint-now">
+                Красим: <b>{paintNow.label}</b>
+              </p>
               <ColorGrid value={paintNow.value} onChange={setPaintColor} />
               <button
                 type="button"
@@ -941,7 +980,7 @@ function MarketBuilder() {
                 colors: {
                   legs: color,
                   slots: slots.map((_, k) => slotColors[k] ?? color),
-                  logo: baseId === "paris" ? extraColors.logo : null,
+                  logo: baseId === "paris" && giftLogo ? extraColors.logo : null,
                   crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2, kind: crownKind, deco: extraColors.deco, frame: extraColors.frame } : null,
                   diadem: slots[0] === "diadem" ? { l: insColor("l"), r: insColor("r") } : null,
                 },

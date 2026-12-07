@@ -136,8 +136,8 @@ export function ProductView({ product, children }: { product: Product; children?
     ? {
         legs: colorOf("legs"),
         slots: slotsFromPicked(preset.podiums.map((_, i) => `p${i + 1}`), presetLevels).map((z) => (z ? colorOf(z) : colorOf("legs"))),
-        // Париж: подложка под логотип — цвет ножек
-        logo: preset.base === "paris" ? colorOf("legs") : null,
+        // Париж: подложка — только если выбран логотип, цвет зоны «логотип» (или ножек)
+        logo: preset.base === "paris" && (!product.logoGift || giftLogo) ? colorOf(zones.some((z) => z.id === "logo") ? "logo" : "legs") : null,
         diadem: hasDiadem ? { l: colorOf("diadem-l"), r: colorOf("diadem-r") } : null,
         crown: preset.crown ? { post: colorOf("crown"), cap1: colorOf("crown-cap1"), cap2: colorOf("crown-cap2") } : null,
       }
@@ -344,8 +344,9 @@ export function ProductView({ product, children }: { product: Product; children?
                           aria-pressed={o.id === optionId}
                           onClick={() => {
                             setOptionId(o.id);
-                            // у размеров со своим фото (L/XL) показываем его, у остальных — рендер в цветах
-                            setShot(o.photo ?? null);
+                            // если у размера есть рендер в цветах — остаёмся на нём (выбранные цвета не пропадают, заказчик 07.12);
+                            // фото размера — только у тех, где рендера нет
+                            setShot((o.zones ?? baseZones).some((z) => o.layers?.[z.id] ?? z.layer) ? null : (o.photo ?? null));
                           }}
                         >
                           {o.label}
