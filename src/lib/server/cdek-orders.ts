@@ -8,7 +8,7 @@ import "server-only";
  * СДЭК регистрирует заказ не сразу: сначала ACCEPTED, номер (трек) и ошибки — через GET /v2/orders/{uuid}.
  */
 import { boxes as staticBoxes, ORIGIN } from "@/data/shipping";
-import { CDEK_DECLARE_VALUE, cdekReceiverPrice } from "@/data/settings";
+import { CDEK_DECLARE_VALUE, CDEK_INSURANCE_RATE, cdekReceiverPrice } from "@/data/settings";
 import { CDEK_API, CDEK_TARIFFS, cdekConfigured, cdekPoints, cdekQuote, getCdekToken } from "@/lib/integrations/delivery";
 import type { Packing } from "@/lib/shipping";
 import { db } from "./db";
@@ -87,7 +87,9 @@ export async function createCdekShipment(orderId: string): Promise<string> {
     (q) => q.method === method,
   );
   if (!quote) throw new Error("СДЭК не считает доставку этим способом в этот город");
-  const recipientCost = cdekReceiverPrice(quote.price, packs.length);
+  // сбор за объявленную стоимость (страховка) — тоже с получателя
+  const declared = CDEK_DECLARE_VALUE ? order.items.reduce((sum, i) => sum + i.price * i.qty, 0) : 0;
+  const recipientCost = cdekReceiverPrice(quote.price + declared * CDEK_INSURANCE_RATE, packs.length);
 
   const qty = order.items.reduce((s, i) => s + i.qty, 0) || 1;
   const unitWeight = Math.max(1, Math.floor(packs[0].weight / qty));

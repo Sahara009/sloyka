@@ -251,7 +251,7 @@ export function ProductView({ product, children }: { product: Product; children?
         )}
       </div>
 
-      {mediaOut && !isPhoto && zones.length > 0 && (
+      {mediaOut && (layered || !isPhoto) && zones.length > 0 && (
         <button
           type="button"
           className="product__peek"

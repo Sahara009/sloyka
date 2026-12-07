@@ -79,8 +79,11 @@ export function applyPhotos(p: Product, rows?: PhotoRow[]): Product {
   const ok = (s?: string) => (s && !hidden.has(s) ? s : undefined);
   const cover = uploaded.find((r) => r.isCover)?.src ?? ok(p.cover);
   const gallery = [...uploaded.map((r) => r.src), ...(p.gallery ?? []).filter((s) => !hidden.has(s))];
-  // главное фото скрыли — на его место обложка или первое загруженное
-  const image = p.image && hidden.has(p.image) ? (cover ?? uploaded[0]?.src) : p.image;
+  // главное фото скрыли — на его место обложка или первое загруженное.
+  // Но если у товара есть рендер из слоёв (перекраска), главным остаётся рендер: иначе пропадают
+  // перекраска на миниатюре и «мини-копия» при выборе цветов (заказчик, 07.12)
+  const hasLayers = (p.zones ?? []).some((z) => z.layer) || (p.options ?? []).some((o) => o.layers);
+  const image = p.image && hidden.has(p.image) ? (hasLayers ? undefined : (cover ?? uploaded[0]?.src)) : p.image;
   return { ...p, image, cover, gallery: gallery.length ? gallery : undefined };
 }
 
