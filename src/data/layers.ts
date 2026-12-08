@@ -45,6 +45,10 @@ export const layerSpecs: Record<string, Spec> = {
   // Penny и Minies (04.11): у каждого размера / формы свой кадр; шарики Minies — под подиумом
   penny: { dir: "penny-14", zones: [], optionZones: ["main"], order: ["main"], options: { "14": "penny-14", "16": "penny-16", "18": "penny-18" } },
   "penny-logo": { dir: "penny-logo-14", zones: [], optionZones: ["top"], order: ["top"], options: { "14": "penny-logo-14", "16": "penny-logo-16", "18": "penny-logo-18" } },
+  // Наборы Penny (08.12): собраны из одиночных рендеров. Без логотипа — стопкой (p1 нижний),
+  // с логотипом — треугольником (p1 левый, p2 правый, p3 задний), чтобы плашки было видно
+  "penny-set": { dir: "penny-set-combo", zones: [], optionZones: ["p1", "p2", "p3"], order: ["p1", "p2", "p3"], options: { set14: "penny-set-14", set16: "penny-set-16", set18: "penny-set-18", combo: "penny-set-combo" } },
+  "penny-logo-set": { dir: "penny-logo-set-combo", zones: [], optionZones: ["p1", "p2", "p3"], order: ["p3", "p1", "p2"], options: { set14: "penny-logo-set-14", set16: "penny-logo-set-16", set18: "penny-logo-set-18", combo: "penny-logo-set-combo" } },
   minies: { dir: "minies-flower", zones: [], optionZones: ["top", "balls"], order: ["balls", "top"], options: { flower: "minies-flower", wave: "minies-wave", cookie: "minies-cookie" } },
   ...Object.fromEntries(["piccola", "pumpkin", "souffle", "muff", "grande"].map((l) => [`leg-${l}`, { dir: `leg-${l}`, zones: ["main"], order: ["main"] }])),
   ...Object.fromEntries(["nuts", "honey", "flower"].map((e) => [`extra-${e}`, { dir: `extra-${e}`, zones: ["main"], order: ["main"] }])),

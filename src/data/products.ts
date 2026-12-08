@@ -737,7 +737,7 @@ const designProducts: Product[] = [
       { id: "set18", label: "Set-18", price: 2800 },
       { id: "combo", label: "Combo 14+16+18", price: 2300 },
     ],
-    zones: [{ id: "p1", label: "Подиум 1" }, { id: "p2", label: "Подиум 2" }, { id: "p3", label: "Подиум 3" }],
+    zones: [{ id: "p1", label: "Нижний" }, { id: "p2", label: "Средний" }, { id: "p3", label: "Верхний" }],
     hit: true,
   },
   {
@@ -776,9 +776,9 @@ const designProducts: Product[] = [
       { id: "combo", label: "Combo 14+16+18", price: 3200 },
     ],
     zones: [
-      { id: "p1", label: "Подиум 1" },
-      { id: "p2", label: "Подиум 2" },
-      { id: "p3", label: "Подиум 3" },
+      { id: "p1", label: "Левый" },
+      { id: "p2", label: "Правый" },
+      { id: "p3", label: "Задний" },
     ],
   },
   {

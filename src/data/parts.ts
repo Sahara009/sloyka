@@ -14,14 +14,16 @@ export type HomePart<T extends string> = {
   note: string;
   /** логотип на столешнице за фиксированную доплату (Classic — 500 ₽, Cappottina — 500 ₽, врезной); заказчик, 28.11 */
   logo?: number;
+  /** диаметр столешницы, см (заказчик: Bonbon, Fleur, Classic — 24, Cappottina — 27) */
+  diameter?: number;
 };
 
 export const podiums: HomePart<PodiumId>[] = [
-  { id: "bonbon", name: "Bonbon", price: 1500, note: "Игривый, лёгкий, с шариками по краю" },
-  { id: "fleur", name: "Fleur", price: 1300, note: "Цветочный столик со сменными вкладышами" },
-  { id: "cappottina", name: "Cappottina", price: 1700, note: "Элегантный, превращается во фруктовницу", logo: 500 },
+  { id: "bonbon", name: "Bonbon", price: 1500, note: "Игривый, лёгкий, с шариками по краю", diameter: 24 },
+  { id: "fleur", name: "Fleur", price: 1300, note: "Цветочный столик со сменными вкладышами", diameter: 24 },
+  { id: "cappottina", name: "Cappottina", price: 1700, note: "Элегантный, превращается во фруктовницу", logo: 500, diameter: 27 },
   // заказчик, 23.11: столешница как у Muffin и Marble, чуть ниже; логотип +500 ₽
-  { id: "classic", name: "Classic", price: 1500, note: "Классическая круглая столешница, как у Muffin и Marble", logo: 500 },
+  { id: "classic", name: "Classic", price: 1500, note: "Классическая круглая столешница, как у Muffin и Marble", logo: 500, diameter: 24 },
 ];
 
 export const legs: (HomePart<LegId> & { height: number; doubleSided: boolean })[] = [

@@ -356,7 +356,7 @@ function HomeBuilder() {
         <div className="cfg__stage bg-stripes-blue" aria-label={`Превью: ${name}`}>
           <HomeStack key={`${podium}-${mainLeg}-${topLeg}-${extra}`} podium={podium} leg={mainLeg} top={topLeg} extra={extra} colors={colors} />
 
-          <span className="cfg__height">↕ {height} см</span>
+          <span className="cfg__height">{P.diameter ? `⌀ ${P.diameter} см · ` : ""}↕ {height} см</span>
         </div>
         <p className="cfg__name">{name}</p>
         <p className="muted small center">Превью собрано из фото деталей. Оттенок на экране может немного отличаться от пластика.</p>
@@ -385,7 +385,7 @@ function HomeBuilder() {
           {step === "podium" && (
             <div className="cfg-grid">
               {podiums.map((p) => (
-                <Card key={p.id} active={podium === p.id} onClick={() => setPodium(p.id)} title={p.name} sub={p.note} price={p.price} art={
+                <Card key={p.id} active={podium === p.id} onClick={() => setPodium(p.id)} title={p.name} sub={p.diameter ? `⌀ ${p.diameter} см · ${p.note}` : p.note} price={p.price} art={
                     <Thumb
                       layers={[
                         ...Object.entries(podiumVisuals[p.id].overlays ?? {})
