@@ -23,6 +23,9 @@ export async function updateOrder(formData: FormData) {
   await db().order.update({ where: { id }, data: { status, trackNumber, ...setPaid } });
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
+  // 09.12: без перехода React сбрасывал форму к старому статусу — казалось, что не сохранилось.
+  // Переходим на свежую страницу заказа с отметкой «сохранено»
+  redirect(`/admin/orders/${id}?saved=${Date.now()}`);
 }
 
 export async function updateProduct(formData: FormData) {

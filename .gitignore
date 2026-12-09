@@ -8,3 +8,10 @@ next-env.d.ts
 .demo-build
 /uploads
 .deploy-host
+
+# 09.12: секреты и личные файлы не должны попадать в публичный репозиторий
+env.download
+*.download
+.env*
+_import.zip
+Claude outputs/

@@ -28,26 +28,59 @@ export async function notify(html: string): Promise<void> {
   await sendTo(process.env.TELEGRAM_CHAT_ID!.split(","), html);
 }
 
-/** Отправить в конкретные чаты. true — хотя бы в один чат ушло */
+/** Адреса Telegram API по очереди: сначала прокси (если задан), потом напрямую — и наоборот не страшно */
+function apiBases(): string[] {
+  const list = [telegramApiBase(), "https://api.telegram.org"];
+  return list.filter((b, i) => list.indexOf(b) === i);
+}
+
+async function sendOnce(chat_id: string, html: string): Promise<boolean> {
+  for (const base of apiBases()) {
+    try {
+      const res = await fetch(`${base}/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
+        // не держим заказ и оплату, если Telegram недоступен с сервера (30.11)
+        signal: AbortSignal.timeout(6000),
+      });
+      if (res.ok) return true;
+      const text = await res.text();
+      console.warn("[telegram]", base, res.status, text.slice(0, 300));
+      // 4xx (кроме 429) — ошибка в сообщении/чате, повтор не поможет
+      if (res.status >= 400 && res.status < 500 && res.status !== 429) return true;
+    } catch (e) {
+      console.warn("[telegram]", base, e instanceof Error ? e.message : e);
+    }
+  }
+  return false;
+}
+
+/**
+ * Повторы (09.12): 16:20 прокси Telegram не ответил, и уведомление о заказе потерялось.
+ * Если сразу не ушло — пробуем ещё через 30 с, 2, 5, 15 и 30 минут в фоне (заказ при этом не ждёт).
+ */
+const RETRY_MS = [30_000, 2 * 60_000, 5 * 60_000, 15 * 60_000, 30 * 60_000];
+function retryLater(chat_id: string, html: string, attempt = 0) {
+  if (attempt >= RETRY_MS.length) {
+    console.error("[telegram] не отправлено после всех попыток:", html.slice(0, 120));
+    return;
+  }
+  setTimeout(async () => {
+    if (await sendOnce(chat_id, html)) console.log("[telegram] отправлено с попытки", attempt + 2);
+    else retryLater(chat_id, html, attempt + 1);
+  }, RETRY_MS[attempt]);
+}
+
+/** Отправить в конкретные чаты. true — хотя бы в один чат ушло сразу (остальные дойдут повторами) */
 export async function sendTo(chatIds: string[], html: string): Promise<boolean> {
   if (!process.env.TELEGRAM_BOT_TOKEN) return false;
   const chats = chatIds.map((s) => s.trim()).filter(Boolean);
   const ok = await Promise.all(
     chats.map(async (chat_id) => {
-      try {
-        const res = await fetch(`${telegramApiBase()}/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
-          // не держим заказ и оплату, если Telegram недоступен с сервера (30.11)
-          signal: AbortSignal.timeout(6000),
-        });
-        if (!res.ok) console.warn("[telegram]", res.status, await res.text());
-        return res.ok;
-      } catch (e) {
-        console.warn("[telegram]", e instanceof Error ? e.message : e);
-        return false;
-      }
+      const sent = await sendOnce(chat_id, html);
+      if (!sent) retryLater(chat_id, html);
+      return sent;
     }),
   );
   return ok.some(Boolean);

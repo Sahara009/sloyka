@@ -5,6 +5,7 @@ import { db, hasDb } from "@/lib/server/db";
 import { formatPrice } from "@/lib/format";
 import { boxes as boxList } from "@/data/shipping";
 import { cdekShipmentAction, refundOrder, updateOrder, updateOrderPacking } from "../../../actions";
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { cdekConfigured } from "@/lib/integrations/delivery";
 import { fmtDate, fmtDateTime, readyBy } from "@/lib/order-dates";
 import { PackingEditor } from "@/components/admin/PackingEditor";
@@ -16,12 +17,12 @@ import { shareLink } from "@/lib/contact";
 import { site } from "@/lib/format";
 import { deliveryLabels, paymentLabels, statusLabels } from "../../../labels";
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ refund?: string; cdek?: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ refund?: string; cdek?: string; saved?: string }> };
 
 export default async function AdminOrder({ params, searchParams }: Props) {
   if (!hasDb) notFound();
   const { id } = await params;
-  const { refund: refundMsg, cdek: cdekMsg } = await searchParams;
+  const { refund: refundMsg, cdek: cdekMsg, saved } = await searchParams;
   const order = await db().order.findUnique({ where: { id }, include: { items: true, photos: { orderBy: { createdAt: "asc" } } } });
   if (!order) notFound();
   const total = order.amount + (order.deliveryPrice ?? 0);
@@ -183,7 +184,7 @@ export default async function AdminOrder({ params, searchParams }: Props) {
                   <form action={cdekShipmentAction}>
                     <input type="hidden" name="id" value={order.id} />
                     <input type="hidden" name="op" value="refresh" />
-                    <button className="btn btn--sm btn--ghost">Обновить статус</button>
+                    <SubmitButton className="btn btn--sm btn--ghost" pendingText="Спрашиваю СДЭК…">Обновить статус</SubmitButton>
                   </form>
                 )}
               </div>
@@ -210,7 +211,7 @@ export default async function AdminOrder({ params, searchParams }: Props) {
             </>
           )}
 
-          <form action={updateOrder} className="admin-form">
+          <form action={updateOrder} className="admin-form" key={`${order.status}|${order.trackNumber ?? ""}`}>
             <input type="hidden" name="id" value={order.id} />
             <label className="field">
               <span>Статус</span>
@@ -226,7 +227,8 @@ export default async function AdminOrder({ params, searchParams }: Props) {
               <span>Трек-номер</span>
               <input name="trackNumber" defaultValue={order.trackNumber ?? ""} placeholder="СДЭК / Ozon" />
             </label>
-            <button className="btn btn--sm">Сохранить</button>
+            <SubmitButton>Сохранить</SubmitButton>
+            {saved && <p className="admin-note" role="status">Статус сохранён: {statusLabels[order.status]}</p>}
           </form>
         </section>
       </div>
