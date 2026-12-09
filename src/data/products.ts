@@ -140,6 +140,11 @@ export type Product = {
   variantLabel?: string;
   /** Набор-ассорти: у каждого подиума (зоны p1, p2…) выбирается форма из списка (Minies: Flower, Wave, Cookie) */
   formPick?: string[];
+  /**
+   * Акция-набор из стоек Париж (+ столик BonBon на Souffle): покупатель выбирает 2–3 цвета набора,
+   * потом раскладывает их по деталям; одинаковые детали обеих стоек красятся вместе (заказчик, 09.12)
+   */
+  bundle?: { stands: number; table?: boolean };
 };
 
 /**
@@ -865,14 +870,6 @@ function standZones(s: { base: string; podiums: string[]; crown?: boolean }): Co
   ];
 }
 
-/** Па-Париж: две одинаковые стойки Париж — цвета общие на обе */
-const parisZones: ColorZone[] = [
-  { id: "p1", label: "Подиум 1" },
-  { id: "p2", label: "Подиум 2" },
-  { id: "p3", label: "Подиум 3" },
-  { id: "legs", label: "Ножки" },
-];
-
 // Готовые стойки по матрице заказчика (29.10). В матрице подиумы перечислены сверху вниз, здесь — снизу вверх.
 const marketStands: StandDef[] = [
   { slug: "stand-paris-marquise", name: "Париж", base: "paris", podiums: ["marquise-21", "marquise-21", "marquise-21"], image: "stand-paris", hit: true, size: "21,5 × 21 × 17 см" },
@@ -1512,11 +1509,25 @@ const wishProducts: Product[] = [
  * Наборы по акции: товары из разных линеек в единой цветовой гамме (до 3 цветов на весь набор).
  * TODO: как раскладываются 3 цвета по деталям — уточнить у заказчика (пока покупатель выбирает 3 цвета, раскладку подтверждаем при заказе).
  */
-const threeColors: ColorZone[] = [
-  { id: "c1", label: "Цвет 1" },
-  { id: "c2", label: "Цвет 2" },
-  { id: "c3", label: "Цвет 3" },
-];
+/** Детали набора, по которым раскладываются цвета 1–3 (зоны те же, что у готовой стойки Париж + столик) */
+function bundleZones(stands: number, table: boolean): ColorZone[] {
+  const both = stands > 1 ? " (обе стойки)" : "";
+  return [
+    { id: "legs", label: `Ножки${both}` },
+    { id: "p3", label: `Верхний подиум${both}` },
+    { id: "p2", label: `Средний подиум${both}` },
+    { id: "p1", label: `Нижний подиум${both}` },
+    { id: "logo", label: `Подложка логотипа${both}` },
+    ...(table
+      ? [
+          { id: "t-podium", label: "Столешница BonBon" },
+          { id: "t-leg", label: "Ножка Souffle" },
+          { id: "t-balls1", label: "Шарики (половина 1)" },
+          { id: "t-balls2", label: "Шарики (половина 2)" },
+        ]
+      : []),
+  ];
+}
 const promoSets: Product[] = [
   {
     slug: "promo-bon-paris",
@@ -1534,7 +1545,8 @@ const promoSets: Product[] = [
     description: "Набор в единой цветовой гамме: десертный столик BonBon на ножке Souffle и стойка Париж с маркизами. До 3 одинаковых цветов на оба изделия.",
     specs: ["Столик BonBon + ножка Souffle", "Стойка Париж с маркизами 21 см", "До 3 цветов на весь набор"],
     art: { type: "stand", levels: 3, colors: ["marzipan", "marzipan", "marzipan"] },
-    zones: threeColors,
+    zones: bundleZones(1, true),
+    bundle: { stands: 1, table: true },
   },
   {
     slug: "promo-pa-paris",
@@ -1550,7 +1562,8 @@ const promoSets: Product[] = [
     description: "Две стойки Париж с маркизами в единой цветовой гамме: до 3 цветов на весь набор, логотип — отдельно, до 4 цветов.",
     specs: ["Состав: 6 × Маркиза-21, ножки Париж, логотип", "Габариты: 21,5 × 21 × 17 см", "Цвета: вся палитра, но до 3 цветов на набор", "Логотип — отдельно, до 4 цветов (макет согласуем)", "Материал: экологичный пластик PLA"],
     art: { type: "stand", levels: 3, colors: ["marzipan", "marzipan", "marzipan"] },
-    zones: parisZones,
+    zones: bundleZones(2, false),
+    bundle: { stands: 2 },
     maxColors: 3,
   },
   {
@@ -1570,7 +1583,8 @@ const promoSets: Product[] = [
     description: "Две стойки Париж и десертный столик BonBon в единой цветовой гамме, до 3 цветов на весь набор.",
     specs: ["Стойка Париж × 2", "Столик BonBon + ножка Souffle", "До 3 цветов на весь набор"],
     art: { type: "stand", levels: 3, colors: ["marzipan", "marzipan", "marzipan"] },
-    zones: threeColors,
+    zones: bundleZones(2, true),
+    bundle: { stands: 2, table: true },
   },
 ];
 

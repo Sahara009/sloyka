@@ -1139,3 +1139,16 @@
 }
 .cfg__pins-toggle.is-on { background: var(--choc); border-color: var(--choc); color: #fff; }
 @media (max-width: 900px) { .cfg__pins-toggle { left: 8px; top: 8px; font-size: 12px; padding: 7px 11px; } }
+
+/* ===== Акции-наборы (Па-Париж, Бон-Париж, Марсельеза): стойки + столик в цветах раскладки (09.12) ===== */
+.bundle-view { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; gap: 3%; width: 92%; filter: drop-shadow(0 18px 18px rgba(80, 50, 30, .16)); }
+.bundle-view__item { min-width: 0; display: flex; justify-content: center; align-items: flex-end; }
+.bundle-view .stand-view { width: 100%; }
+.bundle-view .cfg__stack { width: 100%; animation: none; filter: none; }
+.bundle-pick { display: grid; gap: 12px; }
+.bundle-pick__more { justify-self: start; border: 1px dashed rgb(74 46 34 / .35); background: transparent; color: var(--choc); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.bundle-pick__more:hover { background: rgb(74 46 34 / .06); }
+.bundle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; padding: 4px 0; border-bottom: 1px solid rgb(74 46 34 / .08); }
+.bundle-row__opts { display: inline-flex; gap: 8px; flex: none; }
+.bundle-dot { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgb(74 46 34 / .2); background: var(--c); color: var(--choc); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-shadow: 0 0 3px rgb(255 255 255 / .9); transition: transform .15s, box-shadow .15s; }
+.bundle-dot.is-on { border-color: var(--choc); box-shadow: 0 0 0 3px rgb(255 255 255), 0 0 0 5px var(--choc); transform: scale(1.05); }

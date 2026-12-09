@@ -4,6 +4,7 @@ import { canceledText, notify, paidText } from "@/lib/integrations/telegram";
 import { db, hasDb } from "@/lib/server/db";
 import { autoCreateCdekShipment } from "@/lib/server/cdek-orders";
 import { sendOrderChecklist } from "@/lib/integrations/telegram-checklist";
+import { rateLimited } from "@/lib/server/rate-limit";
 
 /**
  * Уведомление ЮKassa (payment.succeeded, payment.canceled, refund.succeeded). Содержимому запроса не доверяем:
@@ -64,6 +65,7 @@ export async function POST(req: Request) {
  * Отдаём только статус — без суммы и данных покупателя.
  */
 export async function GET(req: Request) {
+  if (rateLimited(req, "pay-status", 30, 60_000)) return NextResponse.json({ status: "unknown" }, { status: 429 });
   const id = new URL(req.url).searchParams.get("id");
   if (!id || !/^[\w-]{10,64}$/.test(id) || !yookassaConfigured()) return NextResponse.json({ status: "unknown" });
   try {

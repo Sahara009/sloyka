@@ -9,6 +9,8 @@ export const PRELOADED_EVENT = "sloyka:preloaded";
 /** Убирает прелоадер, когда страница загрузилась, и сообщает об этом анимациям появления */
 export function PreloaderController() {
   useEffect(() => {
+    // сайт запустился — страховка из boot-скрипта больше не нужна
+    (window as Window & { __sloykaReady?: boolean }).__sloykaReady = true;
     const root = document.documentElement;
     const el = document.getElementById("preloader");
 

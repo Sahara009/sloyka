@@ -11,6 +11,7 @@ import { getProduct } from "@/lib/server/catalog";
 import { db, hasDb } from "@/lib/server/db";
 import { applyPromoCode } from "@/data/promocodes";
 import { GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId, DELIVERY_PAID_ON_RECEIPT, cdekReceiverPrice, cdekRecipientDelivery } from "@/data/settings";
+import { rateLimited, tooMany } from "@/lib/server/rate-limit";
 
 const refSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("product"), slug: z.string(), option: z.string().optional(), logo: z.boolean().optional() }),
@@ -20,9 +21,9 @@ const refSchema = z.discriminatedUnion("kind", [
 
 const orderSchema = z.object({
   customer: z.object({
-    name: z.string().trim().min(2, "Укажите имя"),
-    phone: z.string().trim().min(10, "Укажите телефон"),
-    email: z.string().trim().email("Проверьте email"),
+    name: z.string().trim().min(2, "Укажите имя").max(100),
+    phone: z.string().trim().min(10, "Укажите телефон").max(40),
+    email: z.string().trim().max(200).email("Проверьте email"),
     contactVia: z.enum(["telegram", "instagram", "whatsapp", "vk"]).optional(),
     contactHandle: z.string().trim().max(64).optional(),
   }),
@@ -46,9 +47,9 @@ const orderSchema = z.object({
   items: z
     .array(
       z.object({
-        name: z.string(),
+        name: z.string().max(200),
         qty: z.number().int().min(1).max(100),
-        details: z.array(z.string()).optional(),
+        details: z.array(z.string().max(300)).max(40).optional(),
         price: z.number().optional(), // цена из браузера — только для сверки
         ref: refSchema,
       }),
@@ -68,6 +69,8 @@ const orderSchema = z.object({
  * TODO: создание отправления СДЭК после оплаты (после запуска).
  */
 export async function POST(req: Request) {
+  // не больше 5 заказов за 10 минут с одного IP — от спама и завала Telegram
+  if (rateLimited(req, "order", 5, 10 * 60_000)) return tooMany();
   const raw = await req.json().catch(() => null);
   const parsed = orderSchema.safeParse(raw);
   if (!parsed.success) {

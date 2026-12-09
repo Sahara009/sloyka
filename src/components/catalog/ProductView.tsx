@@ -12,6 +12,7 @@ import { categoriesOf, categoryTitle } from "@/data/categories";
 import { effectivePrice, familyOf, hasPriceFrom, lineTitles, logoCost, productBySlug, promoActive, zonesOf, type ColorZone, type Product } from "@/data/products";
 import { Tinted } from "@/components/ui/Tinted";
 import { StandView } from "@/components/constructor/StandView";
+import { HomeStack } from "@/components/constructor/HomeStack";
 import { marketBases } from "@/data/parts";
 import { slotsFromPicked } from "@/data/market-rules";
 import { diademInserts, diademScene, podiumSoloScene, type DiademInsert } from "@/data/stand-renders";
@@ -46,7 +47,12 @@ export function ProductView({ product, children }: { product: Product; children?
     // ножки (leg, leg2…) — в цвет ножки из готовой сборки, остальное — в цвет подиума
     Object.fromEntries(baseZones.map((z, i) => [z.id, z.id.startsWith("leg") || (i === 1 && !baseZones.some((x) => x.id.startsWith("leg"))) ? initialLeg : initialColor])),
   );
-  const colorOf = (id: string) => zoneColors[id] ?? pickStart("white");
+  // акция-набор (Па-Париж, Бон-Париж, Марсельеза): 2–3 цвета набора и раскладка их по деталям (заказчик, 09.12)
+  const bundle = product.bundle;
+  const [bundlePalette, setBundlePalette] = useState<string[]>(["marzipan", "flamingo"]);
+  const [bundleMap, setBundleMap] = useState<Record<string, number>>({ legs: 1, p1: 0, p2: 0, p3: 0, logo: 1, "t-podium": 0, "t-leg": 1, "t-balls1": 0, "t-balls2": 1 });
+  const bundleIdx = (id: string) => Math.min(bundleMap[id] ?? 0, bundlePalette.length - 1);
+  const colorOf = (id: string) => (bundle ? bundlePalette[bundleIdx(id)] : zoneColors[id] ?? pickStart("white"));
   const [withLogo, setWithLogo] = useState(false);
   // наборы-ассорти Minies: форма каждого подиума
   const [forms, setForms] = useState<Record<string, string>>({});
@@ -142,6 +148,18 @@ export function ProductView({ product, children }: { product: Product; children?
         crown: preset.crown ? { post: colorOf("crown"), cap1: colorOf("crown-cap1"), cap2: colorOf("crown-cap2") } : null,
       }
     : null;
+  // акция-набор: стойка Париж с тремя маркизами-21 и столик BonBon на Souffle в цветах раскладки
+  const parisLevels = marketBases.find((b) => b.id === "paris")?.levels ?? 3;
+  const bundleSlots = bundle ? slotsFromPicked(["marquise-21", "marquise-21", "marquise-21"], parisLevels) : null;
+  const bundleStandColors = bundle
+    ? {
+        legs: colorOf("legs"),
+        slots: slotsFromPicked(["p1", "p2", "p3"], parisLevels).map((z) => (z ? colorOf(z) : colorOf("legs"))),
+        logo: !product.logoGift || giftLogo ? colorOf("logo") : null,
+        diadem: null,
+        crown: null,
+      }
+    : null;
   const optionGroups = Array.from(new Set(product.options?.map((o) => o.group ?? "") ?? []));
 
   const onAdd = () => {
@@ -156,6 +174,7 @@ export function ProductView({ product, children }: { product: Product; children?
     if (logo) details.push(`Логотип: +${formatPrice(logo)}`);
     if (asm) picks.forEach((id, i) => details.push(`${asm.unit} ${i + 1}: ${asmItem(id)?.name ?? id}`));
     if (hasDiadem) details.push(`Вставки диадемы: слева ${insertName(inserts.l)}, справа ${insertName(inserts.r)}`);
+    if (bundle) details.unshift(`Цвета набора: ${bundlePalette.map((c, i) => `${i + 1} — ${colorById(c).name}`).join(", ")}`);
     if (product.logoGift) details.push(giftLogo ? "Логотип на ножках — в подарок, макет согласуем" : "Без логотипа — пустой вырез под наклейку");
     add(
       {
@@ -166,7 +185,9 @@ export function ProductView({ product, children }: { product: Product; children?
         details,
         image: variant?.image ?? option?.image ?? product.image,
         // в корзине — та же картинка в выбранных цветах (заказчик, 07.12)
-        view: preset
+        view: bundle
+          ? { kind: "market", base: "paris", inserts, slots: bundleSlots!, colors: bundleStandColors! }
+          : preset
           ? { kind: "market", base: preset.base, inserts, slots: presetSlots!, colors: standColors! }
           : !variant?.image && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z))
             ? { kind: "layers", layers: layerZones.map((z) => ({ src: layerSrc(z)!, color: colorOf(z.sameAs ?? z.id) })) }
@@ -183,7 +204,26 @@ export function ProductView({ product, children }: { product: Product; children?
   // главная картинка; на телефоне её уменьшенная копия висит внизу, пока выбираешь цвета (заказчик, 27.11)
   const media = (
     <Shape shape={isPhoto ? "arch" : "arch-scallop"} outline="var(--blue-400)" bg="var(--blue-100)" stroke={6} ratio="4 / 5" className={isPhoto ? "" : "bg-stripes-blue"}>
-      {preset && !shot ? (
+      {bundle && !shot ? (
+        <span className="bundle-view" role="img" aria-label={product.name}>
+          {(bundle.table
+            ? bundle.stands > 1
+              ? ["stand", "table", "stand"]
+              : ["stand", "table"]
+            : Array.from({ length: bundle.stands }, () => "stand")
+          ).map((kind, i) =>
+            kind === "stand" ? (
+              <span key={i} className="bundle-view__item" style={{ flex: "21.5 1 0" }}>
+                <StandView base="paris" inserts={inserts} slots={bundleSlots!} colors={bundleStandColors!} />
+              </span>
+            ) : (
+              <span key={i} className="bundle-view__item" style={{ flex: "24 1 0" }}>
+                <HomeStack podium="bonbon" leg="souffle" colors={{ podium: colorOf("t-podium"), leg: colorOf("t-leg"), balls1: colorOf("t-balls1"), balls2: colorOf("t-balls2") }} />
+              </span>
+            ),
+          )}
+        </span>
+      ) : preset && !shot ? (
         <StandView
           label={product.name}
           className="product__stand"
@@ -425,7 +465,50 @@ export function ProductView({ product, children }: { product: Product; children?
               />
             )}
 
-            {product.formPick ? (
+            {bundle ? (
+              <div className="buy__block bundle-pick">
+                {bundlePalette.map((c, i) => (
+                  <Swatches
+                    key={i}
+                    only={allowed}
+                    value={c}
+                    onChange={(v) => {
+                      setBundlePalette((prev) => prev.map((x, k) => (k === i ? v : x)));
+                      setShot(null);
+                    }}
+                    label={`Цвет ${i + 1}: ${colorById(c).name}`}
+                  />
+                ))}
+                <button type="button" className="bundle-pick__more" onClick={() => setBundlePalette((prev) => (prev.length < 3 ? [...prev, "ice"] : prev.slice(0, 2)))}>
+                  {bundlePalette.length < 3 ? "+ Добавить третий цвет" : "Убрать третий цвет"}
+                </button>
+                <p className="buy__label">Что каким цветом</p>
+                {zones.map((z) => (
+                  <div key={z.id} className="bundle-row">
+                    <span>{z.label}</span>
+                    <span className="bundle-row__opts" role="radiogroup" aria-label={z.label}>
+                      {bundlePalette.map((c, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          role="radio"
+                          aria-checked={bundleIdx(z.id) === i}
+                          className={`bundle-dot ${bundleIdx(z.id) === i ? "is-on" : ""}`}
+                          style={{ ["--c" as string]: colorById(c).hex }}
+                          title={`Цвет ${i + 1}: ${colorById(c).name}`}
+                          onClick={() => {
+                            setBundleMap((prev) => ({ ...prev, [z.id]: i }));
+                            setShot(null);
+                          }}
+                        >
+                          {i + 1}
+                        </button>
+                      ))}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : product.formPick ? (
               <SetSlots
                 title="Соберите набор: форма и цвета каждого подиума"
                 slots={zones

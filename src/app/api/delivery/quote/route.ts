@@ -5,6 +5,7 @@ import { marketplaceRange, pack } from "@/lib/shipping";
 import { getProduct } from "@/lib/server/catalog";
 import { getShippingData } from "@/lib/server/shipping";
 import { DELIVERY_MARGIN_G, DELIVERY_PAID_ON_RECEIPT, cdekReceiverPrice } from "@/data/settings";
+import { rateLimited, tooMany } from "@/lib/server/rate-limit";
 
 const schema = z.object({
   city: z.string().trim().min(2).max(120),
@@ -42,6 +43,7 @@ export type QuoteOption = {
  * 3) Ozon и WB — вилка по зоне города от Санкт-Петербурга.
  */
 export async function POST(req: Request) {
+  if (rateLimited(req, "cdek-quote", 30, 60_000)) return tooMany();
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Укажите город" }, { status: 400 });
   const { city, cityCode, items } = parsed.data;

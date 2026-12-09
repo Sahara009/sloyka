@@ -33,5 +33,11 @@ export function Preloader() {
   );
 }
 
-/** Инлайн-скрипт в <head>: решает до отрисовки, показывать ли прелоадер */
-export const preloaderBootScript = `(function(){var d=document.documentElement;d.classList.add('js');if(location.pathname.indexOf('/admin')===0){d.classList.add('no-preload');return}try{if(sessionStorage.getItem('sloyka_preloaded')){d.classList.add('no-preload');return}}catch(e){}d.classList.add('is-preloading')})();`;
+/**
+ * Инлайн-скрипт в <head>: решает до отрисовки, показывать ли прелоадер.
+ * Страховка (08.12): если JS сайта за 6 с так и не запустился (старый телефон, обрыв сети,
+ * старая версия страницы после обновления), убираем заставку и класс js — тогда блоки
+ * с анимацией появления (.js .reveal) просто видны сразу, а не остаются прозрачными.
+ * Раньше заставку убирал только React-компонент, и без него она висела вечно.
+ */
+export const preloaderBootScript = `(function(){var d=document.documentElement;d.classList.add('js');if(location.pathname.indexOf('/admin')===0){d.classList.add('no-preload');return}try{if(sessionStorage.getItem('sloyka_preloaded')){d.classList.add('no-preload');return}}catch(e){}d.classList.add('is-preloading')})();setTimeout(function(){if(window.__sloykaReady)return;var d=document.documentElement;d.classList.remove('is-preloading','js');d.classList.add('no-preload')},6000);`;
