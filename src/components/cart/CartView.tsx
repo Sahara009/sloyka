@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { DEMO, demoQuote } from "@/lib/demo";
-import { applyPromoCode, findPromoCode } from "@/data/promocodes";
+import { applyPromoCode, findPromoCode, promoLabel } from "@/data/promocodes";
 import { contactLabels, handleHint, handleRequired, type ContactVia } from "@/lib/contact";
 import { DELIVERY_PAID_ON_RECEIPT, GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId } from "@/data/settings";
 import { formatPrice, site } from "@/lib/format";
@@ -204,7 +204,7 @@ export function CartView() {
       return;
     }
     setPromoCode(promoInput);
-    setPromoMsg(applyPromoCode(promoInput, cartLines).discount > 0 ? `Промокод применён: −${c.amount} ₽ на ${c.note}` : `Промокод действует на ${c.note} — добавьте его в корзину`);
+    setPromoMsg(applyPromoCode(promoInput, cartLines).discount > 0 ? `Промокод применён: ${promoLabel(c)} на ${c.note}` : `Промокод действует на ${c.note} — добавьте его в корзину`);
   };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
