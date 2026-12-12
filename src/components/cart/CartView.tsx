@@ -5,10 +5,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { DEMO, demoQuote } from "@/lib/demo";
 import { applyPromoCode, findPromoCode, promoLabel } from "@/data/promocodes";
+import { applyAutoPromos, colorsFromView } from "@/data/auto-promos";
 import { contactLabels, handleHint, handleRequired, type ContactVia } from "@/lib/contact";
 import { DELIVERY_PAID_ON_RECEIPT, GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId } from "@/data/settings";
 import { formatPrice, site } from "@/lib/format";
-import { useCart } from "./CartProvider";
+import { decodeCart, editHref, encodeCart } from "@/lib/cart-share";
+import { useCart, type CartItem } from "./CartProvider";
 import { ItemArt } from "./ItemArt";
 
 const deliveryOptions = [
@@ -43,8 +45,58 @@ type Point = { code: string; name: string; address: string; workTime?: string };
 /** id платежа, пока покупатель на странице ЮKassa — чтобы после возврата проверить, прошла ли оплата */
 const PAY_KEY = "sloyka_payment";
 
+/** Цвета и вариант позиции для автоакций; у старых позиций — по картинке в корзине */
+function attrsOf(i: CartItem): CartItem["attrs"] {
+  if (i.attrs) return i.attrs;
+  const colors = i.view?.kind === "home" ? undefined : colorsFromView(i.view);
+  return colors?.length ? { colors } : undefined;
+}
+
 export function CartView() {
-  const { items, total, setQty, remove, clear } = useCart();
+  const { items, total, setQty, remove, clear, load, ready } = useCart();
+  // корзина по ссылке «Поделиться корзиной» (/cart?c=…)
+  const [incoming, setIncoming] = useState<{ items: CartItem[]; skipped: number } | null>(null);
+  const [shareNote, setShareNote] = useState("");
+  const [shareCopied, setShareCopied] = useState(false);
+  useEffect(() => {
+    if (!ready) return;
+    const c = new URLSearchParams(window.location.search).get("c");
+    if (!c) return;
+    const got = decodeCart(c);
+    try {
+      window.history.replaceState(window.history.state, "", window.location.pathname);
+    } catch {
+      /* ничего */
+    }
+    const lost = got.skipped ? ` ${got.skipped} поз. сейчас недоступны — их нет в корзине.` : "";
+    if (!got.items.length) {
+      setShareNote("Корзину по ссылке открыть не получилось: ссылка обрезалась или товаров уже нет в продаже.");
+      return;
+    }
+    if (!items.length) {
+      load(got.items, "replace");
+      setShareNote(`Открыли корзину по ссылке. Цены — актуальные на сегодня.${lost}`);
+    } else setIncoming(got);
+  }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  const takeIncoming = (mode: "replace" | "merge") => {
+    if (!incoming) return;
+    load(incoming.items, mode);
+    setShareNote(
+      `${mode === "replace" ? "Корзина заменена на присланную" : "Позиции из ссылки добавлены"}. Цены — актуальные на сегодня.${incoming.skipped ? ` ${incoming.skipped} поз. сейчас недоступны.` : ""}`,
+    );
+    setIncoming(null);
+  };
+  const shareCart = async () => {
+    // вся корзина в ссылке: позиции, цвета, детали. Цены у получателя пересчитаются заново
+    const url = `${window.location.origin}/cart?c=${encodeCart(items)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareCopied(true);
+      setTimeout(() => setShareCopied(false), 2000);
+    } catch {
+      window.prompt("Ссылка на корзину", url);
+    }
+  };
   const [delivery, setDelivery] = useState(deliveryOptions[0].id);
   const [status, setStatus] = useState<Status>({ type: "idle" });
   const [city, setCity] = useState("");
@@ -189,12 +241,14 @@ export function CartView() {
   const pointsShown = (points ?? []).filter((p) => !pointQuery.trim() || `${p.address} ${p.name}`.toLowerCase().includes(pointQuery.trim().toLowerCase())).slice(0, 80);
   const pickedPoint = points?.find((p) => p.code === pointCode);
   // промокод и минимальная сумма — сервер проверяет то же самое
-  const cartLines = items.map((i) => ({ ref: (i.ref ?? (i.slug ? { kind: "product" as const, slug: i.slug } : undefined)) as never, price: i.price, qty: i.qty }));
-  const promo = applyPromoCode(promoCode, cartLines);
-  const toPay = total - promo.discount + deliveryInPay;
+  const cartLines = items.map((i) => ({ ref: (i.ref ?? (i.slug ? { kind: "product" as const, slug: i.slug } : undefined)) as never, price: i.price, qty: i.qty, attrs: attrsOf(i) }));
+  // автоакции: поштучное, что складывается в акцию или набор, считаем по цене акции (сервер — так же)
+  const auto = applyAutoPromos(cartLines);
+  const promo = applyPromoCode(promoCode, auto.items);
+  const toPay = total - auto.discount - promo.discount + deliveryInPay;
   const belowMin = MIN_ORDER_TOTAL > 0 && total < MIN_ORDER_TOTAL;
   // подарок от GIFT_THRESHOLD за товары после промокода
-  const giftOn = total - promo.discount >= GIFT_THRESHOLD;
+  const giftOn = total - auto.discount - promo.discount >= GIFT_THRESHOLD;
   const needGift = giftOn && !gift;
   const applyCode = () => {
     const c = findPromoCode(promoInput);
@@ -204,7 +258,7 @@ export function CartView() {
       return;
     }
     setPromoCode(promoInput);
-    setPromoMsg(applyPromoCode(promoInput, cartLines).discount > 0 ? `Промокод применён: ${promoLabel(c)} на ${c.note}` : `Промокод действует на ${c.note} — добавьте его в корзину`);
+    setPromoMsg(applyPromoCode(promoInput, auto.items).discount > 0 ? `Промокод применён: ${promoLabel(c)} на ${c.note}` : `Промокод действует на ${c.note} — добавьте его в корзину`);
   };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -257,6 +311,7 @@ export function CartView() {
             qty: i.qty,
             details: i.details,
             ref: i.ref ?? (i.slug ? { kind: "product", slug: i.slug } : undefined),
+            attrs: attrsOf(i),
           })),
         }),
       });
@@ -319,6 +374,7 @@ export function CartView() {
           Корзина пока <span className="script">пустая</span>
         </h2>
         <p>Соберите свой столик в конструкторе или выберите готовую сборку.</p>
+        {shareNote && <p className="muted small">{shareNote}</p>}
         <div className="row-gap">
           <Link className="btn" href="/constructor">
             В конструктор
@@ -333,6 +389,26 @@ export function CartView() {
 
   return (
     <div className="cart">
+      <div className="cart__left">
+      {incoming && (
+        <div className="cart-share-in">
+          <p>
+            Вам прислали корзину: {incoming.items.length} поз.{incoming.skipped ? ` (${incoming.skipped} сейчас недоступны)` : ""}. Что сделать с вашей?
+          </p>
+          <div className="row-gap">
+            <button type="button" className="btn btn--sm" onClick={() => takeIncoming("replace")}>
+              Заменить на присланную
+            </button>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => takeIncoming("merge")}>
+              Добавить к моей
+            </button>
+            <button type="button" className="link-btn" onClick={() => setIncoming(null)}>
+              Оставить как есть
+            </button>
+          </div>
+        </div>
+      )}
+      {shareNote && !incoming && <p className="cart-share-note muted small">{shareNote}</p>}
       <ul className="cart__list">
         {items.map((i) => (
           <li key={i.key} className="cart__item">
@@ -346,9 +422,16 @@ export function CartView() {
                   ))}
                 </ul>
               )}
-              <button type="button" className="link-btn" onClick={() => remove(i.key)}>
-                Удалить
-              </button>
+              <div className="cart__item-actions">
+                {editHref(i) && (
+                  <Link className="link-btn" href={editHref(i)!}>
+                    Изменить
+                  </Link>
+                )}
+                <button type="button" className="link-btn" onClick={() => remove(i.key)}>
+                  Удалить
+                </button>
+              </div>
             </div>
             <div className="cart__right">
               <div className="qty qty--sm">
@@ -365,6 +448,14 @@ export function CartView() {
           </li>
         ))}
       </ul>
+
+      <div className="cart-share">
+        <button type="button" className="btn btn--ghost btn--sm" onClick={shareCart} title="Ссылка на всю корзину — откроется с теми же товарами и цветами">
+          {shareCopied ? "Ссылка скопирована ✓" : "Поделиться корзиной"}
+        </button>
+        <span className="muted small">Отправьте ссылку — у получателя откроется эта же корзина</span>
+      </div>
+      </div>
 
       <form className="checkout" onSubmit={onSubmit}>
         <h2>Оформление</h2>
@@ -546,6 +637,12 @@ export function CartView() {
           <span>Товары</span>
           <strong>{formatPrice(total)}</strong>
         </div>
+        {auto.applied.map((a, k) => (
+          <div key={k} className="checkout__total checkout__total--sub">
+            <span>Акция «{a.title}»</span>
+            <span>−{formatPrice(a.saving)}</span>
+          </div>
+        ))}
         {promo.discount > 0 && (
           <div className="checkout__total checkout__total--sub">
             <span>Скидка по промокоду</span>

@@ -22,6 +22,7 @@ import { crownKinds, diademInserts, srSrc, type CrownKind, type DiademInsert } f
 import { StandView, type StandPin } from "./StandView";
 import { HomeStack } from "./HomeStack";
 import { useCart } from "@/components/cart/CartProvider";
+import { dropEditParam, editKeyFromUrl } from "@/lib/cart-share";
 import { Photo } from "@/components/ui/Photo";
 import { Tinted } from "@/components/ui/Tinted";
 import { formatPrice, site } from "@/lib/format";
@@ -72,6 +73,19 @@ function sharedState(): Record<string, unknown> | null {
   } catch {
     return null;
   }
+}
+/** Правка позиции из корзины (?edit=ключ) — только если ссылка открыла сборку этого же конструктора */
+function useEditKey(m: "h" | "m") {
+  const [key, setKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (sharedState()?.m === m) setKey(editKeyFromUrl());
+  }, [m]);
+  const done = () => {
+    if (!key) return;
+    dropEditParam();
+    setKey(null);
+  };
+  return [key, done] as const;
 }
 const okColor = (v: unknown, d: string) => (typeof v === "string" && allColors.some((c) => c.id === v) ? v : d);
 
@@ -167,7 +181,7 @@ function ColorGrid({ value, onChange }: { value: string; onChange: (id: string) 
   );
 }
 
-function Bar({ total, code, share, lines, onAdd, nextLabel, onNext, blocked }: { total: number; code: string; /** сборка для ссылки (packState) */ share: string; lines: [string, number][]; onAdd: () => void; nextLabel?: string; onNext?: () => void; /** причина, почему сборку нельзя положить в корзину */ blocked?: string | null }) {
+function Bar({ total, code, share, lines, onAdd, nextLabel, onNext, blocked, editing }: { total: number; code: string; /** сборка для ссылки (packState) */ share: string; lines: [string, number][]; onAdd: () => void; nextLabel?: string; onNext?: () => void; /** причина, почему сборку нельзя положить в корзину */ blocked?: string | null; /** пришли из корзины по «Изменить» — кнопка сохраняет правку позиции */ editing?: boolean }) {
   const [added, setAdded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [open, setOpen] = useState(false);
@@ -225,7 +239,7 @@ function Bar({ total, code, share, lines, onAdd, nextLabel, onNext, blocked }: {
             setTimeout(() => setAdded(false), 1800);
           }}
         >
-          {added ? "В корзине ✓" : "В корзину"}
+          {added ? "В корзине ✓" : editing ? "Сохранить изменения" : "В корзину"}
         </button>
       </div>
     </div>
@@ -241,6 +255,7 @@ const colorFromCode = (s: string) => allColors[parseInt(s, 36)]?.id;
 
 function HomeBuilder() {
   const { add } = useCart();
+  const [editKey, editDone] = useEditKey("h");
   const [step, setStep] = useState("podium");
   // «нулевая» сборка при входе (заказчик, 30.11): BonBon + Souffle, без второго яруса
   const [podium, setPodium] = useState<PodiumId>("bonbon");
@@ -501,6 +516,7 @@ function HomeBuilder() {
         </div>
 
         <Bar
+          editing={!!editKey}
           total={total}
           code={code}
           share={share}
@@ -518,7 +534,11 @@ function HomeBuilder() {
               view: { kind: "home", podium, leg: mainLeg, top: topLeg, extra, colors },
               art: { type: "table", podium, legs: T ? [mainLeg, T.id] : [mainLeg], podiumColor: colors.podium, legColor: colors.leg, extra: extra ?? undefined },
               ref: { kind: "home", podium, legs: T ? [mainLeg, T.id] : [mainLeg], extra, ...(withLogo ? { logo: true } : {}) },
-            });
+              edit: `/constructor?s=${share}`,
+              // цвета только тех деталей, что есть в сборке — для автоакций
+              attrs: { colors: [...new Set([colors.podium, colors.leg, topLeg ? colors.top : "", extra ? colors.insert : "", podium === "bonbon" ? colors.balls1 : "", podium === "bonbon" ? colors.balls2 : ""].filter(Boolean))] },
+            }, undefined, editKey);
+            editDone();
             // доп. шарики — отдельной позицией каталога (цену проверяет сервер)
             if (spareOpt && spareProduct)
               add({
@@ -542,6 +562,7 @@ function HomeBuilder() {
 
 function MarketBuilder() {
   const { add } = useCart();
+  const [editKey, editDone] = useEditKey("m");
   const [step, setStep] = useState("base");
   const [baseId, setBaseId] = useState(marketBases[0].id);
   // ярусы сверху вниз (заказчик, 04.11): [верхний ярус, …, ярус 1, приставной]; null — пусто
@@ -958,6 +979,7 @@ function MarketBuilder() {
         </div>
 
         <Bar
+          editing={!!editKey}
           blocked={problem}
           total={total}
           code={code}
@@ -965,7 +987,7 @@ function MarketBuilder() {
           lines={lines}
           nextLabel={next ? steps.find((s) => s.id === next)!.title : undefined}
           onNext={next ? () => setStep(next) : undefined}
-          onAdd={() =>
+          onAdd={() => {
             add({
               key: `market:${baseId}:${slots.map((id, k) => (id ? `${id}.${slotColors[k] ?? color}` : "_")).join("+")}:${slots[0] === "diadem" ? `${inserts.l}.${insColor("l")}.${inserts.r}.${insColor("r")}` : ""}:${withCrown ? crownKind : false}:${color}:${Object.values(extraColors).join(".")}:${baseId === "paris" && !giftLogo ? "nologo" : ""}`,
               name: `Стенд ${base.name}`,
@@ -987,8 +1009,10 @@ function MarketBuilder() {
               },
               art: { type: "stand", levels, colors: pickedColors.slice(-levels), crown: withCrown },
               ref: { kind: "market", base: baseId, podiums: picked, crown: withCrown },
-            })
-          }
+              edit: `/constructor?s=${share}`,
+            }, undefined, editKey);
+            editDone();
+          }}
         />
       </div>
     </div>

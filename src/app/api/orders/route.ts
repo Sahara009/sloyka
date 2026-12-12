@@ -10,11 +10,12 @@ import { PriceError, unitPrice } from "@/lib/pricing";
 import { getProduct } from "@/lib/server/catalog";
 import { db, hasDb } from "@/lib/server/db";
 import { applyPromoCode } from "@/data/promocodes";
+import { applyAutoPromos } from "@/data/auto-promos";
 import { GIFT_THRESHOLD, GIFTS, MIN_ORDER_TOTAL, type GiftId, DELIVERY_PAID_ON_RECEIPT, cdekReceiverPrice, cdekRecipientDelivery } from "@/data/settings";
 import { rateLimited, tooMany } from "@/lib/server/rate-limit";
 
 const refSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("product"), slug: z.string(), option: z.string().optional(), logo: z.boolean().optional() }),
+  z.object({ kind: z.literal("product"), slug: z.string(), option: z.string().optional(), logo: z.boolean().optional(), extra: z.string().max(20).optional() }),
   z.object({ kind: z.literal("home"), podium: z.string(), legs: z.array(z.string()).min(1).max(2), extra: z.string().nullable().optional(), logo: z.boolean().optional() }),
   z.object({ kind: z.literal("market"), base: z.string(), podiums: z.array(z.string()).max(8), crown: z.boolean() }),
 ]);
@@ -52,6 +53,8 @@ const orderSchema = z.object({
         details: z.array(z.string().max(300)).max(40).optional(),
         price: z.number().optional(), // цена из браузера — только для сверки
         ref: refSchema,
+        // цвета и вариант — для автоакций (до 3 цветов на набор, акционные цвета, одна глазурь)
+        attrs: z.object({ colors: z.array(z.string().max(40)).max(24).optional(), variant: z.string().max(60).optional() }).optional(),
       }),
     )
     .min(1, "Корзина пуста")
@@ -80,10 +83,10 @@ export async function POST(req: Request) {
   }
   const body = parsed.data;
 
-  let items: { name: string; qty: number; details: string[]; price: number; ref: z.infer<typeof refSchema> }[];
+  let items: { name: string; qty: number; details: string[]; price: number; ref: z.infer<typeof refSchema>; attrs?: { colors?: string[]; variant?: string }; autoPromo?: string }[];
   try {
     items = await Promise.all(
-      body.items.map(async (i) => ({ name: i.name, qty: i.qty, details: i.details ?? [], ref: i.ref, price: await unitPrice(i.ref, getProduct) })),
+      body.items.map(async (i) => ({ name: i.name, qty: i.qty, details: i.details ?? [], ref: i.ref, attrs: i.attrs, price: await unitPrice(i.ref, getProduct) })),
     );
   } catch (e) {
     const msg = e instanceof PriceError ? e.message : "Не удалось посчитать стоимость";
@@ -95,6 +98,9 @@ export async function POST(req: Request) {
   if (MIN_ORDER_TOTAL > 0 && subtotal < MIN_ORDER_TOTAL) {
     return NextResponse.json({ error: `Минимальная сумма заказа — ${MIN_ORDER_TOTAL} ₽` }, { status: 400 });
   }
+  // автоакции: поштучное, что складывается в акцию или набор, — по цене акции (как в корзине)
+  const auto = applyAutoPromos(items);
+  items = auto.items.map((i) => (i.autoPromo ? { ...i, details: [...i.details, `Акция «${i.autoPromo}»`] } : i));
   // промокод уменьшает цену подходящих позиций (так чек в оплате сходится с суммой)
   const promo = body.promoCode ? applyPromoCode(body.promoCode, items) : { items, discount: 0 };
   // промокод — 1 раз на телефон / email: ищем оплаченные (или ещё ждущие оплаты) заказы с ним
@@ -183,7 +189,7 @@ export async function POST(req: Request) {
         cdekCityCode: isCdek ? body.delivery.cityCode : undefined,
         packing: packing.boxes.map((b) => ({ box: b.box.id, weight: b.weight })),
         weight: packing.weight,
-        comment: [body.comment, promo.discount ? `Промокод ${body.promoCode}: −${promo.discount} ₽` : "", giftLine].filter(Boolean).join("\n") || undefined,
+        comment: [body.comment, ...auto.applied.map((a) => `Акция «${a.title}»: −${a.saving} ₽`), promo.discount ? `Промокод ${body.promoCode}: −${promo.discount} ₽` : "", giftLine].filter(Boolean).join("\n") || undefined,
         promoCode: promo.discount && "code" in promo ? promo.code?.code : undefined,
         phoneDigits,
         amount,

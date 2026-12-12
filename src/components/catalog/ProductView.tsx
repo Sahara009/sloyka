@@ -13,10 +13,11 @@ import { effectivePrice, familyOf, hasPriceFrom, lineTitles, logoCost, productBy
 import { Tinted } from "@/components/ui/Tinted";
 import { StandView } from "@/components/constructor/StandView";
 import { HomeStack } from "@/components/constructor/HomeStack";
-import { marketBases } from "@/data/parts";
+import { homeExtras, marketBases } from "@/data/parts";
 import { slotsFromPicked } from "@/data/market-rules";
 import { diademInserts, diademScene, podiumSoloScene, type DiademInsert } from "@/data/stand-renders";
 import { formatPrice, site } from "@/lib/format";
+import { dropEditParam, editKeyFromUrl, packState, urlState } from "@/lib/cart-share";
 import { SetSlots } from "./SetSlots";
 
 /**
@@ -24,17 +25,20 @@ import { SetSlots } from "./SetSlots";
  * Цена пересчитывается от выбранного размера и логотипа.
  */
 export function ProductView({ product, children }: { product: Product; children?: ReactNode }) {
-  const { add } = useCart();
+  const { add, items: cartItems, ready: cartReady } = useCart();
   const allowed = product.allowedColors;
   const pickStart = (c: string) => (allowed && !allowed.includes(c) ? allowed[0] : c);
   const initialColor = pickStart(product.art?.type === "table" ? product.art.podiumColor : "white");
   const initialLeg = pickStart(product.art?.type === "table" ? product.art.legColor : "white");
   const family = familyOf(product.slug);
-  const addons = family?.addons && !family.noAddonsFor?.includes(product.slug) ? family.addons.map((s) => productBySlug(s)).filter(Boolean) as Product[] : [];
+  const addonsAll = family?.addons && !family.noAddonsFor?.includes(product.slug) ? family.addons.map((s) => productBySlug(s)).filter(Boolean) as Product[] : [];
+  // Nuts и Honey у Fleur выбираются прямо на картинке (блок «Вкладыш»), допом остаётся только Flower
+  const addons = addonsAll.filter((a) => !(product.art?.type === "table" && product.art.podium === "fleur" && (a.slug === "extra-nuts" || a.slug === "extra-honey")));
   const onPromo = promoActive(product);
   const [addedAddon, setAddedAddon] = useState<string | null>(null);
 
   const [optionId, setOptionId] = useState(product.options?.[0]?.id);
+  const [insertPick, setInsertPick] = useState<"" | "nuts" | "honey">("");
   // ?size=24 — пришли с соседнего варианта семейства (Milano: подиум ↔ столик) с тем же размером
   useEffect(() => {
     const size = new URLSearchParams(window.location.search).get("size");
@@ -85,6 +89,46 @@ export function ProductView({ product, children }: { product: Product; children?
     setZoneColors((prev) => ({ ...prev, [zone]: c }));
     setShot(null);
   };
+  // «Изменить» из корзины: ?s=… — настройки позиции, ?edit=… — какую позицию заменить (заказчик, 11.12)
+  const [editKey, setEditKey] = useState<string | null>(null);
+  useEffect(() => {
+    const st = urlState();
+    if (!st) return;
+    const isColor = (v: unknown): v is string => typeof v === "string" && allColors.some((c) => c.id === v);
+    if (typeof st.o === "string" && product.options?.some((o) => o.id === st.o)) setOptionId(st.o);
+    if (typeof st.v === "string" && product.variants?.some((v) => v.id === st.v)) setVariantId(st.v);
+    if (st.z && typeof st.z === "object") {
+      const z = st.z as Record<string, unknown>;
+      // зоны бывают и у размеров (наборы Minies: p1…p12), поэтому берём любые разумные ключи
+      const picked = Object.entries(z).filter(([k, v]) => /^[\w-]{1,30}$/.test(k) && isColor(v)).slice(0, 40) as [string, string][];
+      setZoneColors((prev) => ({ ...prev, ...Object.fromEntries(picked) }));
+    }
+    if (Array.isArray(st.bp) && st.bp.length >= 2 && st.bp.length <= 3 && st.bp.every(isColor)) setBundlePalette(st.bp as string[]);
+    if (st.bm && typeof st.bm === "object") {
+      const bm = st.bm as Record<string, unknown>;
+      setBundleMap((prev) => ({ ...prev, ...Object.fromEntries(Object.keys(prev).filter((k) => typeof bm[k] === "number" && (bm[k] as number) >= 0 && (bm[k] as number) <= 2).map((k) => [k, bm[k] as number])) }));
+    }
+    if (st.f && typeof st.f === "object" && product.formPick) {
+      const f = st.f as Record<string, unknown>;
+      setForms(Object.fromEntries(Object.entries(f).filter(([, v]) => typeof v === "string" && product.formPick!.includes(v)) as [string, string][]));
+    }
+    if (typeof st.g === "boolean") setGiftLogo(st.g);
+    if (st.x === "nuts" || st.x === "honey") setInsertPick(st.x);
+    if (typeof st.wl === "boolean") setWithLogo(st.wl);
+    const ins = st.in as { l?: unknown; r?: unknown } | undefined;
+    const okIns = (v: unknown): v is DiademInsert => diademInserts.some((x) => x.id === v);
+    if (ins && okIns(ins.l) && okIns(ins.r)) setInserts({ l: ins.l, r: ins.r });
+    if (asm && Array.isArray(st.pk) && st.pk.length === asm.count && st.pk.every((id) => asm.items.some((x) => x.id === id))) setPicks(st.pk as string[]);
+    setEditKey(editKeyFromUrl());
+  }, [product.slug]); // eslint-disable-line react-hooks/exhaustive-deps
+  // количество — как сейчас в корзине у этой позиции
+  useEffect(() => {
+    if (!editKey || !cartReady) return;
+    const it = cartItems.find((i) => i.key === editKey);
+    if (it) setQty(it.qty);
+    else setEditKey(null); // позицию уже удалили — просто добавим новую
+  }, [editKey, cartReady]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // телефон: когда главная картинка ушла за экран, показываем её маленькую копию внизу
   const mediaRef = useRef<HTMLDivElement>(null);
   const [mediaOut, setMediaOut] = useState(false);
@@ -101,8 +145,15 @@ export function ProductView({ product, children }: { product: Product; children?
   const optionTitle = product.options?.some((o) => o.id === "podium") ? "Вариант сборки" : product.slug === "bonbon-balls" || product.slug === "keychain-macaron" ? "Количество" : product.slug === "halloween-toppers" ? "Состав" : "Размер";
   const logoOffer = logoCost(product, option);
   const logo = withLogo && logoOffer !== null ? logoOffer : 0;
+  // Fleur без вкладыша в комплекте (подиум, Stand, Bon, Pumpkin): вкладыш выбираем прямо здесь —
+  // он рисуется на картинке и идёт одной позицией со столиком (заказчик, 12.12). Flower — пока допом: нет слоя под фото
+  const fleurInsert = product.art?.type === "table" && product.art.podium === "fleur" && !product.art.extra;
+  const insertOpt = fleurInsert ? homeExtras.find((x) => x.id === insertPick) : undefined;
   // у варианта могут быть свои зоны (наборы Minies: 3, 6 или 12 подиумов — у каждого свой цвет)
-  const optZones = (option?.zones ?? baseZones).filter((z) => !(product.logoGift && !giftLogo && z.id === "logo"));
+  const optZones = (option?.zones ?? baseZones)
+    .filter((z) => !(product.logoGift && !giftLogo && z.id === "logo"))
+    .filter((z) => !(fleurInsert && z.id === "insert" && !insertOpt))
+    .map((z) => (fleurInsert && z.id === "insert" && insertOpt ? { ...z, label: `Вкладыш ${insertOpt.name.replace("Вкладыш ", "")}` } : z));
   // цвета логотипа не выбираем — согласуем в личке по макету (заказчик, 11.11)
   const allZones: ColorZone[] = optZones;
   // зоны со sameAs (впадина под логотип у Leon) — без своего выбора цвета, красятся как ножки
@@ -118,7 +169,7 @@ export function ProductView({ product, children }: { product: Product; children?
   const tooManyColors = !!product.maxColors && usedColors > product.maxColors;
   const insertColor = zones.some((z) => z.id === "insert") ? colorOf("insert") : null;
   const base = effectivePrice(product);
-  const unit = base === null ? null : (option?.price ?? base) + logo;
+  const unit = base === null ? null : (option?.price ?? base) + logo + (insertOpt?.price ?? 0);
 
   const mainImage = shot ?? variant?.image ?? option?.image ?? product.image;
   // RENDER — первая миниатюра «рендер в выбранных цветах», когда своей картинки у товара нет
@@ -128,6 +179,8 @@ export function ProductView({ product, children }: { product: Product; children?
   // зоны без своего слоя (логотип, «вкладыш, если добавите») не мешают — их просто не рисуем
   const canSkip = (z: ColorZone) => z.id.startsWith("logo") || z.id === "insert";
   const layerZones = allZones.filter((z) => layerSrc(z)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  // слой вкладыша — тот же кадр, что у столешницы (подогнан под каждую сборку Fleur)
+  const insertSrc = insertOpt ? `/products/layers/${product.slug}/insert-${insertOpt.id}.webp` : null;
   const layered = !shot && !variant?.image && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z));
   const thumbs = useMemo(() => {
     const list = [product.image ?? (product.cover || product.gallery?.length ? RENDER : undefined), product.cover, ...(product.gallery ?? [])].filter((x, i, a): x is string => !!x && a.indexOf(x) === i);
@@ -171,6 +224,7 @@ export function ProductView({ product, children }: { product: Product; children?
       details.push(
         `${zones.length === 1 && z.id === "main" ? "Цвет" : z.label}: ${product.formPick && /^p\d+$/.test(z.id) ? `${formOf(z.id)}, ` : ""}${colorById(colorOf(z.id)).name}`,
       );
+    if (insertOpt) details.push(`${insertOpt.name}: +${formatPrice(insertOpt.price)}`);
     if (logo) details.push(`Логотип: +${formatPrice(logo)}`);
     if (asm) picks.forEach((id, i) => details.push(`${asm.unit} ${i + 1}: ${asmItem(id)?.name ?? id}`));
     if (hasDiadem) details.push(`Вставки диадемы: слева ${insertName(inserts.l)}, справа ${insertName(inserts.r)}`);
@@ -178,7 +232,7 @@ export function ProductView({ product, children }: { product: Product; children?
     if (product.logoGift) details.push(giftLogo ? "Логотип на ножках — в подарок, макет согласуем" : "Без логотипа — пустой вырез под наклейку");
     add(
       {
-        key: [product.slug, optionId, variantId, product.logoGift && !giftLogo ? "nologo" : "", hasDiadem ? `${inserts.l}.${inserts.r}` : "", asm ? picks.join("+") : "", ...zones.map((z) => colorOf(z.id) + (product.formPick && /^p\d+$/.test(z.id) ? formOf(z.id) : "")), logo].filter(Boolean).join(":"),
+        key: [product.slug, optionId, variantId, product.logoGift && !giftLogo ? "nologo" : "", hasDiadem ? `${inserts.l}.${inserts.r}` : "", insertOpt ? `ins-${insertOpt.id}` : "", asm ? picks.join("+") : "", ...zones.map((z) => colorOf(z.id) + (product.formPick && /^p\d+$/.test(z.id) ? formOf(z.id) : "")), logo].filter(Boolean).join(":"),
         slug: product.slug,
         name: product.name,
         price: unit,
@@ -190,13 +244,22 @@ export function ProductView({ product, children }: { product: Product; children?
           : preset
           ? { kind: "market", base: preset.base, inserts, slots: presetSlots!, colors: standColors! }
           : !variant?.image && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z))
-            ? { kind: "layers", layers: layerZones.map((z) => ({ src: layerSrc(z)!, color: colorOf(z.sameAs ?? z.id) })) }
+            ? { kind: "layers", layers: [...layerZones.map((z) => ({ src: layerSrc(z)!, color: colorOf(z.sameAs ?? z.id) })), ...(insertSrc ? [{ src: insertSrc, color: colorOf("insert") }] : [])] }
             : undefined,
-        ref: { kind: "product", slug: product.slug, option: optionId, logo: logo > 0 },
+        ref: { kind: "product", slug: product.slug, option: optionId, logo: logo > 0, ...(insertOpt ? { extra: insertOpt.id } : {}) },
         art: product.art?.type === "table" ? { ...product.art, podiumColor: color, legColor: color2 } : product.art,
+        // цвета (без логотипа) и вариант — для автоакций в корзине
+        attrs: { colors: [...new Set(zones.filter((z) => !z.id.startsWith("logo")).map((z) => colorOf(z.id)))], ...(variantId ? { variant: variantId } : {}) },
+        // для «Изменить» в корзине — эта страница с теми же настройками
+        edit: `/catalog/${product.slug}?s=${packState({ o: optionId, v: variantId, z: zoneColors, bp: bundle ? bundlePalette : undefined, bm: bundle ? bundleMap : undefined, f: product.formPick ? forms : undefined, g: giftLogo, wl: withLogo, x: insertPick || undefined, in: hasDiadem ? inserts : undefined, pk: asm ? picks : undefined })}`,
       },
       qty,
+      editKey,
     );
+    if (editKey) {
+      dropEditParam();
+      setEditKey(null);
+    }
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
@@ -256,6 +319,7 @@ export function ProductView({ product, children }: { product: Product; children?
           {layerZones.map((z, i) => (
             <Tinted key={z.id} base={layerSrc(z)!} color={colorById(colorOf(z.sameAs ?? z.id)).hex} className={i ? "layered__top" : ""} />
           ))}
+          {insertSrc && <Tinted key="insert" base={insertSrc} color={colorById(colorOf("insert")).hex} className="layered__top" />}
         </span>
       ) : (
         <ProductVisual
@@ -648,10 +712,27 @@ export function ProductView({ product, children }: { product: Product; children?
                 </button>
               </div>
               <button type="button" className="btn" onClick={onAdd} disabled={tooManyColors}>
-                {added ? "Добавлено ✓" : `В корзину · ${formatPrice(unit * qty)}`}
+                {added ? "Готово ✓" : `${editKey ? "Сохранить изменения" : "В корзину"} · ${formatPrice(unit * qty)}`}
               </button>
             </div>
             {hasPriceFrom(product) && <p className="muted small">Цвета могут незначительно отличаться из-за настроек экрана и партии пластика.</p>}
+          </div>
+        )}
+
+        {fleurInsert && unit !== null && (
+          <div className="buy__block">
+            <p className="buy__label">Вкладыш</p>
+            <div className="sizes" role="radiogroup" aria-label="Вкладыш">
+              {(["", "nuts", "honey"] as const).map((id) => {
+                const x = homeExtras.find((e) => e.id === id);
+                return (
+                  <button key={id || "none"} type="button" role="radio" aria-checked={insertPick === id} className={`size ${insertPick === id ? "is-active" : ""}`} onClick={() => setInsertPick(id)}>
+                    {x ? `${x.name.replace("Вкладыш ", "")} · +${formatPrice(x.price)}` : "Без вкладыша"}
+                  </button>
+                );
+              })}
+            </div>
+            {insertOpt && <p className="muted small">{insertOpt.note}. Цвет вкладыша выбирается выше, вместе с цветами столика.</p>}
           </div>
         )}
 

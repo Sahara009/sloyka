@@ -1152,3 +1152,10 @@
 .bundle-row__opts { display: inline-flex; gap: 8px; flex: none; }
 .bundle-dot { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgb(74 46 34 / .2); background: var(--c); color: var(--choc); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-shadow: 0 0 3px rgb(255 255 255 / .9); transition: transform .15s, box-shadow .15s; }
 .bundle-dot.is-on { border-color: var(--choc); box-shadow: 0 0 0 3px rgb(255 255 255), 0 0 0 5px var(--choc); transform: scale(1.05); }
+
+/* корзина: «Изменить» и «Поделиться корзиной» (11.12) */
+.cart__item-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.cart-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 18px 0 0; }
+.cart-share-in { border: 1.5px solid var(--blue-400); border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; background: var(--blue-100); }
+.cart-share-in p { margin: 0 0 10px; }
+.cart-share-note { margin: 0 0 8px; }

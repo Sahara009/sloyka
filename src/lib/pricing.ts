@@ -7,7 +7,7 @@ import { effectivePrice, logoCost, type Product } from "@/data/products";
  * поэтому подменить стоимость в браузере не получится.
  */
 export type ItemRef =
-  | { kind: "product"; slug: string; option?: string; logo?: boolean }
+  | { kind: "product"; slug: string; option?: string; logo?: boolean; /** вкладыш к Fleur из карточки товара */ extra?: string }
   | { kind: "home"; podium: string; legs: string[]; extra?: string | null; logo?: boolean }
   | { kind: "market"; base: string; podiums: string[]; crown: boolean };
 
@@ -24,7 +24,16 @@ export function productUnitPrice(p: Product, ref: Extract<ItemRef, { kind: "prod
   const offer = logoCost(p, option);
   if (ref.logo && offer === null) throw new PriceError(`У «${p.name}»${option ? ` (${option.label})` : ""} логотип не делается`);
   const logo = ref.logo && offer !== null ? offer : 0;
-  return base + logo;
+  let insert = 0;
+  if (ref.extra) {
+    // вкладыш — только к Fleur без вкладыша в комплекте (подиум, Stand, Bon, Pumpkin), и только с картинкой (Nuts, Honey)
+    const e = homeExtras.find((x) => x.id === ref.extra);
+    const art = p.art?.type === "table" ? p.art : null;
+    if (!e || !art || art.podium !== "fleur" || art.extra || e.forPodium !== "fleur" || !["nuts", "honey"].includes(e.id))
+      throw new PriceError(`К «${p.name}» этот вкладыш не добавляется`);
+    insert = e.price;
+  }
+  return base + logo + insert;
 }
 
 /** Цена сборки десертного столика из конструктора */

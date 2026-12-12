@@ -54,11 +54,12 @@ export function findPromoCode(input: string, now = new Date()): PromoCode | unde
 }
 
 /** Применить промокод: уменьшает цену подходящих позиций, возвращает скидку */
-export function applyPromoCode<T extends { ref?: ItemRef; price: number; qty: number }>(input: string, items: T[]): { items: T[]; discount: number; code?: PromoCode } {
+export function applyPromoCode<T extends { ref?: ItemRef; price: number; qty: number; autoPromo?: string }>(input: string, items: T[]): { items: T[]; discount: number; code?: PromoCode } {
   const code = findPromoCode(input);
   if (!code) return { items, discount: 0 };
   // одна скидка на заказ: на одну штуку самой дорогой подходящей позиции
-  const idx = items.reduce((best, i, k) => (i.ref && code.appliesTo(i.ref) && (best < 0 || i.price > items[best].price) ? k : best), -1);
+  // позиции, уже собранные в автоакцию, промокодом не уценяем
+  const idx = items.reduce((best, i, k) => (i.ref && !i.autoPromo && code.appliesTo(i.ref) && (best < 0 || i.price > items[best].price) ? k : best), -1);
   if (idx < 0) return { items, discount: 0, code };
   const it = items[idx];
   const off = Math.min(code.percent ? Math.round((it.price * code.percent) / 100) : (code.amount ?? 0), it.price);

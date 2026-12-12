@@ -8,6 +8,7 @@ import { CloseIcon } from "@/components/ui/Icons";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "./CartProvider";
 import { ItemArt } from "./ItemArt";
+import { editHref } from "@/lib/cart-share";
 
 /** Корзина-дровер: выезжает справа по кнопке в шапке и после «В корзину» */
 export function CartDrawer() {
@@ -87,9 +88,17 @@ export function CartDrawer() {
                       </div>
                       <strong>{formatPrice(i.price * i.qty)}</strong>
                     </div>
-                    <button type="button" className="link-btn" onClick={() => remove(i.key)}>
-                      Удалить
-                    </button>
+                    <div className="cart__item-actions">
+                      {editHref(i) && (
+                        // обычная ссылка, а не Link: если уже стоим на этой странице, она откроется заново с настройками позиции
+                        <a className="link-btn" href={editHref(i)!}>
+                          Изменить
+                        </a>
+                      )}
+                      <button type="button" className="link-btn" onClick={() => remove(i.key)}>
+                        Удалить
+                      </button>
+                    </div>
                   </div>
                 </li>
               ))}
