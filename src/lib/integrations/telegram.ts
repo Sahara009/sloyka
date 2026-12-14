@@ -9,6 +9,7 @@
 import { formatPrice, site } from "@/lib/format";
 import { contactLabels, type ContactVia } from "@/lib/contact";
 import { fmtDate, fmtDateTime, PRODUCTION_WORK_DAYS, readyBy } from "@/lib/order-dates";
+import { printPlan } from "./telegram-checklist";
 
 /**
  * Адрес Telegram API. Если с сервера api.telegram.org недоступен (в РФ бывает), можно указать прокси
@@ -98,7 +99,7 @@ type OrderInfo = {
   address: string;
   amount: number;
   deliveryPrice?: number | null;
-  items: { name: string; qty: number; price: number; details?: string[] }[];
+  items: { name: string; qty: number; price: number; details?: string[]; ref?: unknown }[];
   comment?: string | null;
   /** город — без адреса */
   city?: string;
@@ -109,11 +110,14 @@ type OrderInfo = {
 const adminLink = (o: { id?: string }) => (o.id ? `\n<a href="${site.url}/admin/orders/${o.id}">Открыть в админке</a>` : "");
 
 export function newOrderText(o: OrderInfo) {
-  const lines = o.items.map((i) => `• ${esc(i.name)} × ${i.qty} — ${formatPrice(i.price * i.qty)}${i.details?.length ? `\n   <i>${esc(i.details.join(" · "))}</i>` : ""}`);
+  // коротко (заказчик, 14.12): позиции одной строкой, ниже — что печатать, сложено по детали и цвету
+  const lines = o.items.map((i) => `• ${esc(i.name)} × ${i.qty} — ${formatPrice(i.price * i.qty)}`);
+  const jobs = printPlan(o.items.map((i) => ({ name: i.name, qty: i.qty, details: i.details ?? [], ref: i.ref }))).jobs;
   const total = o.amount + (o.deliveryPrice ?? 0);
   return [
     `🧁 <b>Новый заказ ${o.number}</b> — ждёт оплаты`,
     ...lines,
+    ...(jobs.length ? ["", "🖨 <b>Печать:</b>", ...jobs.map((j) => `▫️ ${esc(j)}`), ""] : []),
     `Товары: ${formatPrice(o.amount)}${o.deliveryPrice ? ` · доставка: ${formatPrice(o.deliveryPrice)}` : ""} · <b>итого ${formatPrice(total)}</b>`,
     // персональные данные покупателя в Telegram не отправляем (26.11, Политика): имя, телефон, почту, адрес и связь — смотреть в админке
     ...(o.contactVia ? [`📲 Удобная связь: ${contactLabels[o.contactVia]}`] : []),
