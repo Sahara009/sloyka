@@ -20,6 +20,8 @@ export function productUnitPrice(p: Product, ref: Extract<ItemRef, { kind: "prod
   const option = ref.option ? p.options?.find((o) => o.id === ref.option) : undefined;
   if (ref.option && !option) throw new PriceError(`У «${p.name}» нет размера ${ref.option}`);
   const base = option?.price ?? price;
+  // цена ещё не назначена (новинки «Одиссеи» до цены от заказчика) — не продаём за 0
+  if (base <= 0) throw new PriceError(`«${p.name}» — скоро в продаже`);
   if (p.orderVia === "direct") throw new PriceError(`«${p.name}» заказывается через личные сообщения`);
   const offer = logoCost(p, option);
   if (ref.logo && offer === null) throw new PriceError(`У «${p.name}»${option ? ` (${option.label})` : ""} логотип не делается`);

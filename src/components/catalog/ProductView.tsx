@@ -49,7 +49,7 @@ export function ProductView({ product, children }: { product: Product; children?
   // цвет по зонам: первая зона — столешница/подиум, вторая — ножка, остальные стартуют белыми
   const [zoneColors, setZoneColors] = useState<Record<string, string>>(() =>
     // ножки (leg, leg2…) — в цвет ножки из готовой сборки, остальное — в цвет подиума
-    Object.fromEntries(baseZones.map((z, i) => [z.id, z.id.startsWith("leg") || (i === 1 && !baseZones.some((x) => x.id.startsWith("leg"))) ? initialLeg : initialColor])),
+    Object.fromEntries(baseZones.map((z, i) => [z.id, z.start ? pickStart(z.start) : z.id.startsWith("leg") || (i === 1 && !baseZones.some((x) => x.id.startsWith("leg"))) ? initialLeg : initialColor])),
   );
   // акция-набор (Па-Париж, Бон-Париж, Марсельеза): 2–3 цвета набора и раскладка их по деталям (заказчик, 09.12)
   const bundle = product.bundle;
@@ -157,7 +157,8 @@ export function ProductView({ product, children }: { product: Product; children?
   // цвета логотипа не выбираем — согласуем в личке по макету (заказчик, 11.11)
   const allZones: ColorZone[] = optZones;
   // зоны со sameAs (впадина под логотип у Leon) — без своего выбора цвета, красятся как ножки
-  const zones = allZones.filter((z) => !z.sameAs);
+  // готовая расцветка с фото (колесо, шкатулки) — свои цвета не выбираются; «Свои цвета» — раскраска по деталям
+  const zones = variant?.image ? [] : allZones.filter((z) => !z.sameAs);
   // логотип уже в комплекте (Leon, Podium I, Penny с логотипом, Па-Париж) — тоже подсказываем, куда прислать файл
   const logoIncluded = /логотип/i.test(`${product.name} ${product.short} ${(product.specs ?? []).join(" ")}`) && !product.logoAddon;
   // много зон — компактный выбор списком, чтобы страница не растягивалась на несколько экранов

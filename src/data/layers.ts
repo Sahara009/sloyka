@@ -24,6 +24,8 @@ type Spec = {
 const legsFirst = ["leg", "leg2", "balls1", "balls2", "top", "insert"];
 const fruit = ["top", "leg2", "leg", "attico"]; // фруктовница: чаша Cappottina внизу, Attico сверху
 
+/** все зоны — слоями, порядок = список (снизу вверх); render — превью для каталога из /products/render */
+const byOrder = (dir: string, order: string[], render = false): Spec => ({ dir, zones: order, order, ...(render ? { render: "" } : {}) });
 const set = (zones: string[], render = false): Omit<Spec, "dir"> => ({ zones, order: legsFirst, ...(render ? { render: "" } : {}) });
 
 export const layerSpecs: Record<string, Spec> = {
@@ -68,6 +70,21 @@ export const layerSpecs: Record<string, Spec> = {
   "cappottina-torre": { dir: "cappottina-torre", ...set(["top", "leg", "leg2"], true) },
   "cappottina-palazzo": { dir: "cappottina-palazzo", zones: ["top", "leg", "attico"], order: fruit },
   "cappottina-dei-dolci": { dir: "cappottina-dei-dolci", zones: ["top", "leg", "leg2", "attico"], order: fruit },
+  // раскраска колеса, шкатулок и «Одиссеи» (15.12): полные рендеры деталей, порядок — что чем перекрыто
+  "wheel-carnival": byOrder("wheel-carnival", ["base", "s1", "s2", "b1", "b2", "disc", "arrow", "arrow-rim"]),
+  "cachette-baguette": byOrder("cachette-baguette", ["main"]),
+  "cachette-cafe": byOrder("cachette-cafe", ["base", "handle"]),
+  "cachette-columns": byOrder("cachette-columns", ["base", "trim", "lid", "handle"]),
+  "cachette-circus": byOrder("cachette-circus", ["base", "stripes", "lid", "handle"]),
+  "odyssey-ellada": byOrder("odyssey-ellada", [
+    "fronton", "cover-l-back", "frame-l", "cover-l-in-top", "cover-l-in-mid", "cover-l-edge", "cover-l-low", "cover-l-in-low", "shelf-top", "valance-top",
+    "bench", "shelf-low", "valance-low", "trim", "cover-r-in-top", "cover-r-in-mid", "cover-r-in-low", "frame-r", "cover-r-top", "cover-r-low",
+  ], true),
+  "odyssey-persepolis": byOrder("odyssey-persepolis", [
+    "posts", "covers-back", "frame", "cover-l-top", "cover-l-low", "shelves", "valance", "trim", "cover-r", "m8", "m7", "m6", "m5", "m4", "m3", "m2", "m1", "m-end", "sign", "sign-frame",
+  ], true),
+  "odyssey-pompeii-10": byOrder("odyssey-pompeii-10", ["leg", "trim", "canopy", "top"], true),
+  "odyssey-pompeii-14": byOrder("odyssey-pompeii-14", ["leg", "trim", "canopy", "top"], true),
 };
 
 const file = (dir: string, zone: string) => `/products/layers/${dir}/${zone}.webp`;

@@ -68,6 +68,8 @@ export type ColorZone = {
   order?: number;
   /** слой без своего выбора цвета — красится как эта зона (впадина под логотип = цвет ножек) */
   sameAs?: string;
+  /** цвет по умолчанию (как на фото-образце заказчика) */
+  start?: string;
 };
 
 /** Вариант с готовым фото — цвет глазури у Waffle's */
@@ -938,9 +940,20 @@ const marketProducts: Product[] = [
     short: "Интерактив для витрины и маркета: розыгрыши и подарки",
     description: "Настольное колесо фортуны для маркетов и витрин: розыгрыши, подарки и интерактив с покупателями.",
     specs: ["Ø 18 см, габариты 18 × 4 × 23,5 см", "Материал: экологичный пластик PLA"],
-    // 5 готовых расцветок от заказчика (13.11); конструктор по деталям — позже, вместе с бирками
+    // 5 готовых расцветок от заказчика (13.11); раскраска по деталям — рендеры по слоям (15.12):
+    // «Свои цвета» — стамина (основа), секции 1 + стрелка, секции 2 + ободок стрелки, центральный диск отдельно
     image: photo("carnival-1"),
     variantLabel: "Расцветка",
+    zones: [
+      { id: "base", label: "Основа: ножки, подставка, колесо", start: "marzipan" },
+      { id: "s1", label: "Секции 1 и стрелка", start: "cherry" },
+      { id: "s2", label: "Секции 2 и ободок стрелки", start: "butter" },
+      { id: "disc", label: "Центральный диск", start: "marzipan" },
+      { id: "b1", label: "Шарики 1", sameAs: "s1" },
+      { id: "b2", label: "Шарики 2", sameAs: "s2" },
+      { id: "arrow", label: "Стрелка", sameAs: "s1" },
+      { id: "arrow-rim", label: "Ободок стрелки", sameAs: "s2" },
+    ],
     variants: [
       { id: "c1", name: "Фламинго · клубничный йогурт · сливочное масло", swatch: "", image: photo("carnival-1") },
       { id: "c2", name: "Малиновый йогурт · клубничный йогурт · сливочное масло", swatch: "", image: photo("carnival-2") },
@@ -948,6 +961,7 @@ const marketProducts: Product[] = [
       { id: "c4", name: "Слоновая кость · пряная тыква · сливочное масло", swatch: "", image: photo("carnival-4") },
       { id: "c5", name: "Малиновый йогурт · клубничный йогурт · белый", swatch: "", image: photo("carnival-5") },
       { id: "c6", name: "Белый · марципан · брауни", swatch: "", image: photo("carnival-6") },
+      { id: "custom", name: "Свои цвета", swatch: "" },
     ],
     colors: "none",
     art: { type: "decor", label: "Карнавал", variant: "logo" },
@@ -1180,6 +1194,27 @@ const cachettes: { id: string; name: string; vintage: string; pastel: string; ch
   { id: "columns", name: "Колонны", vintage: "Тихий океан, бронза", pastel: "ледяной, латте", cherry: true },
   { id: "circus", name: "Цирк", vintage: "марципан, вишня", pastel: "малиновый йогурт, ледяной", cherry: true, autumn: true, extra: circusExtra },
 ];
+/** Раскраска шкатулок по деталям (заказчик, 12.12): Багет — один цвет, Кафе — ручка отдельно,
+ *  Колонны — крышка двухцветная (кант у основания и ручка — цвет 1), Цирк — основа, полоски, крышка, шарик */
+const cachetteZones: Record<string, ColorZone[]> = {
+  baguette: [{ id: "main", label: "Цвет", start: "powder" }],
+  cafe: [
+    { id: "base", label: "Шкатулка", start: "butter" },
+    { id: "handle", label: "Ручка", start: "latte" },
+  ],
+  columns: [
+    { id: "base", label: "Шкатулка", start: "ice" },
+    { id: "lid", label: "Крышка", start: "ice" },
+    { id: "trim", label: "Кант крышки и ручка", start: "latte" },
+    { id: "handle", label: "Ручка", sameAs: "trim" },
+  ],
+  circus: [
+    { id: "base", label: "Основа", start: "marzipan" },
+    { id: "stripes", label: "Полоски", start: "cherry" },
+    { id: "lid", label: "Крышка", start: "cherry" },
+    { id: "handle", label: "Шарик", start: "marzipan" },
+  ],
+};
 /** Все шкатулки во всех стилях с фото — для наборов «собери сам» */
 const cachetteItems = cachettes.flatMap((c) => [
   { id: `${c.id}.vintage`, name: `${c.name} · Vintage — ${c.vintage}`, image: photo(`cachette-${c.id}-vintage`) },
@@ -1188,6 +1223,79 @@ const cachetteItems = cachettes.flatMap((c) => [
   ...(c.autumn ? [{ id: `${c.id}.autumn`, name: `${c.name} · Autumn`, image: photo(`cachette-${c.id}-autumn`) }] : []),
   ...(c.extra ?? []).map((x) => ({ id: `${c.id}.${x.id}`, name: `${c.name} · ${x.name}`, image: photo(`cachette-${c.id}-${x.id}`) })),
 ]);
+/**
+ * Коллекция «Одиссея» (15.12): рендеры по слоям от заказчика, раскраска по деталям.
+ * Пока скрыты: ждём цены, размеры и описание — включить и поставить цену можно в админке (Товары).
+ * Цена 0 заказать не даст (pricing: «нет цены»).
+ */
+const odyssey = (slug: string, name: string, zones: ColorZone[], specs: string[] = []): Product => ({
+  slug,
+  name,
+  line: "market",
+  series: "decor",
+  kind: "decor",
+  category: ["accessories"],
+  price: 0,
+  hidden: true,
+  isNew: true,
+  short: "Коллекция «Одиссея»",
+  description: `${name} — витрина из коллекции «Одиссея». Каждая деталь красится в свой цвет.`,
+  specs: [...specs, "Материал: экологичный пластик PLA"],
+  colors: "none",
+  zones,
+});
+const odysseyProducts: Product[] = [
+  odyssey("odyssey-ellada", "Эллада", [
+    { id: "fronton", label: "Фронтон", start: "marzipan" },
+    { id: "frame-l", label: "Боковины и основание", start: "marzipan" },
+    { id: "shelf-top", label: "Полки", start: "marzipan" },
+    { id: "valance-top", label: "Свесы", start: "cherry" },
+    { id: "trim", label: "Кайма свесов", start: "marzipan" },
+    { id: "cover-l-back", label: "Книги сверху", start: "cherry" },
+    { id: "cover-l-low", label: "Книги снизу", start: "kombu" },
+    { id: "frame-r", label: "Боковина справа", sameAs: "frame-l" },
+    { id: "bench", label: "Основание", sameAs: "frame-l" },
+    { id: "shelf-low", label: "Нижняя полка", sameAs: "shelf-top" },
+    { id: "valance-low", label: "Нижний свес", sameAs: "valance-top" },
+    ...["cover-l-in-top", "cover-l-in-mid", "cover-r-top", "cover-r-in-top", "cover-r-in-mid"].map((id) => ({ id, label: "Книга", sameAs: "cover-l-back" })),
+    ...["cover-l-edge", "cover-l-in-low", "cover-r-low", "cover-r-in-low"].map((id) => ({ id, label: "Книга", sameAs: "cover-l-low" })),
+  ], [
+    "Размер: 37,5 × 13,5 × 39 см",
+    "Нижняя полка: 31 × 13 см, высота этажа 7,5 см",
+    "Верхняя полка: 31 × 10 см, высота этажа 22 см",
+    "Между полками: 14,5 см",
+    "Вес: 870 г",
+  ]),
+  odyssey("odyssey-persepolis", "Персеполь", [
+    { id: "frame", label: "Боковины", start: "marzipan" },
+    { id: "posts", label: "Колонны", start: "marzipan" },
+    { id: "shelves", label: "Полки", start: "marzipan" },
+    { id: "valance", label: "Навесы", start: "cherry" },
+    { id: "trim", label: "Кайма навесов", start: "marzipan" },
+    { id: "covers-back", label: "Книги", start: "kombu" },
+    { id: "m2", label: "Маркиза — цвет 1", start: "marzipan" },
+    { id: "m1", label: "Маркиза — цвет 2", start: "kombu" },
+    { id: "sign", label: "Табличка", start: "marzipan" },
+    { id: "sign-frame", label: "Рамка таблички", start: "cherry" },
+    ...["cover-l-top", "cover-l-low", "cover-r"].map((id) => ({ id, label: "Книга", sameAs: "covers-back" })),
+    ...["m4", "m6", "m8", "m-end"].map((id) => ({ id, label: "Маркиза", sameAs: "m2" })),
+    ...["m3", "m5", "m7"].map((id) => ({ id, label: "Маркиза", sameAs: "m1" })),
+  ], [
+    "Размер: 33,5 × 14,5 × 42 см",
+    "Нижняя полка: 31 × 14 см, высота этажа 3 см",
+    "Верхняя полка: 31 × 10 см, высота этажа 18,5 см",
+    "Между полками: 15 см",
+    "Вес: 750 г",
+  ]),
+  ...(["10", "14"] as const).map((n) =>
+    odyssey(`odyssey-pompeii-${n}`, `Помпеи-${n}`, [
+      { id: "top", label: "Столешница", start: "marzipan" },
+      { id: "canopy", label: "Навес", start: "cherry" },
+      { id: "trim", label: "Кайма навеса", start: "marzipan" },
+      { id: "leg", label: "Ножка", start: "kombu" },
+    ], n === "10" ? ["Размер: Ø 10 см, высота 6 см", "Вес: 80 г"] : ["Размер: Ø 14 см, высота 10 см", "Вес: 175 г"]),
+  ),
+];
 const cachetteProducts: Product[] = [
   ...cachettes.map(
     (c): Product => ({
@@ -1203,12 +1311,15 @@ const cachetteProducts: Product[] = [
       specs: ["Размер: 6 × 6 × 7 см + крышка 2–3 см (зависит от модели)", "Материал: экологичный пластик PLA"],
       image: photo(`cachette-${c.id}-vintage`),
       variantLabel: "Стиль",
+      // «Свои цвета» (15.12): раскраска по деталям из рендеров по слоям
+      zones: cachetteZones[c.id],
       variants: [
         { id: "vintage", name: `Vintage — ${c.vintage}`, swatch: "", image: photo(`cachette-${c.id}-vintage`) },
         { id: "pastel", name: `Pastel — ${c.pastel}`, swatch: "", image: photo(`cachette-${c.id}-pastel`) },
         ...(c.cherry ? [{ id: "cherry", name: "Cherry Lady", swatch: "", image: photo(`cachette-${c.id}-cherry`) }] : []),
         ...(c.autumn ? [{ id: "autumn", name: "Autumn", swatch: "", image: photo(`cachette-${c.id}-autumn`) }] : []),
         ...(c.extra ?? []).map((x) => ({ id: x.id, name: x.name, swatch: "", image: photo(`cachette-${c.id}-${x.id}`) })),
+        { id: "custom", name: "Свои цвета", swatch: "" },
       ],
       // Cherry Lady на стойках Paris (живое фото заказчика)
       gallery: [...(c.cherry ? [photo("cachette-cherry-stand")] : []), ...(c.extra ? [photo(`cachette-${c.id}-all`)] : [])],
@@ -1783,6 +1894,7 @@ export const products: Product[] = ([
   ...marketProducts,
   ...artProducts,
   ...cachetteProducts,
+  ...odysseyProducts,
   ...topperProducts,
   ...wishProducts,
   ...promoSets,

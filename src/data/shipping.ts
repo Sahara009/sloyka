@@ -94,7 +94,14 @@ export const marketPodiumPhysics: Physics = { length: 25, width: 8, height: 4, w
  * (Cappottina Podium 27 × 5 → 28 × 6). Вес — пришлют таблицей в конце; объёмный вес СДЭК обычно больше фактического.
  */
 /** Готовые товары каталога: по slug, иначе по виду товара (kind) */
-export const productPhysics: Record<string, Physics> = {};
+export const productPhysics: Record<string, Physics> = {
+  // «Одиссея» (заказчик, 16.12): вес точный; габариты — в упаковке, так чтобы в 40×20×20 входили
+  // две стойки, или стойка + столики Помпеи / Атриум, а два столика Помпеи — в 20×20×10
+  "odyssey-ellada": { length: 40, width: 20, height: 6, weight: 870 },
+  "odyssey-persepolis": { length: 40, width: 20, height: 6, weight: 750 },
+  "odyssey-pompeii-14": { length: 14, width: 14, height: 10, weight: 175 },
+  "odyssey-pompeii-10": { length: 10, width: 10, height: 6, weight: 80 },
+};
 
 /*
  * Вес готовых товаров, г — таблица заказчика (лист «Вес», 08.11). Ключ — slug или slug:размер.
