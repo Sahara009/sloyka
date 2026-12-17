@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { clubLang, currentMember, listModels, memberState } from "@/lib/club/server";
+import { hasDb } from "@/lib/server/db";
+import { CATEGORIES, exclusiveProgress, isCategory } from "@/lib/club/rules";
+import { t } from "@/lib/club/i18n";
+import { ModelCard } from "@/components/club/ModelCard";
+import { Flash } from "@/components/club/Flash";
+
+export const metadata: Metadata = { title: "Модели" };
+
+export default async function Models({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  const member = hasDb ? await currentMember() : null;
+  const lang = await clubLang(member);
+  const cat = isCategory(sp.c) ? sp.c : null;
+  const all = hasDb ? await listModels() : [];
+  const st = await memberState(member);
+  const shown = CATEGORIES.filter((c) => !cat || c.id === cat);
+  return (
+    <section className="club-section">
+      <h1>{t(lang, "models")}</h1>
+      <Flash lang={lang} sp={sp} />
+      <nav className="club-tabs">
+        <Link href="/club/models" className={!cat ? "is-on" : ""}>
+          {t(lang, "allModels")}
+        </Link>
+        {CATEGORIES.map((c) => (
+          <Link key={c.id} href={`/club/models?c=${c.id}`} className={cat === c.id ? "is-on" : ""}>
+            {c[lang]}
+          </Link>
+        ))}
+      </nav>
+      {shown.map((c) => {
+        const list = all.filter((m) => m.category === c.id);
+        const prog = exclusiveProgress(c.id, all, st.downloaded);
+        return (
+          <div key={c.id} className="club-block">
+            <h2>{c[lang]}</h2>
+            {list.length ? (
+              <div className="club-grid">
+                {list.map((m) => (
+                  <ModelCard
+                    key={m.id}
+                    m={m}
+                    lang={lang}
+                    got={st.downloaded.has(m.id)}
+                    locked={m.exclusive && !st.downloaded.has(m.id) ? `${prog.done} ${t(lang, "of")} ${prog.total}` : undefined}
+                  />
+                ))}
+              </div>
+            ) : (
+              <p className="club-muted">{t(lang, "categoryEmpty")}</p>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}

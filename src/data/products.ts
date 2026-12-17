@@ -1255,6 +1255,7 @@ const odysseyProducts: Product[] = [
     { id: "cover-l-low", label: "Книги снизу", start: "kombu" },
     { id: "frame-r", label: "Боковина справа", sameAs: "frame-l" },
     { id: "bench", label: "Основание", sameAs: "frame-l" },
+    { id: "bench-end", label: "Основание", sameAs: "frame-l" },
     { id: "shelf-low", label: "Нижняя полка", sameAs: "shelf-top" },
     { id: "valance-low", label: "Нижний свес", sameAs: "valance-top" },
     ...["cover-l-in-top", "cover-l-in-mid", "cover-r-top", "cover-r-in-top", "cover-r-in-mid"].map((id) => ({ id, label: "Книга", sameAs: "cover-l-back" })),
@@ -1267,7 +1268,8 @@ const odysseyProducts: Product[] = [
     "Вес: 870 г",
   ]),
   odyssey("odyssey-persepolis", "Персеполь", [
-    { id: "frame", label: "Боковины", start: "marzipan" },
+    { id: "frame-l", label: "Боковины", start: "marzipan" },
+    { id: "frame-r", label: "Боковина справа", sameAs: "frame-l" },
     { id: "posts", label: "Колонны", start: "marzipan" },
     { id: "shelves", label: "Полки", start: "marzipan" },
     { id: "valance", label: "Навесы", start: "cherry" },

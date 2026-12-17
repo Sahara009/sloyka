@@ -76,12 +76,15 @@ export const layerSpecs: Record<string, Spec> = {
   "cachette-cafe": byOrder("cachette-cafe", ["base", "handle"]),
   "cachette-columns": byOrder("cachette-columns", ["base", "trim", "lid", "handle"]),
   "cachette-circus": byOrder("cachette-circus", ["base", "stripes", "lid", "handle"]),
+  // порядок поправлен по замечаниям заказчика (16.12): крайний левый вкладыш под боковиной, свесы под полками,
+  // правый край нижней ножки (bench-end) — поверх правой боковины
   "odyssey-ellada": byOrder("odyssey-ellada", [
-    "fronton", "cover-l-back", "frame-l", "cover-l-in-top", "cover-l-in-mid", "cover-l-edge", "cover-l-low", "cover-l-in-low", "shelf-top", "valance-top",
-    "bench", "shelf-low", "valance-low", "trim", "cover-r-in-top", "cover-r-in-mid", "cover-r-in-low", "frame-r", "cover-r-top", "cover-r-low",
+    "fronton", "cover-l-back", "cover-l-low", "frame-l", "cover-l-in-top", "cover-l-in-mid", "cover-l-edge", "cover-l-in-low", "bench",
+    "valance-top", "valance-low", "trim", "shelf-top", "shelf-low", "cover-r-in-top", "cover-r-in-mid", "cover-r-in-low", "frame-r", "cover-r-top", "cover-r-low", "bench-end",
   ], true),
+  // 16.12: полки под всей правой боковиной (боковины разделены на левую и правую), колонны маркизы поверх боковин
   "odyssey-persepolis": byOrder("odyssey-persepolis", [
-    "posts", "covers-back", "frame", "cover-l-top", "cover-l-low", "shelves", "valance", "trim", "cover-r", "m8", "m7", "m6", "m5", "m4", "m3", "m2", "m1", "m-end", "sign", "sign-frame",
+    "covers-back", "frame-l", "cover-l-top", "cover-l-low", "shelves", "valance", "trim", "frame-r", "cover-r", "posts", "m8", "m7", "m6", "m5", "m4", "m3", "m2", "m1", "m-end", "sign", "sign-frame",
   ], true),
   "odyssey-pompeii-10": byOrder("odyssey-pompeii-10", ["leg", "trim", "canopy", "top"], true),
   "odyssey-pompeii-14": byOrder("odyssey-pompeii-14", ["leg", "trim", "canopy", "top"], true),

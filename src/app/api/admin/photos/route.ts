@@ -44,6 +44,15 @@ export async function POST(req: Request) {
       revalidatePath(`/admin/orders/${order.id}`);
       return Response.json({ ok: true, src });
     }
+    if (kind === "club") {
+      // фото модели SLOYKA CLUB (target — id модели)
+      const m = await db().clubModel.findUnique({ where: { id: target } });
+      if (!m) return Response.json({ error: "Модель не найдена" }, { status: 404 });
+      const src = await saveImage("club", buf, w, h);
+      await db().clubModel.update({ where: { id: m.id }, data: { images: [...m.images, src] } });
+      revalidatePath(`/admin/club/${m.id}`);
+      return Response.json({ ok: true, src });
+    }
     return Response.json({ error: "Неизвестный тип" }, { status: 400 });
   } catch (e) {
     return Response.json({ error: e instanceof Error ? e.message : "Не сохранилось" }, { status: 400 });

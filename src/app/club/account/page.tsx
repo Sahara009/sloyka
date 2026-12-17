@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { clubLang, currentMember, memberState } from "@/lib/club/server";
+import { db, hasDb } from "@/lib/server/db";
+import { t } from "@/lib/club/i18n";
+import { TARIFFS } from "@/lib/club/tariffs";
+import { buy, cancelSubscription, getModel } from "@/app/club/actions";
+import { Flash } from "@/components/club/Flash";
+
+export const metadata: Metadata = { title: "Кабинет", robots: { index: false } };
+
+export default async function Account({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  if (!hasDb) redirect("/club");
+  const member = await currentMember();
+  if (!member) redirect("/club/login");
+  const lang = await clubLang(member);
+  const st = await memberState(member);
+  const got = await db().clubDownload.findMany({ where: { memberId: member.id }, include: { model: true }, orderBy: { createdAt: "desc" } });
+  const tariff = TARIFFS.find((x) => x.id === st.quota.tier);
+  const until = member.paidUntil?.toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <section className="club-section club-account">
+      <h1>{t(lang, "account")}</h1>
+      <Flash lang={lang} sp={await searchParams} email={member.email} />
+      <div className="club-panels">
+        <div className="club-panel">
+          <p className="club-muted small">{t(lang, "yourLicense")}</p>
+          <p className="club-license">{member.licenseNo}</p>
+          <p className="club-muted small">{t(lang, "licenseHint")}</p>
+          <p className="club-muted small">{member.email}</p>
+        </div>
+        <div className="club-panel">
+          <p className="club-muted small">{t(lang, "tier")}</p>
+          {tariff ? (
+            <>
+              <p className="club-big">
+                {tariff.name[lang]} <span className="club-muted small">· {t(lang, "activeUntil")} {until}</span>
+              </p>
+              <p>
+                {t(lang, "downloadsLeft")}: <b>{st.quota.left}</b> {t(lang, "of")} {st.quota.limit + st.quota.extra}
+                {st.quota.extra > 0 && (
+                  <span className="club-muted small">
+                    {" "}
+                    ({t(lang, "extraBought")}: {st.quota.extra})
+                  </span>
+                )}
+              </p>
+              <div className="club-row">
+                {st.quota.canBuyExtra > 0 && (
+                  <form action={buy}>
+                    <input type="hidden" name="kind" value="extra" />
+                    <button className="club-btn is-ghost">{t(lang, "buyExtra")}</button>
+                  </form>
+                )}
+                {member.contractId && (
+                  <form action={cancelSubscription}>
+                    <button className="club-link">{t(lang, "cancelSub")}</button>
+                  </form>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="club-big">{t(lang, "noTier")}</p>
+              <Link href="/club/tariffs" className="club-btn">
+                {t(lang, "subscribe")}
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+
+      <h2>{t(lang, "yourModels")}</h2>
+      {got.length ? (
+        <ul className="club-got">
+          {got.map((g) => (
+            <li key={g.id}>
+              <Link href={`/club/models/${g.model.slug}`}>{(lang === "en" && g.model.titleEn) || g.model.title}</Link>
+              <span className="club-muted small">{(g.sentAt ?? g.createdAt).toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU")}</span>
+              <form action={getModel}>
+                <input type="hidden" name="model" value={g.modelId} />
+                <input type="hidden" name="from" value="/club/account" />
+                <button className="club-link">{t(lang, "resend")}</button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="club-muted">{t(lang, "noModels")}</p>
+      )}
+    </section>
+  );
+}

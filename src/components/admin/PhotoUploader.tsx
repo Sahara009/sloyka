@@ -6,13 +6,13 @@ import { compressImage } from "./compress";
 
 type Props = {
   /** product — фото товара (до 1600 px), order — фото заказа перед отправкой (~300 КБ) */
-  kind: "product" | "order";
+  kind: "product" | "order" | "club";
   /** slug товара или id заказа */
   target: string;
   label?: string;
 };
 
-const limits = { product: { side: 1600, bytes: 900_000 }, order: { side: 1600, bytes: 300_000 } };
+const limits = { product: { side: 1600, bytes: 900_000 }, order: { side: 1600, bytes: 300_000 }, club: { side: 1600, bytes: 900_000 } };
 
 /** Кнопка «Загрузить фото»: можно выбрать несколько; на телефоне — снять камерой или взять из галереи */
 export function PhotoUploader({ kind, target, label = "Загрузить фото" }: Props) {

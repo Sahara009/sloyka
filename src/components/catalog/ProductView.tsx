@@ -82,6 +82,8 @@ export function ProductView({ product, children }: { product: Product; children?
   const asmItem = (id: string) => asm?.items.find((x) => x.id === id);
   const formOf = (id: string) => forms[id] ?? product.formPick?.[0] ?? "";
   const [qty, setQty] = useState(1);
+  // много зон (стойки с короной) — раскрываем палитру по одной зоне; undefined = первая зона
+  const [openZone, setOpenZone] = useState<string | null | undefined>(undefined);
   const [added, setAdded] = useState(false);
   const [shot, setShot] = useState<string | null>(null);
   // выбрали цвет — сразу показываем рендер в цветах, даже если открыто фото (заказчик, 28.11: Muffin L/XL)
@@ -618,30 +620,23 @@ export function ProductView({ product, children }: { product: Product; children?
             ) : compactZones ? (
               <div className="buy__block zone-list">
                 <p className="buy__label">Цвета</p>
-                {zones.map((z) => (
-                  <label key={z.id} className="zone-row">
-                    <i style={{ background: colorById(colorOf(z.id)).hex }} aria-hidden="true" />
-                    <span>{z.label}</span>
-                    {product.formPick && /^p\d+$/.test(z.id) ? (
-                      <select value={formOf(z.id)} onChange={(e) => setForms((prev) => ({ ...prev, [z.id]: e.target.value }))} aria-label={`Форма: ${z.label}`}>
-                        {product.formPick.map((f) => (
-                          <option key={f}>{f}</option>
-                        ))}
-                      </select>
-                    ) : (
-                      <span />
-                    )}
-                    <select value={colorOf(z.id)} onChange={(e) => pickColor(z.id, e.target.value)}>
-                      {allColors
-                        .filter((c) => !allowed || allowed.includes(c.id))
-                        .map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.name}
-                          </option>
-                        ))}
-                    </select>
-                  </label>
-                ))}
+                {zones.map((z, i) => {
+                  const open = openZone === undefined ? i === 0 : openZone === z.id;
+                  const c = colorById(colorOf(z.id));
+                  return (
+                    <div key={z.id} className={`zone-acc ${open ? "is-open" : ""}`}>
+                      <button type="button" className="zone-row" aria-expanded={open} onClick={() => setOpenZone(open ? null : z.id)}>
+                        <i style={{ background: c.hex }} aria-hidden="true" />
+                        <span>{z.label}</span>
+                        <span className="zone-row__name">{c.name}</span>
+                        <span className="zone-row__chev" aria-hidden="true">
+                          ▾
+                        </span>
+                      </button>
+                      {open && <Swatches only={allowed} value={colorOf(z.id)} onChange={(id) => pickColor(z.id, id)} label={`${z.label}: ${c.name}`} />}
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               zones.map((z) => (

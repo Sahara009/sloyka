@@ -290,3 +290,106 @@ model BoxCapacity {
 
   @@id([item, boxId])
 }
+
+// ───────────────────────── SLOYKA CLUB (/club, 16.12) ─────────────────────────
+
+/// Участник клуба. Вход — по ссылке из письма (без пароля)
+model ClubMember {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  country     String // RU, KZ, US… — от страны язык и валюта
+  lang        String    @default("ru") // ru | en
+  /// номер лицензии участника: SC-XXXXXX — в каждом файле и письме
+  licenseNo   String    @unique
+  /// personal | commercial | exclusive | null — без подписки
+  tier        String?
+  paidUntil   DateTime? // подписка действует до
+  /// договор подписки в Lava (первый платёж) — к нему приходят продления
+  contractId  String?
+  /// доп. скачивания, купленные в текущем месяце подписки
+  extraSlots  Int       @default(0)
+  extraPeriod String? // к какому месяцу подписки относятся extraSlots (дата начала периода)
+  news        Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  downloads   ClubDownload[]
+  payments    ClubPayment[]
+}
+
+/// Одноразовая ссылка для входа (в базе — только хэш)
+model ClubLogin {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email, createdAt])
+}
+
+/// Модель для скачивания
+model ClubModel {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  /// cakes — столики для тортов, modular — модульные столики, podiums — подиумы
+  category      String
+  title         String
+  titleEn       String?
+  description   String?
+  descriptionEn String?
+  /// эксклюзив категории: открывается, когда скачаны все остальные модели категории
+  exclusive     Boolean  @default(false)
+  /// бесплатно и вне лимита (MINIES)
+  free          Boolean  @default(false)
+  /// метки: glue, lsize, wrench, xycore, noams, ams
+  badges        String[]
+  /// фото: /uploads/club/…
+  images        String[]
+  /// файлы [{ name, path, size }] — лежат в UPLOAD_DIR/club-files, наружу не отдаются
+  files         Json     @default("[]")
+  active        Boolean  @default(true)
+  sort          Int      @default(0)
+  createdAt     DateTime @default(now())
+  downloads     ClubDownload[]
+}
+
+/// Выдача модели участнику (письмом). Повторная отправка той же модели лимит не тратит
+model ClubDownload {
+  id        String     @id @default(cuid())
+  memberId  String
+  member    ClubMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  modelId   String
+  model     ClubModel  @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  /// начало месяца подписки, в который скачано (для лимита)
+  period    String
+  /// за что: limit | extra | free | exclusive
+  via       String
+  sentAt    DateTime?
+  /// id письма — доказательство передачи файла
+  messageId String?
+  error     String?
+  /// большие файлы (не влезают в письмо): личная ссылка из письма, в базе — хэш; каждое скачивание пишется в linkHits
+  linkHash    String?    @unique
+  linkExpires DateTime?
+  linkHits    Json       @default("[]")
+  createdAt DateTime   @default(now())
+
+  @@unique([memberId, modelId])
+}
+
+/// Платёж клуба (Lava)
+model ClubPayment {
+  id         String     @id @default(cuid())
+  memberId   String
+  member     ClubMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  /// subscription | extra
+  kind       String
+  provider   String     @default("lava")
+  /// id счёта / договора у провайдера
+  providerId String?    @unique
+  amount     Float?
+  currency   String
+  status     String     @default("new") // new | paid | failed | refunded
+  createdAt  DateTime   @default(now())
+  paidAt     DateTime?
+}
