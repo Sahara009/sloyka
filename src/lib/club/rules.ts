@@ -4,15 +4,18 @@
  *  • Личная подписка: 5 моделей в месяц подписки + докупка до 5 штук в том же месяце.
  *  • Коммерческая (январь): 10 + до 10. Эксклюзивная (январь): без лимита.
  *  • MINIES (free) — сразу и вне лимита.
- *  • Эксклюзив категории открывается, когда скачаны все остальные модели этой категории; лимит не тратит (награда).
+ *  • Эксклюзив категории открывается, когда получены все остальные модели этой категории (18.12: стоит 1 билет,
+ *    бесплатные модели вроде MINIES засчитываются сразу). Все эксклюзивы клуба → золотой билет.
  *  • Уже полученную модель можно прислать на почту ещё раз — лимит не тратится.
  */
 
 export const CATEGORIES = [
+  // порядок — как у заказчика (18.12)
+  { id: "podiums", ru: "Подиумы", en: "Podiums", collection: false },
   { id: "cakes", ru: "Столики для тортов", en: "Cake stands", collection: false },
   { id: "modular", ru: "Модульные столики", en: "Modular tables", collection: false },
-  { id: "podiums", ru: "Подиумы", en: "Podiums", collection: false },
   { id: "stands", ru: "Модульные стойки", en: "Modular stands", collection: false },
+  { id: "artdecor", ru: "Арт-декор", en: "Art decor", collection: false },
   { id: "organizers", ru: "Органайзеры", en: "Organizers", collection: false },
   // коллекции (капсулы: «Одиссея» и др.) — не по подписке, покупаются отдельно; продажа — следующим этапом
   { id: "collections", ru: "Коллекции", en: "Collections", collection: true },
@@ -102,19 +105,28 @@ export function decide(
   const tier = activeTier(member, now);
   if (!tier) return { ok: false, reason: "subscribe" };
   if (model.exclusive) {
-    const rest = ctx.categoryModels.filter((x) => x.category === model.category && !x.exclusive && x.active && x.id !== model.id);
-    const done = rest.length > 0 && rest.every((x) => ctx.downloaded.has(x.id));
-    return done ? { ok: true, via: "exclusive", costs: false } : { ok: false, reason: "locked" };
+    const p = exclusiveProgress(model.category, ctx.categoryModels, ctx.downloaded);
+    if (!p.open) return { ok: false, reason: "locked" };
   }
   const q = quota(member, ctx.used, now);
   if (q.left <= 0) return { ok: false, reason: "limit" };
+  if (model.exclusive) return { ok: true, via: "exclusive", costs: true }; // эксклюзив тоже стоит 1 билет
   return { ok: true, via: ctx.used >= q.limit ? "extra" : "limit", costs: true };
 }
 
-/** Сколько моделей категории ещё осталось до эксклюзива */
-export function exclusiveProgress(category: string, models: ModelLike[], downloaded: Set<string>) {
+/** Прогресс до эксклюзива категории: бесплатные модели (MINIES) засчитываются сразу, left — что ещё получить */
+export function exclusiveProgress<T extends ModelLike>(category: string, models: T[], downloaded: Set<string>) {
   const rest = models.filter((x) => x.category === category && !x.exclusive && x.active);
-  return { total: rest.length, done: rest.filter((x) => downloaded.has(x.id)).length };
+  const isDone = (x: T) => x.free || downloaded.has(x.id);
+  const done = rest.filter(isDone).length;
+  return { total: rest.length, done, open: rest.length > 0 && done === rest.length, left: rest.filter((x) => !isDone(x)) };
+}
+
+/** Золотой билет — получены все эксклюзивы клуба (во всех категориях, где они есть) */
+export function goldenTicket(models: ModelLike[], downloaded: Set<string>) {
+  const ex = models.filter((x) => x.exclusive && x.active && !isCollection(x.category));
+  const got = ex.filter((x) => downloaded.has(x.id)).length;
+  return { total: ex.length, got, earned: ex.length > 0 && got === ex.length };
 }
 
 /** Номер лицензии участника: SC-XXXXXX (без похожих букв) */

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { clubLang, currentMember, memberState } from "@/lib/club/server";
+import { clubLang, currentMember, listModels, memberState } from "@/lib/club/server";
+import { goldenTicket } from "@/lib/club/rules";
 import { db, hasDb } from "@/lib/server/db";
 import { t } from "@/lib/club/i18n";
 import { TARIFFS } from "@/lib/club/tariffs";
@@ -18,6 +19,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const st = await memberState(member);
   const got = await db().clubDownload.findMany({ where: { memberId: member.id }, include: { model: true }, orderBy: { createdAt: "desc" } });
   const tariff = TARIFFS.find((x) => x.id === st.quota.tier);
+  const golden = goldenTicket(await listModels(), st.downloaded);
   const until = member.paidUntil?.toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", year: "numeric" });
   return (
     <section className="club-section club-account">
@@ -70,6 +72,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           )}
         </div>
       </div>
+
+      {golden.total > 0 && (
+        <div className={`club-golden${golden.earned ? " is-earned" : ""}`}>
+          <p className="club-big">🎫 {t(lang, "goldenTitle")}</p>
+          <p className="club-muted small">{golden.earned ? t(lang, "goldenEarned") : t(lang, "goldenProgress", { got: golden.got, total: golden.total })}</p>
+        </div>
+      )}
 
       <h2>{t(lang, "yourModels")}</h2>
       {got.length ? (

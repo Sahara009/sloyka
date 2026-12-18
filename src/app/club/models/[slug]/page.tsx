@@ -37,7 +37,7 @@ export default async function ModelPage({ params, searchParams }: P) {
   const title = (lang === "en" && model.titleEn) || model.title;
   const text = (lang === "en" && model.descriptionEn) || model.description || "";
   const cat = CATEGORIES.find((c) => c.id === model.category);
-  const prog = exclusiveProgress(model.category, all, st.downloaded);
+  const prog = exclusiveProgress<(typeof all)[number]>(model.category, all, st.downloaded);
   const from = `/club/models/${model.slug}`;
   const kit = filesOf(model.files);
 
@@ -48,6 +48,7 @@ export default async function ModelPage({ params, searchParams }: P) {
         <input type="hidden" name="model" value={model.id} />
         <input type="hidden" name="from" value={from} />
         <button className="club-btn">{d.via === "resend" ? t(lang, "resend") : t(lang, "getByMail")}</button>
+        {d.via === "exclusive" && <p className="club-muted small">{t(lang, "exclusiveCost")}</p>}
         {d.via !== "resend" && d.costs && st.quota.tier && (
           <p className="club-muted small">
             {t(lang, "downloadsLeft")}: {st.quota.left} {t(lang, "of")} {st.quota.limit + st.quota.extra}
@@ -70,7 +71,21 @@ export default async function ModelPage({ params, searchParams }: P) {
   } else if (d.reason === "collection") {
     action = <p className="club-note">{t(lang, "collectionSoon")}</p>;
   } else if (d.reason === "locked") {
-    action = <p className="club-note">🔒 {t(lang, "exclusiveLocked", { done: prog.done, total: prog.total })}</p>;
+    action = (
+      <div className="club-note">
+        <p>🔒 {t(lang, "exclusiveLocked", { done: prog.done, total: prog.total })}</p>
+        <p className="small">
+          {t(lang, "exclusiveLeft")}{" "}
+          {prog.left.map((x, i) => (
+            <span key={x.id}>
+              {i > 0 && ", "}
+              <Link href={`/club/models/${x.slug}`}>{(lang === "en" && x.titleEn) || x.title}</Link>
+            </span>
+          ))}
+        </p>
+        <p className="small">{t(lang, "exclusiveCost")}</p>
+      </div>
+    );
   } else if (d.reason === "limit") {
     action = (
       <div>

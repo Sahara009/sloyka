@@ -151,3 +151,22 @@ h1 .club-tag { position: static; display: inline-block; vertical-align: middle; 
 .club-foot a { text-decoration: none; }
 .club-foot a:last-child { margin-left: auto; }
 .club-model__info p a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* главная карточка категории — эксклюзив (18.12) */
+.club-excard { display: grid; grid-template-columns: minmax(160px, 280px) 1fr; gap: 22px; align-items: center; margin: 0 0 22px; padding: 16px; border-radius: 26px; background: rgb(255 255 255 / 0.05); border: 2px solid var(--c-accent); text-decoration: none; color: inherit; }
+.club-excard__img { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #3a2b22; display: block; }
+.club-excard__img img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.3s, transform 0.4s; }
+.club-excard.is-locked .club-excard__img img { filter: brightness(0.45) saturate(0.7); }
+.club-excard:hover .club-excard__img img { transform: scale(1.03); }
+.club-excard__lock { position: absolute; inset: 0; display: grid; place-items: center; font-size: 42px; }
+.club-excard__body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.club-excard__body .club-tag { position: static; }
+.club-excard__title { font-size: 24px; font-weight: 700; }
+.club-excard__count { font-size: 40px; font-weight: 800; line-height: 1; color: var(--c-accent); }
+.club-excard__left { font-size: 14px; line-height: 1.5; opacity: 0.85; }
+.club-golden { margin: 18px 0; padding: 16px 20px; border-radius: 20px; border: 2px dashed #e8c66a; }
+.club-golden.is-earned { background: linear-gradient(120deg, #e8c66a33, #e8c66a11); border-style: solid; }
+@media (max-width: 640px) {
+  .club-excard { grid-template-columns: 1fr; }
+  .club-excard__count { font-size: 32px; }
+}

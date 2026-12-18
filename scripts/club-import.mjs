@@ -26,7 +26,7 @@ if (!src || !existsSync(src)) {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const manifest = JSON.parse(readFileSync(path.join(here, "club-models.json"), "utf8"));
 const uploadDir = process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
-const CATS = { "подиумы": "podiums", "столики для тортов": "cakes", "модульные столики": "modular", "модульные стойки": "stands", "органайзеры": "organizers", "коллекции": "collections" };
+const CATS = { "подиумы": "podiums", "столики для тортов": "cakes", "столики": "cakes", "модульные столики": "modular", "модульные стойки": "stands", "арт-декор": "artdecor", "арт декор": "artdecor", "органайзеры": "organizers", "коллекции": "collections" };
 const norm = (s) => s.normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ");
 const catOf = (name) => CATS[norm(name).replace(/^категория\s*-\s*/, "").replace(/\.zip$/, "")];
 
@@ -87,12 +87,18 @@ function addFile(cat, folder, name, load) {
   if (!found.has(key)) found.set(key, { cat, folder, files: [] });
   found.get(key).files.push({ name, load });
 }
+// Файлы на замену: STL/3MF без категории (лежат рядом с архивами) подменяют одноимённый файл в любой модели
+const overrides = new Map(); // имя файла (нижний регистр) → load
 // пути вида «Категория - X/Модель/файл.stl» (или «stl/Категория - X/…»)
 function addPath(p, load, catHint) {
   const parts = p.split("/").filter(Boolean);
   const ci = parts.findIndex((x) => catOf(x));
   const cat = ci >= 0 ? catOf(parts[ci]) : catHint;
   const rest = ci >= 0 ? parts.slice(ci + 1) : parts;
+  if (!cat && /\.(stl|3mf)$/i.test(p)) {
+    overrides.set(norm(parts[parts.length - 1]), load);
+    return;
+  }
   if (!cat || rest.length < 2) return;
   addFile(cat, rest[0], rest[rest.length - 1], load);
 }
@@ -122,6 +128,21 @@ if (statSync(src).isDirectory()) scanDir(src);
 else {
   srcReader = fileReader(src);
   scanZip(srcReader.read, srcReader.size);
+}
+// подставляем файлы на замену
+const replaced = new Set();
+for (const m of found.values())
+  for (const f of m.files) {
+    const o = overrides.get(norm(f.name));
+    if (o) {
+      f.load = o;
+      replaced.add(f.name);
+    }
+  }
+if (overrides.size) {
+  console.log(`Файлы на замену: ${[...replaced].join(", ") || "—"}`);
+  const unused = [...overrides.keys()].filter((k) => ![...replaced].some((r) => norm(r) === k));
+  if (unused.length) console.log(`⚠ Не нашла, что заменить: ${unused.join(", ")} — проверьте имена`);
 }
 if (!found.size) {
   console.log("Не нашла ни одной модели. Нужна структура «Категория - …/Папка модели/файл.stl».");

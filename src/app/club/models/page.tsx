@@ -5,6 +5,7 @@ import { hasDb } from "@/lib/server/db";
 import { CATEGORIES, exclusiveProgress, isCategory } from "@/lib/club/rules";
 import { t } from "@/lib/club/i18n";
 import { ModelCard } from "@/components/club/ModelCard";
+import { ExclusiveCard } from "@/components/club/ExclusiveCard";
 import { Flash } from "@/components/club/Flash";
 
 export const metadata: Metadata = { title: "Модели" };
@@ -33,22 +34,23 @@ export default async function Models({ searchParams }: { searchParams: Promise<R
       </nav>
       {shown.map((c) => {
         const list = all.filter((m) => m.category === c.id);
-        const prog = exclusiveProgress(c.id, all, st.downloaded);
+        const prog = exclusiveProgress<(typeof all)[number]>(c.id, all, st.downloaded);
+        const ex = list.filter((m) => m.exclusive);
+        const rest = list.filter((m) => !m.exclusive);
         return (
           <div key={c.id} className="club-block">
             <h2>{c[lang]}</h2>
             {list.length ? (
-              <div className="club-grid">
-                {list.map((m) => (
-                  <ModelCard
-                    key={m.id}
-                    m={m}
-                    lang={lang}
-                    got={st.downloaded.has(m.id)}
-                    locked={m.exclusive && !st.downloaded.has(m.id) ? `${prog.done} ${t(lang, "of")} ${prog.total}` : undefined}
-                  />
+              <>
+                {ex.map((m) => (
+                  <ExclusiveCard key={m.id} m={m} lang={lang} got={st.downloaded.has(m.id)} done={prog.done} total={prog.total} left={prog.left} />
                 ))}
-              </div>
+                <div className="club-grid">
+                  {rest.map((m) => (
+                    <ModelCard key={m.id} m={m} lang={lang} got={st.downloaded.has(m.id)} />
+                  ))}
+                </div>
+              </>
             ) : (
               <p className="club-muted">{t(lang, "categoryEmpty")}</p>
             )}

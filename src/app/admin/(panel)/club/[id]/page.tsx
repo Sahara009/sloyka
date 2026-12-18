@@ -122,7 +122,7 @@ export default async function AdminClubModel({ params, searchParams }: { params:
           <input type="checkbox" name="free" defaultChecked={m.free} /> Бесплатно и вне лимита (MINIES)
         </label>
         <label style={{ display: "flex", gap: 8 }}>
-          <input type="checkbox" name="exclusive" defaultChecked={m.exclusive} /> Эксклюзив категории — открывается после всех остальных моделей категории
+          <input type="checkbox" name="exclusive" defaultChecked={m.exclusive} /> Эксклюзив категории — открывается после всех остальных моделей категории, стоит 1 билет
         </label>
         <label>
           Порядок в категории (меньше — выше)

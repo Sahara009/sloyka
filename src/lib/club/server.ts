@@ -106,7 +106,7 @@ export async function memberState(member: Member | null, now = new Date()) {
   if (!member) return { downloaded: new Set<string>(), used: 0, quota: quota({ tier: null, paidUntil: null, extraSlots: 0, extraPeriod: null }, 0, now) };
   const rows = await db().clubDownload.findMany({ where: { memberId: member.id }, select: { modelId: true, period: true, via: true } });
   const period = periodKey(member, now);
-  const used = rows.filter((r) => r.period === period && (r.via === "limit" || r.via === "extra")).length;
+  const used = rows.filter((r) => r.period === period && (r.via === "limit" || r.via === "extra" || r.via === "exclusive")).length;
   return { downloaded: new Set<string>(rows.map((r) => r.modelId)), used, quota: quota(member, used, now) };
 }
 
