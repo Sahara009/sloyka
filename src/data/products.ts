@@ -1188,7 +1188,7 @@ const circusExtra = [
   { id: "blueberry", name: "Черничный йогурт + малиновый йогурт" },
   { id: "cherry2", name: "Вишня + малиновый йогурт" },
 ];
-const cachettes: { id: string; name: string; vintage: string; pastel: string; cherry?: boolean; autumn?: boolean; extra?: { id: string; name: string }[] }[] = [
+export const cachettes: { id: string; name: string; vintage: string; pastel: string; cherry?: boolean; autumn?: boolean; extra?: { id: string; name: string }[] }[] = [
   { id: "baguette", name: "Багет", vintage: "латте", pastel: "пудра" },
   { id: "cafe", name: "Кафе", vintage: "пряная тыква, бронза", pastel: "сливочное масло, латте" },
   { id: "columns", name: "Колонны", vintage: "Тихий океан, бронза", pastel: "ледяной, латте", cherry: true },
@@ -1196,7 +1196,7 @@ const cachettes: { id: string; name: string; vintage: string; pastel: string; ch
 ];
 /** Раскраска шкатулок по деталям (заказчик, 12.12): Багет — один цвет, Кафе — ручка отдельно,
  *  Колонны — крышка двухцветная (кант у основания и ручка — цвет 1), Цирк — основа, полоски, крышка, шарик */
-const cachetteZones: Record<string, ColorZone[]> = {
+export const cachetteZones: Record<string, ColorZone[]> = {
   baguette: [{ id: "main", label: "Цвет", start: "powder" }],
   cafe: [
     { id: "base", label: "Шкатулка", start: "butter" },

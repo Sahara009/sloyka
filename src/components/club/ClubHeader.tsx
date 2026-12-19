@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { setLang, logout } from "@/app/club/actions";
+import { logout } from "@/app/club/actions";
 import { t, type Lang } from "@/lib/club/i18n";
 
-/** Шапка клуба — своя, отдельно от магазина */
+/** Шапка клуба — своя, отдельно от магазина. Переключателя языка нет: язык фиксируется при регистрации (18.12) */
 export function ClubHeader({ lang, loggedIn }: { lang: Lang; loggedIn: boolean }) {
   return (
     <header className="club-head">
@@ -15,14 +15,6 @@ export function ClubHeader({ lang, loggedIn }: { lang: Lang; loggedIn: boolean }
         <Link href={loggedIn ? "/club/account" : "/club/login"}>{loggedIn ? t(lang, "account") : t(lang, "login")}</Link>
       </nav>
       <div className="club-head__side">
-        <form action={setLang} className="club-lang">
-          <button name="lang" value="ru" className={lang === "ru" ? "is-on" : ""} aria-pressed={lang === "ru"}>
-            RU
-          </button>
-          <button name="lang" value="en" className={lang === "en" ? "is-on" : ""} aria-pressed={lang === "en"}>
-            EN
-          </button>
-        </form>
         {loggedIn && (
           <form action={logout}>
             <button className="club-link">{t(lang, "logout")}</button>

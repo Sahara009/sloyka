@@ -37,7 +37,7 @@ export function PreloaderController() {
       leaveTimer = window.setTimeout(() => {
         el.classList.add("is-leaving");
         try {
-          sessionStorage.setItem("sloyka_preloaded", "1");
+          sessionStorage.setItem(root.classList.contains("is-club") ? "sloyka_club_preloaded" : "sloyka_preloaded", "1");
         } catch {
           /* приватный режим — покажем ещё раз, не страшно */
         }

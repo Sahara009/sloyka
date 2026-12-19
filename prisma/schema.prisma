@@ -310,6 +310,12 @@ model ClubMember {
   extraSlots  Int       @default(0)
   extraPeriod String? // к какому месяцу подписки относятся extraSlots (дата начала периода)
   news        Boolean   @default(false)
+  /// письмо «подписка продлится через 3 дня» уже отправлено для этого paidUntil (юрист, 18.12)
+  renewNoticeFor DateTime?
+  /// оферта п. 3.3: период — календарный месяц от числа первой оплаты (по Москве); число запоминаем
+  anchorDay      Int?
+  /// начало непрерывной подписки (оферта п. 8.1: после перерыва прежние права на модели прекращаются)
+  subscribedSince DateTime?
   createdAt   DateTime  @default(now())
   downloads   ClubDownload[]
   payments    ClubPayment[]
@@ -320,11 +326,16 @@ model ClubLogin {
   id        String    @id @default(cuid())
   email     String
   tokenHash String    @unique
+  /// 6-значный код из письма (хэш) — вход на любом устройстве, не только там, где открыли ссылку
+  codeHash  String?
+  attempts  Int       @default(0)
+  ip        String?
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
 
   @@index([email, createdAt])
+  @@index([ip, createdAt])
 }
 
 /// Модель для скачивания
@@ -364,6 +375,8 @@ model ClubDownload {
   period    String
   /// за что: limit | extra | free | exclusive
   via       String
+  /// когда права на модель получены (в текущей непрерывной подписке) — оферта п. 5.2, 8.1
+  obtainedAt DateTime?
   sentAt    DateTime?
   /// id письма — доказательство передачи файла
   messageId String?
@@ -390,6 +403,9 @@ model ClubPayment {
   amount     Float?
   currency   String
   status     String     @default("new") // new | paid | failed | refunded
+  /// согласие на автоплатежи (оферта п. 7.3): когда нажата кнопка и какая редакция текста
+  consentAt      DateTime?
+  consentVersion String?
   createdAt  DateTime   @default(now())
   paidAt     DateTime?
 }

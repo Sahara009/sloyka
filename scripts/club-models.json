@@ -1,918 +1,1293 @@
 [
- {
-  "folder": "BonBon Podium",
-  "category": "modular",
-  "slug": "bonbon-podium",
-  "title": "BonBon Podium",
-  "titleEn": "BonBon Podium",
-  "description": "Модульный столик диаметром 24 см, названный в честь своей фигурной ножки из шариков, напоминающих конфетки. Игривый силуэт добавляет подаче лёгкости, а съёмная конструкция позволяет менять основания из коллекции sloyka.home или использовать столешницу как подиум.\n\nВес: 183,5 г · Время печати: 6 ч\nГабариты готового изделия: 240 × 240 × 30 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
-  "descriptionEn": "A 24 cm modular table named after its playful leg of candy-like balls. The cheerful silhouette adds lightness to any presentation, and the removable design lets you swap bases from the sloyka.home collection or use the top as a podium.\n\nWeight: 183.5 g · Print time: 6 h\nFinished size: 240 × 240 × 30 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/bonbon-podium-pair.webp",
-   "/photos/bonbon-podium-mauve.webp",
-   "/club-previews/bonbon-podium-1.webp",
-   "/club-previews/bonbon-podium-2.webp",
-   "/club-previews/bonbon-podium-p1.webp"
-  ],
-  "sort": 0
- },
- {
-  "folder": "FLEUR podium",
-  "category": "modular",
-  "slug": "fleur-podium",
-  "title": "Fleur Podium",
-  "titleEn": "Fleur Podium",
-  "description": "Базовый столик-конструктор с плавным «цветочным» контуром, который работает как готовая рамка для десерта. Ножка легко откручивается, превращая столик в низкий подиум. Дополнительно можно подобрать сменные вкладыши под орешки, пирожные или моти. Выпускается только в диаметре 24 см.\n\nВес: 150 г · Время печати: 3 ч\nГабариты готового изделия: 240 × 240 × 19,5 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "A base table-constructor with a soft “flower” outline that frames any dessert. The leg unscrews to turn the table into a low podium, and interchangeable inserts hold nuts, pastries or mochi. Made in 24 cm diameter only.\n\nWeight: 150 g · Print time: 3 h\nFinished size: 240 × 240 × 19.5 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/fleur-tower.webp",
-   "/club-previews/fleur-podium-1.webp",
-   "/club-previews/fleur-podium-p1.webp"
-  ],
-  "sort": 10
- },
- {
-  "folder": "CLASSIC podium",
-  "category": "modular",
-  "slug": "classic-podium",
-  "title": "Classic Podium",
-  "titleEn": "Classic Podium",
-  "description": "Классическая круглая столешница, как у Muffin и Marble. Подходит ко всем ножкам Sloyka Podium.\n\nВес: 170 г · Время печати: 4 ч\nГабариты готового изделия: 240 × 240 × 18 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "A classic round top, like on Muffin and Marble. Fits every Sloyka Podium leg.\n\nWeight: 170 g · Print time: 4 h\nFinished size: 240 × 240 × 18 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/classic-podium-2.webp",
-   "/photos/classic-podium-3.webp",
-   "/club-previews/classic-podium-1.webp",
-   "/club-previews/classic-podium-p1.webp"
-  ],
-  "sort": 20
- },
- {
-  "folder": "Nuts for Fleur",
-  "category": "modular",
-  "slug": "nuts-for-fleur",
-  "title": "Nuts for Fleur",
-  "titleEn": "Nuts for Fleur",
-  "description": "Вкладыш для Fleur Podium — для орешков.\n\nВес: 102 г · Время печати: 2,5 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
-  "descriptionEn": "An insert for Fleur Podium — for nuts.\n\nWeight: 102 g · Print time: 2.5 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/nuts-for-fleur-1.webp",
-   "/club-previews/nuts-for-fleur-p1.webp"
-  ],
-  "sort": 30
- },
- {
-  "folder": "Honey for Fleur",
-  "category": "modular",
-  "slug": "honey-for-fleur",
-  "title": "Honey for Fleur",
-  "titleEn": "Honey for Fleur",
-  "description": "Вкладыш для Fleur Podium — для макаронс, моти и десертов до 5 см.\n\nВес: 80 г · Время печати: 2 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
-  "descriptionEn": "An insert for Fleur Podium — for macarons, mochi and desserts up to 5 cm.\n\nWeight: 80 g · Print time: 2 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/honey-for-fleur-1.webp",
-   "/club-previews/honey-for-fleur-p1.webp"
-  ],
-  "sort": 40
- },
- {
-  "folder": "Flower for Fleur",
-  "category": "modular",
-  "slug": "flower-for-fleur",
-  "title": "Flower for Fleur",
-  "titleEn": "Flower for Fleur",
-  "description": "Вкладыш для Fleur Podium — для шоколадных яиц, трюфелей и конфет.\n\nВес: 90 г · Время печати: 2 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "An insert for Fleur Podium — for chocolate eggs, truffles and candies.\n\nWeight: 90 g · Print time: 2 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/flower-for-fleur-1.webp",
-   "/club-previews/flower-for-fleur-p1.webp"
-  ],
-  "sort": 50
- },
- {
-  "folder": "Flute for Fleur",
-  "category": "modular",
-  "slug": "flute-for-fleur",
-  "title": "Flute for Fleur",
-  "titleEn": "Flute for Fleur",
-  "description": "Вкладыш для Fleur Podium.\n\nВес: 90 г · Время печати: 2,5 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
-  "descriptionEn": "An insert for Fleur Podium.\n\nWeight: 90 g · Print time: 2.5 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/flute-for-fleur-1.webp"
-  ],
-  "sort": 60
- },
- {
-  "folder": "MUFF (foot)",
-  "category": "modular",
-  "slug": "muff",
-  "title": "Muff (ножка)",
-  "titleEn": "Muff (leg)",
-  "description": "Ножка Muff, высота 12 см. Подходит к разным столешницам.\n\nВес: 108 г · Время печати: 3 ч\nГабариты готового изделия: 120 × 120 × 127 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "Muff leg. Fits different tops of the Sloyka Podium collection.\n\nWeight: 108 g · Print time: 3 h\nFinished size: 120 × 120 × 127 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/leg-muff-2.webp",
-   "/photos/leg-muff-3.webp",
-   "/club-previews/muff-1.webp",
-   "/club-previews/muff-p1.webp"
-  ],
-  "sort": 70
- },
- {
-  "folder": "SOUFFLE (foot)",
-  "category": "modular",
-  "slug": "souffle",
-  "title": "Souffle (ножка)",
-  "titleEn": "Souffle (leg)",
-  "description": "Ножка Souffle, высота 10 см. Подходит к разным столешницам.\n\nВес: 115 г · Время печати: 4,5 ч\nГабариты готового изделия: 120 × 120 × 107 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "Souffle leg. Fits different tops of the Sloyka Podium collection.\n\nWeight: 115 g · Print time: 4.5 h\nFinished size: 120 × 120 × 107 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/leg-souffle-2.webp",
-   "/photos/legs-all.webp",
-   "/club-previews/souffle-1.webp",
-   "/club-previews/souffle-p1.webp"
-  ],
-  "sort": 80
- },
- {
-  "folder": "PUMPKIN (foot)",
-  "category": "modular",
-  "slug": "pumpkin",
-  "title": "Pumpkin (ножка)",
-  "titleEn": "Pumpkin (leg)",
-  "description": "Ножка Pumpkin, высота 8 см. Подходит к разным столешницам. Двустороннее крепление — можно ставить ярусом над другой ножкой.\n\nВес: 115 г · Время печати: 3 ч\nГабариты готового изделия: 128,5 × 128,5 × 87 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "Pumpkin leg. Fits different tops of the Sloyka Podium collection. Double-sided mount — can be stacked as a tier above another leg.\n\nWeight: 115 g · Print time: 3 h\nFinished size: 128.5 × 128.5 × 87 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/legs-all.webp",
-   "/club-previews/pumpkin-1.webp",
-   "/club-previews/pumpkin-p1.webp"
-  ],
-  "sort": 90
- },
- {
-  "folder": "PICCOLA (foot)",
-  "category": "modular",
-  "slug": "piccola",
-  "title": "Piccola (ножка)",
-  "titleEn": "Piccola (leg)",
-  "description": "Ножка Piccola, высота 8 см. Подходит к разным столешницам. Двустороннее крепление — можно ставить ярусом над другой ножкой.\n\nВес: 89 г · Время печати: 3,5 ч\nГабариты готового изделия: 113,5 × 113,5 × 87 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "Piccola leg. Fits different tops of the Sloyka Podium collection. Double-sided mount — can be stacked as a tier above another leg.\n\nWeight: 89 g · Print time: 3.5 h\nFinished size: 113.5 × 113.5 × 87 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/legs-all.webp",
-   "/club-previews/piccola-1.webp",
-   "/club-previews/piccola-p1.webp"
-  ],
-  "sort": 100
- },
- {
-  "folder": "GRANDE (foot)",
-  "category": "modular",
-  "slug": "grande",
-  "title": "Grande (ножка)",
-  "titleEn": "Grande (leg)",
-  "description": "Ножка Grande, высота 14 см. Подходит к разным столешницам.\n\nВес: 153 г · Время печати: 5 ч\nГабариты готового изделия: 130,5 × 130,5 × 147 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
-  "descriptionEn": "Grande leg. Fits different tops of the Sloyka Podium collection.\n\nWeight: 153 g · Print time: 5 h\nFinished size: 130.5 × 130.5 × 147 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none\n• Fuzzy Skin: set up in Bambu Studio (3mf)",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/legs-all.webp",
-   "/club-previews/grande-1.webp",
-   "/club-previews/grande-p1.webp"
-  ],
-  "sort": 110
- },
- {
-  "folder": "CAPPOTTINA (EXCLUSIVE)",
-  "category": "modular",
-  "slug": "cappottina",
-  "title": "Cappottina",
-  "titleEn": "Cappottina",
-  "description": "‼️ Для сборки фруктовницы нужна ножка Grande — это отдельная модель в этой категории.\n\nГлавный трансформер коллекции sloyka.home, объединяющий в себе подиум, классическую тортовницу, фруктовницу и самостоятельный арт-объект. Конструкция поддерживает 6 вариантов сборки — от минималистичного Podium для одного акцента до многоуровневой сервировки Dei Dolci для большого стола. Подходит как для акцентной съёмки одного торта, так и для сервировки фруктов, выпечки или фуршетного стола. Даже без десертов Cappottina работает как выразительный предмет интерьера, который не хочется прятать в шкаф.\n\nCappottina Podium + Attico + соединитель:\nВес: 222 г + 108 г + 10,5 г (всего 340,5 г)\nВремя печати: 7 ч + 4 ч + 1 ч (всего 12 ч)\nГабариты готовых изделий: 273 × 273 × 50 мм, 219 × 219 × 40 мм, 51 × 51 × 23,5 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
-  "descriptionEn": "‼️ To build the fruit bowl you need the Grande leg — a separate model in this category.\n\nThe main transformer of the sloyka.home collection: a podium, a classic cake stand, a fruit bowl and an art object in one. Six assembly options — from a minimal Podium for a single accent to the multi-tier Dei Dolci for a big table. Even without desserts Cappottina is a striking interior piece you won’t want to hide in a cupboard.\n\nCappottina Podium + Attico + connector:\nWeight: 222 g + 108 g + 10.5 g (340.5 g total)\nPrint time: 7 h + 4 h + 1 h (12 h total)\nFinished sizes: 273 × 273 × 50 mm, 219 × 219 × 40 mm, 51 × 51 × 23.5 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none\n• Fuzzy Skin: set up in Bambu Studio (3mf)",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": true,
-  "free": false,
-  "images": [
-   "/club-previews/cappottina-1.webp",
-   "/club-previews/cappottina-2.webp",
-   "/club-previews/cappottina-3.webp",
-   "/club-previews/cappottina-p1.webp"
-  ],
-  "sort": 120
- },
- {
-  "folder": "MINIES",
-  "category": "podiums",
-  "slug": "minies",
-  "title": "Minies",
-  "titleEn": "Minies",
-  "description": "Крошечные подиумы на ножках-конфетах для порционных десертов: моти, макаронс, пирожных. Три формы — Flower, Cookie и Wave. Доступны сразу всем участникам клуба, бесплатно.\n\nВес и время печати:\nWave — 41 г, 1 ч\nCookie — 41 г, 1 ч\nFlower — 38 г, 1 ч\nГабариты готовых изделий: 100 × 100 × 27,8 мм; 100 × 100 × 27,8 мм; 100 × 97 × 27,8 мм\nБез клея · AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "Tiny podiums on candy-like legs for single servings — mochi, macarons, entremets. Three shapes: Flower, Cookie and Wave. Free for every club member.\n\nWeight and print time:\nWave — 41 g, 1 h\nCookie — 41 g, 1 h\nFlower — 38 g, 1 h\nFinished sizes: 100 × 100 × 27.8 mm; 100 × 100 × 27.8 mm; 100 × 97 × 27.8 mm\nNo glue · AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3\n• Infill: 10%, gyroid\n• Supports: none",
-  "badges": [
-   "ams"
-  ],
-  "exclusive": false,
-  "free": true,
-  "images": [
-   "/photos/minies-sets-color.webp",
-   "/photos/minies-one-2.webp",
-   "/photos/minies-one-3.webp",
-   "/club-previews/minies-1.webp",
-   "/club-previews/minies-2.webp",
-   "/club-previews/minies-3.webp"
-  ],
-  "sort": 0
- },
- {
-  "folder": "PENNY",
-  "category": "podiums",
-  "slug": "penny",
-  "title": "Penny",
-  "titleEn": "Penny",
-  "description": "Базовые подиумы — идеальный пьедестал для тортов, пирожных, свечей и всего, что в кадре. Три диаметра — 14, 16 и 18 см: ставьте друг на друга для многоуровневых композиций.\n\nВес и время печати:\nPenny 14 — 106 г, 2,5 ч\nPenny 16 — 135 г, 3 ч\nPenny 18 — 170 г, 3,5 ч\nГабариты готовых изделий: 153,5 × 153,5 × 24,5 мм; 174,5 × 174,5 × 24,5 мм; 197,5 × 197,5 × 24,5 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "Basic podiums — a perfect pedestal for cakes, pastries, candles and anything in the frame. Three diameters — 14, 16 and 18 cm — stack them for multi-level compositions.\n\nWeight and print time:\nPenny 14 — 106 g, 2.5 h\nPenny 16 — 135 g, 3 h\nPenny 18 — 170 g, 3.5 h\nFinished sizes: 153.5 × 153.5 × 24.5 mm; 174.5 × 174.5 × 24.5 mm; 197.5 × 197.5 × 24.5 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 10%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/penny-stack-brown.webp",
-   "/photos/penny-trio.webp",
-   "/club-previews/penny-1.webp",
-   "/club-previews/penny-2.webp",
-   "/club-previews/penny-3.webp",
-   "/club-previews/penny-p1.webp"
-  ],
-  "sort": 10
- },
- {
-  "folder": "PENNY LOGO (EXCLUSIVE)",
-  "category": "podiums",
-  "slug": "penny-logo",
-  "title": "Penny Logo",
-  "titleEn": "Penny Logo",
-  "description": "Тот же подиум Penny, но с площадкой под логотип. В комплекте — подиумы 14, 16 и 18 см и табличка под логотип.\n\nВес и время печати:\nPenny 14 — 108 г, 2,5 ч\nPenny 16 — 138 г, 3 ч\nPenny 18 — 172 г, 3,5 ч\nТабличка — 2 г, 0,1 ч\nГабариты готовых изделий: 153,5 × 159 × 24,5 мм; 174,5 × 182 × 24,5 мм; 197,5 × 204,5 × 24,5 мм; табличка 59,5 × 22 × 1 мм\nБез клея · AMS (для логотипа)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "The same Penny podium with a plate for a logo. Includes 14, 16 and 18 cm podiums and a logo plate.\n\nWeight and print time:\nPenny 14 — 108 g, 2.5 h\nPenny 16 — 138 g, 3 h\nPenny 18 — 172 g, 3.5 h\nLogo plate — 2 g, 0.1 h\nFinished sizes: 153.5 × 159 × 24.5 mm; 174.5 × 182 × 24.5 mm; 197.5 × 204.5 × 24.5 mm; plate 59.5 × 22 × 1 mm\nNo glue · AMS (for the logo)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 10%, gyroid\n• Supports: none",
-  "badges": [
-   "ams"
-  ],
-  "exclusive": true,
-  "free": false,
-  "images": [
-   "/club-previews/penny-logo-2.webp",
-   "/club-previews/penny-logo-3.webp",
-   "/club-previews/penny-logo-4.webp",
-   "/club-previews/penny-logo-p1.webp",
-   "/club-previews/penny-logo-1.webp"
-  ],
-  "sort": 20
- },
- {
-  "folder": "Marble",
-  "category": "cakes",
-  "slug": "marble",
-  "title": "Marble",
-  "titleEn": "Marble",
-  "description": "Модель со строгими архитектурными линиями, напоминающая мраморную колонну, — вечная классика в современном прочтении.\n\nMarble stand:\nMarble 16 — 147 г, 3,5 ч (160 × 160 × 95 мм)\nMarble 18 — 194 г, 4,5 ч (180 × 180 × 106,5 мм)\nMarble 20 — 250 г, 5,5 ч (200 × 200 × 118 мм)\nMarble 22 — 315 г, 6,5 ч (220 × 220 × 130 мм)\nMarble 24 — 390 г, 8 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 г, 10,5 ч (260 × 260 × 102,5 мм)\nMarble 28 — 416 г, 12,5 ч (280 × 280 × 110,3 мм)\nMarble 30 — 495 г, 15 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "A model with strict architectural lines that resembles a marble column — a timeless classic in a modern take.\n\nMarble stand:\nMarble 16 — 147 g, 3.5 h (160 × 160 × 95 mm)\nMarble 18 — 194 g, 4.5 h (180 × 180 × 106.5 mm)\nMarble 20 — 250 g, 5.5 h (200 × 200 × 118 mm)\nMarble 22 — 315 g, 6.5 h (220 × 220 × 130 mm)\nMarble 24 — 390 g, 8 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 g, 10.5 h (260 × 260 × 102.5 mm)\nMarble 28 — 416 g, 12.5 h (280 × 280 × 110.3 mm)\nMarble 30 — 495 g, 15 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
-  "badges": [
-   "ams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/cover-marble.webp",
-   "/club-previews/marble-1.webp",
-   "/club-previews/marble-2.webp",
-   "/club-previews/marble-p1.webp"
-  ],
-  "sort": 0
- },
- {
-  "folder": "Milano",
-  "category": "cakes",
-  "slug": "milano",
-  "title": "Milano",
-  "titleEn": "Milano",
-  "description": "Классический круглый столик с римскими мотивами. Главная фишка — съёмный подиум: высоту и объём подачи можно менять прямо на съёмке.\n\nВес и время печати:\nПодиум — 71 г, 2 ч\nНожка — 123 г, 3,5 ч\nГабариты готовых изделий: 160 × 160 × 24,5 мм; 152 × 152 × 90 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "A classic round table with Roman motifs. Its key feature is a removable podium, so the height and volume of a presentation can change right during a shoot.\n\nWeight and print time:\nPodium — 71 g, 2 h\nFoot — 123 g, 3.5 h\nFinished sizes: 160 × 160 × 24.5 mm; 152 × 152 × 90 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/milano-blue.webp",
-   "/photos/milano-pair-pink.webp",
-   "/club-previews/milano-1.webp",
-   "/club-previews/milano-2.webp",
-   "/club-previews/milano-p1.webp"
-  ],
-  "sort": 10
- },
- {
-  "folder": "Modular",
-  "category": "cakes",
-  "slug": "modular",
-  "title": "Modular",
-  "titleEn": "Modular",
-  "description": "Первый столик-конструктор SLOYKA: модульные детали позволяют откручивать нижнюю часть ножки, менять высоту и сочетать цвета.\n\nВес и время печати:\nPart 1 — 119 г, 2,5 ч\nPart 2 — 20 г, 1 ч\nPart 3 — 27 г, 1 ч\nГабариты готовых изделий: 173,5 × 173,5 × 55 мм; 44 × 44 × 52 мм; 97 × 97 × 24 мм\nБез клея · AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "SLOYKA’s first table-constructor: modular parts let you unscrew the lower part of the leg to change the height and mix colours.\n\nWeight and print time:\nPart 1 — 119 g, 2.5 h\nPart 2 — 20 g, 1 h\nPart 3 — 27 g, 1 h\nFinished sizes: 173.5 × 173.5 × 55 mm; 44 × 44 × 52 mm; 97 × 97 × 24 mm\nNo glue · AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
-  "badges": [
-   "ams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/modular-tower.webp",
-   "/photos/modular-pair.webp",
-   "/club-previews/modular-1.webp",
-   "/club-previews/modular-2.webp",
-   "/club-previews/modular-3.webp",
-   "/club-previews/modular-p1.webp"
-  ],
-  "sort": 20
- },
- {
-  "folder": "Muffin",
-  "category": "cakes",
-  "slug": "muffin",
-  "title": "Muffin",
-  "titleEn": "Muffin",
-  "description": "Столик, вдохновлённый мягкими волнистыми формами выпечки — аппетитная кондитерская геометрия.\n\nMuffin stand:\nMuffin 16 — 132 г, 2,5 ч (160 × 160 × 95 мм)\nMuffin 18 — 176 г, 3 ч (180 × 180 × 106,5 мм)\nMuffin 20 — 228 г, 4 ч (200 × 200 × 118 мм)\nMuffin 22 — 288 г, 5 ч (220 × 220 × 130 мм)\nMuffin 24 — 360 г, 6,5 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 г, 9 ч (260 × 260 × 102,5 мм)\nMuffin 28 — 392 г, 11 ч (280 × 280 × 110,3 мм)\nMuffin 30 — 465 г, 13 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "A table inspired by the soft wavy shapes of pastry — appetising confectionery geometry.\n\nMuffin stand:\nMuffin 16 — 132 g, 2.5 h (160 × 160 × 95 mm)\nMuffin 18 — 176 g, 3 h (180 × 180 × 106.5 mm)\nMuffin 20 — 228 g, 4 h (200 × 200 × 118 mm)\nMuffin 22 — 288 g, 5 h (220 × 220 × 130 mm)\nMuffin 24 — 360 g, 6.5 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 g, 9 h (260 × 260 × 102.5 mm)\nMuffin 28 — 392 g, 11 h (280 × 280 × 110.3 mm)\nMuffin 30 — 465 g, 13 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
-  "badges": [
-   "ams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/cover-muffin.webp",
-   "/photos/muffin-yanni.webp",
-   "/club-previews/muffin-1.webp",
-   "/club-previews/muffin-2.webp",
-   "/club-previews/muffin-p1.webp"
-  ],
-  "sort": 30
- },
- {
-  "folder": "Podium I (EXCLUSIVE)",
-  "category": "cakes",
-  "slug": "podium-i",
-  "title": "Podium I",
-  "titleEn": "Podium I",
-  "description": "Полноразмерный премиальный столик 30 см — чтобы большие красивые торты не приходилось ставить на что попало. Ножка откручивается, в комплекте табличка под логотип.\n\nВес и время печати:\nPodium I — 370 г, 10,5 ч\nНожка — 245 г, 8,5 ч\nТабличка — 5 г, 0,5 ч\nГабариты готовых изделий: 325 × 315 × 28 мм; 201 × 201 × 95 мм; табличка 68,5 × 23 × 2,2 мм\nБез клея · AMS (для логотипа)\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: древовидные",
-  "descriptionEn": "A full-size premium 30 cm table, made so that big beautiful cakes never end up on random stands. The leg unscrews; includes a logo plate.\n\nWeight and print time:\nPodium I — 370 g, 10.5 h\nFoot — 245 g, 8.5 h\nLogo plate — 5 g, 0.5 h\nFinished sizes: 325 × 315 × 28 mm; 201 × 201 × 95 mm; plate 68.5 × 23 × 2.2 mm\nNo glue · AMS (for the logo)\nMinimum build area: 330 × 320 mm (for printers with a large build area)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: tree",
-  "badges": [
-   "ams",
-   "lsize"
-  ],
-  "exclusive": true,
-  "free": false,
-  "images": [
-   "/club-previews/podium-i-2.webp",
-   "/club-previews/podium-i-3.webp",
-   "/club-previews/podium-i-p1.webp",
-   "/club-previews/podium-i-1.webp"
-  ],
-  "sort": 40
- },
- {
-  "folder": "Rossi",
-  "category": "cakes",
-  "slug": "rossi",
-  "title": "Rossi",
-  "titleEn": "Rossi",
-  "description": "Первый квадратный столик бренда: вся функциональность и шарм Milano в новой форме, со съёмным подиумом.\n\nВес и время печати:\nПодиум — 109 г, 2 ч\nНожка — 165 г, 3,5 ч\nГабариты готовых изделий: 160 × 160 × 28 мм; 150 × 150 × 80 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "The brand’s first square table: all the function and charm of Milano in a new shape, with a removable podium.\n\nWeight and print time:\nPodium — 109 g, 2 h\nFoot — 165 g, 3.5 h\nFinished sizes: 160 × 160 × 28 mm; 150 × 150 × 80 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/rossi-1.webp",
-   "/club-previews/rossi-2.webp",
-   "/club-previews/rossi-p1.webp"
-  ],
-  "sort": 50
- },
- {
-  "folder": "Willy Wonka",
-  "category": "cakes",
-  "slug": "willy-wonka",
-  "title": "Willy Wonka",
-  "titleEn": "Willy Wonka",
-  "description": "Дофаминовый столик в духе «Чарли и шоколадной фабрики» с аппетитными подтёками и ножкой-маршмеллоу. Два размера: 22 и 28 см.\n\nWW 22:\nПодиум — 156 г, 3 ч; ножка — 98 г, 2,5 ч\nГабариты: 226 × 228 × 39 мм; 122 × 122 × 98 мм\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nWW 28:\nПодиум — 261 г, 6,5 ч; ножка — 162 г, 5 ч\nГабариты: 287 × 289 × 50 мм; 155 × 155 × 125 мм\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Без AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-  "descriptionEn": "A dopamine table in the spirit of “Charlie and the Chocolate Factory” with tasty drips and a marshmallow leg. Two sizes: 22 and 28 cm.\n\nWW 22:\nPodium — 156 g, 3 h; foot — 98 g, 2.5 h\nSizes: 226 × 228 × 39 mm; 122 × 122 × 98 mm\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nWW 28:\nPodium — 261 g, 6.5 h; foot — 162 g, 5 h\nSizes: 287 × 289 × 50 mm; 155 × 155 × 125 mm\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · No AMS\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3\n• Infill: 8%, gyroid\n• Supports: none",
-  "badges": [
-   "noams"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/willy-wonka-p1.webp",
-   "/club-previews/willy-wonka-1.webp",
-   "/club-previews/willy-wonka-2.webp",
-   "/club-previews/willy-wonka-3.webp",
-   "/club-previews/willy-wonka-4.webp"
-  ],
-  "sort": 60
- },
- {
-  "folder": "Амфитеатр-6",
-  "category": "stands",
-  "slug": "amphitheatre-6",
-  "title": "Амфитеатр-6",
-  "titleEn": "Amphitheatre-6",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/amphitheatre-6-p1.webp",
-   "/club-previews/amphitheatre-6-1.webp"
-  ],
-  "sort": 0
- },
- {
-  "folder": "Амфитеатр-8",
-  "category": "stands",
-  "slug": "amphitheatre-8",
-  "title": "Амфитеатр-8",
-  "titleEn": "Amphitheatre-8",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-amphitheatre.webp",
-   "/photos/mk-pink-trio.webp",
-   "/club-previews/amphitheatre-8-p1.webp",
-   "/club-previews/amphitheatre-8-1.webp"
-  ],
-  "sort": 10
- },
- {
-  "folder": "Амфитеатр-12",
-  "category": "stands",
-  "slug": "amphitheatre-12",
-  "title": "Амфитеатр-12",
-  "titleEn": "Amphitheatre-12",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/amphitheatre-12-1.webp"
-  ],
-  "sort": 20
- },
- {
-  "folder": "Каскад-1",
-  "category": "stands",
-  "slug": "cascade-1",
-  "title": "Каскад-1",
-  "titleEn": "Cascade-1",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/cascade-1-p1.webp",
-   "/club-previews/cascade-1-1.webp"
-  ],
-  "sort": 30
- },
- {
-  "folder": "Каскад-2",
-  "category": "stands",
-  "slug": "cascade-2",
-  "title": "Каскад-2",
-  "titleEn": "Cascade-2",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/cascade-2-p1.webp",
-   "/club-previews/cascade-2-1.webp"
-  ],
-  "sort": 40
- },
- {
-  "folder": "Каскад-3",
-  "category": "stands",
-  "slug": "cascade-3",
-  "title": "Каскад-3",
-  "titleEn": "Cascade-3",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/cascade-3-p1.webp",
-   "/club-previews/cascade-3-1.webp"
-  ],
-  "sort": 50
- },
- {
-  "folder": "Ложе-1",
-  "category": "stands",
-  "slug": "loge-1",
-  "title": "Ложе-1",
-  "titleEn": "Loge-1",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-boutique-jewelry.webp",
-   "/club-previews/loge-1-p1.webp",
-   "/club-previews/loge-1-1.webp"
-  ],
-  "sort": 60
- },
- {
-  "folder": "Ложе-2",
-  "category": "stands",
-  "slug": "loge-2",
-  "title": "Ложе-2",
-  "titleEn": "Loge-2",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-boutique-jewelry.webp",
-   "/club-previews/loge-2-p1.webp",
-   "/club-previews/loge-2-1.webp"
-  ],
-  "sort": 70
- },
- {
-  "folder": "Ложе-3",
-  "category": "stands",
-  "slug": "loge-3",
-  "title": "Ложе-3",
-  "titleEn": "Loge-3",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-boutique-jewelry.webp",
-   "/club-previews/loge-3-p1.webp",
-   "/club-previews/loge-3-1.webp"
-  ],
-  "sort": 80
- },
- {
-  "folder": "Патио-1",
-  "category": "stands",
-  "slug": "patio-1",
-  "title": "Патио-1",
-  "titleEn": "Patio-1",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-patio-all.webp",
-   "/club-previews/patio-1-p1.webp",
-   "/club-previews/patio-1-1.webp"
-  ],
-  "sort": 90
- },
- {
-  "folder": "Патио-2",
-  "category": "stands",
-  "slug": "patio-2",
-  "title": "Патио-2",
-  "titleEn": "Patio-2",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-patio-all.webp",
-   "/club-previews/patio-2-p1.webp",
-   "/club-previews/patio-2-1.webp"
-  ],
-  "sort": 100
- },
- {
-  "folder": "Патио-3",
-  "category": "stands",
-  "slug": "patio-3",
-  "title": "Патио-3",
-  "titleEn": "Patio-3",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-patio-all.webp",
-   "/club-previews/patio-3-p1.webp",
-   "/club-previews/patio-3-1.webp"
-  ],
-  "sort": 110
- },
- {
-  "folder": "Трибуна-2",
-  "category": "stands",
-  "slug": "tribune-2",
-  "title": "Трибуна-2",
-  "titleEn": "Tribune-2",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-tribune-2.webp",
-   "/photos/mk-pink-trio.webp",
-   "/club-previews/tribune-2-p1.webp",
-   "/club-previews/tribune-2-1.webp"
-  ],
-  "sort": 120
- },
- {
-  "folder": "Трибуна-3",
-  "category": "stands",
-  "slug": "tribune-3",
-  "title": "Трибуна-3",
-  "titleEn": "Tribune-3",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-tribune-3.webp",
-   "/club-previews/tribune-3-p1.webp",
-   "/club-previews/tribune-3-1.webp"
-  ],
-  "sort": 130
- },
- {
-  "folder": "Маркиза-21-25",
-  "category": "stands",
-  "slug": "marquise-21-25",
-  "title": "Маркиза-21 и Маркиза-25",
-  "titleEn": "Marquise-21 & Marquise-25",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории. В комплекте два размера: 21 и 25.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category. Includes two sizes: 21 and 25.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/photos/mk-marquise-25.webp",
-   "/photos/mk-marquise-21.webp",
-   "/club-previews/marquise-21-25-p1.webp",
-   "/club-previews/marquise-21-25-p2.webp",
-   "/club-previews/marquise-21-25-1.webp",
-   "/club-previews/marquise-21-25-2.webp"
-  ],
-  "sort": 140
- },
- {
-  "folder": "Марсель-21-25",
-  "category": "stands",
-  "slug": "marseille-21-25",
-  "title": "Марсель-21 и Марсель-25",
-  "titleEn": "Marseille-21 & Marseille-25",
-  "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории. В комплекте два размера: 21 и 25.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category. Includes two sizes: 21 and 25.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/marseille-21-25-p1.webp",
-   "/club-previews/marseille-21-25-p2.webp",
-   "/club-previews/marseille-21-25-1.webp",
-   "/club-previews/marseille-21-25-2.webp"
-  ],
-  "sort": 150
- },
- {
-  "folder": "Ножки Вавилон",
-  "category": "stands",
-  "slug": "legs-babylon",
-  "title": "Ножки Вавилон",
-  "titleEn": "Babylon legs",
-  "description": "Трёхуровневая база модульной стойки. Подиумы — отдельные модели этой категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A three-level base for a modular stand. Podiums are separate models in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/legs-babylon-p1.webp",
-   "/club-previews/legs-babylon-1.webp",
-   "/club-previews/legs-babylon-2.webp"
-  ],
-  "sort": 160
- },
- {
-  "folder": "Ножки Париж",
-  "category": "stands",
-  "slug": "legs-paris",
-  "title": "Ножки Париж",
-  "titleEn": "Paris legs",
-  "description": "Трёхуровневая база модульной стойки с табличкой под логотип. Подиумы — отдельные модели этой категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A three-level base for a modular stand with a logo plate. Podiums are separate models in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/legs-paris-p1.webp",
-   "/club-previews/legs-paris-1.webp",
-   "/club-previews/legs-paris-2.webp"
-  ],
-  "sort": 170
- },
- {
-  "folder": "Ножки Флоренция",
-  "category": "stands",
-  "slug": "legs-florence",
-  "title": "Ножки Флоренция",
-  "titleEn": "Florence legs",
-  "description": "Двухуровневая база модульной стойки. Подиумы — отдельные модели этой категории.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A two-level base for a modular stand. Podiums are separate models in this category.\n\nWeight, print time and settings — coming soon.",
-  "badges": [],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/legs-florence-p1.webp",
-   "/club-previews/legs-florence-1.webp",
-   "/club-previews/legs-florence-2.webp"
-  ],
-  "sort": 180
- },
- {
-  "folder": "Корона-крючки",
-  "category": "stands",
-  "slug": "crown-hooks",
-  "title": "Корона с крючками",
-  "titleEn": "Crown with hooks",
-  "description": "Корона для модульной стойки: маркиза с крючками, стойки и переходники. Ставится поверх ножек.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A crown for a modular stand: a marquise with hooks, posts and adapters. Sits on top of the legs.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/crown-hooks-1.webp",
-   "/club-previews/crown-hooks-2.webp",
-   "/club-previews/crown-hooks-3.webp"
-  ],
-  "sort": 190
- },
- {
-  "folder": "Корона-лого",
-  "category": "stands",
-  "slug": "crown-logo",
-  "title": "Корона с логотипом",
-  "titleEn": "Crown with logo",
-  "description": "Корона для модульной стойки с табличкой под логотип: маркиза, стойки и переходники. Ставится поверх ножек.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A crown for a modular stand with a logo plate: a marquise, posts and adapters. Sits on top of the legs.\n\nWeight, print time and settings — coming soon.",
-  "badges": [
-   "wrench"
-  ],
-  "exclusive": false,
-  "free": false,
-  "images": [
-   "/club-previews/crown-logo-1.webp",
-   "/club-previews/crown-logo-2.webp",
-   "/club-previews/crown-logo-3.webp"
-  ],
-  "sort": 200
- },
- {
-  "folder": "ЛЕОН (EXCLUSIVE)",
-  "category": "stands",
-  "slug": "leon",
-  "title": "Леон",
-  "titleEn": "Leon",
-  "description": "Отдельная модель вне конструктора: два подиума-полки на ножках с табличкой под логотип.\n\nВес, время печати и настройки — скоро.",
-  "descriptionEn": "A standalone model outside the constructor: two shelf podiums on legs with a logo plate.\n\nWeight, print time and settings — coming soon.",
-  "badges": [],
-  "exclusive": true,
-  "free": false,
-  "images": [
-   "/photos/mk-leon-2.webp",
-   "/photos/mk-leon-3.webp",
-   "/club-previews/leon-p1.webp",
-   "/club-previews/leon-1.webp",
-   "/club-previews/leon-2.webp",
-   "/club-previews/leon-3.webp"
-  ],
-  "sort": 210
- }
+  {
+    "folder": "BonBon Podium",
+    "category": "modular",
+    "slug": "bonbon-podium",
+    "title": "BonBon Podium",
+    "titleEn": "BonBon Podium",
+    "description": "Модульный столик диаметром 24 см, названный в честь своей фигурной ножки из шариков, напоминающих конфетки. Игривый силуэт добавляет подаче лёгкости, а съёмная конструкция позволяет менять основания из коллекции sloyka.home или использовать столешницу как подиум.\n\nВес: 183,5 г · Время печати: 6 ч\nГабариты готового изделия: 240 × 240 × 30 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "A 24 cm modular table named after its playful leg of candy-like balls. The cheerful silhouette adds lightness to any presentation, and the removable design lets you swap bases from the sloyka.home collection or use the top as a podium.\n\nWeight: 183.5 g · Print time: 6 h\nFinished size: 240 × 240 × 30 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/bonbon-podium-pair.webp",
+      "/photos/bonbon-podium-mauve.webp",
+      "/club-previews/bonbon-podium-ph1.webp",
+      "/club-previews/bonbon-podium-ph2.webp",
+      "/club-previews/bonbon-piccola-ph1.webp",
+      "/club-previews/bonbon-podium-1.webp",
+      "/club-previews/bonbon-podium-2.webp",
+      "/club-previews/bonbon-podium-p1.webp"
+    ],
+    "sort": 0
+  },
+  {
+    "folder": "FLEUR podium",
+    "category": "modular",
+    "slug": "fleur-podium",
+    "title": "Fleur Podium",
+    "titleEn": "Fleur Podium",
+    "description": "Базовый столик-конструктор с плавным «цветочным» контуром, который работает как готовая рамка для десерта. Ножка легко откручивается, превращая столик в низкий подиум. Дополнительно можно подобрать сменные вкладыши под орешки, пирожные или моти. Выпускается только в диаметре 24 см.\n\nВес: 150 г · Время печати: 3 ч\nГабариты готового изделия: 240 × 240 × 19,5 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A base table-constructor with a soft “flower” outline that frames any dessert. The leg unscrews to turn the table into a low podium, and interchangeable inserts hold nuts, pastries or mochi. Made in 24 cm diameter only.\n\nWeight: 150 g · Print time: 3 h\nFinished size: 240 × 240 × 19.5 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/fleur-podium-ph1.webp",
+      "/club-previews/fleur-podium-ph2.webp",
+      "/club-previews/fleur-podium-ph3.webp",
+      "/club-previews/fleur-podium-ph4.webp",
+      "/photos/fleur-tower.webp",
+      "/club-previews/fleur-grande-ph1.webp",
+      "/club-previews/fleur-pumpkin-ph1.webp",
+      "/club-previews/fleur-podium-1.webp",
+      "/club-previews/fleur-podium-p1.webp"
+    ],
+    "sort": 10
+  },
+  {
+    "folder": "CLASSIC podium",
+    "category": "modular",
+    "slug": "classic-podium",
+    "title": "Classic Podium",
+    "titleEn": "Classic Podium",
+    "description": "Классическая круглая столешница, как у Muffin и Marble. Подходит ко всем ножкам Sloyka Podium.\n\nВес: 170 г · Время печати: 4 ч\nГабариты готового изделия: 240 × 240 × 18 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A classic round top, like on Muffin and Marble. Fits every Sloyka Podium leg.\n\nWeight: 170 g · Print time: 4 h\nFinished size: 240 × 240 × 18 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/classic-podium-ph1.webp",
+      "/club-previews/classic-podium-ph2.webp",
+      "/club-previews/classic-podium-ph3.webp",
+      "/club-previews/classic-podium-ph4.webp",
+      "/club-previews/classic-podium-ph5.webp",
+      "/photos/classic-podium-2.webp",
+      "/photos/classic-podium-3.webp",
+      "/club-previews/classic-podium-1.webp",
+      "/club-previews/classic-podium-p1.webp"
+    ],
+    "sort": 20
+  },
+  {
+    "folder": "Nuts for Fleur",
+    "category": "modular",
+    "slug": "nuts-for-fleur",
+    "title": "Nuts for Fleur",
+    "titleEn": "Nuts for Fleur",
+    "description": "Вкладыш для Fleur Podium — для орешков.\n\nВес: 102 г · Время печати: 2,5 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "An insert for Fleur Podium — for nuts.\n\nWeight: 102 g · Print time: 2.5 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/nuts-for-fleur-ph1.webp",
+      "/club-previews/nuts-for-fleur-ph2.webp",
+      "/club-previews/nuts-for-fleur-ph3.webp",
+      "/club-previews/nuts-for-fleur-1.webp",
+      "/club-previews/nuts-for-fleur-p1.webp"
+    ],
+    "sort": 30
+  },
+  {
+    "folder": "Honey for Fleur",
+    "category": "modular",
+    "slug": "honey-for-fleur",
+    "title": "Honey for Fleur",
+    "titleEn": "Honey for Fleur",
+    "description": "Вкладыш для Fleur Podium — для макаронс, моти и десертов до 5 см.\n\nВес: 80 г · Время печати: 2 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "An insert for Fleur Podium — for macarons, mochi and desserts up to 5 cm.\n\nWeight: 80 g · Print time: 2 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/honey-for-fleur-ph1.webp",
+      "/club-previews/fleur-podium-ph2.webp",
+      "/club-previews/honey-for-fleur-ph2.webp",
+      "/club-previews/honey-for-fleur-ph3.webp",
+      "/club-previews/honey-for-fleur-1.webp",
+      "/club-previews/honey-for-fleur-p1.webp"
+    ],
+    "sort": 40
+  },
+  {
+    "folder": "Flower for Fleur",
+    "category": "modular",
+    "slug": "flower-for-fleur",
+    "title": "Flower for Fleur",
+    "titleEn": "Flower for Fleur",
+    "description": "Вкладыш для Fleur Podium — для шоколадных яиц, трюфелей и конфет.\n\nВес: 90 г · Время печати: 2 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "An insert for Fleur Podium — for chocolate eggs, truffles and candies.\n\nWeight: 90 g · Print time: 2 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/flower-for-fleur-ph1.webp",
+      "/club-previews/fleur-podium-ph3.webp",
+      "/club-previews/flower-for-fleur-1.webp",
+      "/club-previews/flower-for-fleur-p1.webp"
+    ],
+    "sort": 50
+  },
+  {
+    "folder": "Flute for Fleur",
+    "category": "modular",
+    "slug": "flute-for-fleur",
+    "title": "Flute for Fleur",
+    "titleEn": "Flute for Fleur",
+    "description": "Вкладыш для Fleur Podium.\n\nВес: 90 г · Время печати: 2,5 ч\nГабариты готового изделия: 231 × 231 × 10 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "An insert for Fleur Podium.\n\nWeight: 90 g · Print time: 2.5 h\nFinished size: 231 × 231 × 10 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: tree",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/flute-for-fleur-ph1.webp",
+      "/club-previews/flute-for-fleur-ph2.webp",
+      "/club-previews/flute-for-fleur-ph3.webp",
+      "/club-previews/flute-for-fleur-1.webp"
+    ],
+    "sort": 60
+  },
+  {
+    "folder": "MUFF (foot)",
+    "category": "modular",
+    "slug": "muff",
+    "title": "Muff (ножка)",
+    "titleEn": "Muff (leg)",
+    "description": "Ножка Muff, высота 12 см. Подходит к разным столешницам.\n\nВес: 108 г · Время печати: 3 ч\nГабариты готового изделия: 120 × 120 × 127 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "Muff leg. Fits different tops of the Sloyka Podium collection.\n\nWeight: 108 g · Print time: 3 h\nFinished size: 120 × 120 × 127 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/muff-ph1.webp",
+      "/club-previews/muff-ph2.webp",
+      "/photos/leg-muff-2.webp",
+      "/photos/leg-muff-3.webp",
+      "/club-previews/muff-1.webp",
+      "/club-previews/muff-p1.webp"
+    ],
+    "sort": 70
+  },
+  {
+    "folder": "SOUFFLE (foot)",
+    "category": "modular",
+    "slug": "souffle",
+    "title": "Souffle (ножка)",
+    "titleEn": "Souffle (leg)",
+    "description": "Ножка Souffle, высота 10 см. Подходит к разным столешницам.\n\nВес: 115 г · Время печати: 4,5 ч\nГабариты готового изделия: 120 × 120 × 107 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "Souffle leg. Fits different tops of the Sloyka Podium collection.\n\nWeight: 115 g · Print time: 4.5 h\nFinished size: 120 × 120 × 107 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/fleur-pumpkin-ph2.webp",
+      "/photos/leg-souffle-2.webp",
+      "/photos/legs-all.webp",
+      "/club-previews/souffle-1.webp",
+      "/club-previews/souffle-p1.webp"
+    ],
+    "sort": 80
+  },
+  {
+    "folder": "PUMPKIN (foot)",
+    "category": "modular",
+    "slug": "pumpkin",
+    "title": "Pumpkin (ножка)",
+    "titleEn": "Pumpkin (leg)",
+    "description": "Ножка Pumpkin, высота 8 см. Подходит к разным столешницам. Двустороннее крепление — можно ставить ярусом над другой ножкой.\n\nВес: 115 г · Время печати: 3 ч\nГабариты готового изделия: 128,5 × 128,5 × 87 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "Pumpkin leg. Fits different tops of the Sloyka Podium collection. Double-sided mount — can be stacked as a tier above another leg.\n\nWeight: 115 g · Print time: 3 h\nFinished size: 128.5 × 128.5 × 87 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/fleur-pumpkin-ph1.webp",
+      "/club-previews/fleur-pumpkin-ph2.webp",
+      "/photos/legs-all.webp",
+      "/club-previews/pumpkin-1.webp",
+      "/club-previews/pumpkin-p1.webp"
+    ],
+    "sort": 90
+  },
+  {
+    "folder": "PICCOLA (foot)",
+    "category": "modular",
+    "slug": "piccola",
+    "title": "Piccola (ножка)",
+    "titleEn": "Piccola (leg)",
+    "description": "Ножка Piccola, высота 8 см. Подходит к разным столешницам. Двустороннее крепление — можно ставить ярусом над другой ножкой.\n\nВес: 89 г · Время печати: 3,5 ч\nГабариты готового изделия: 113,5 × 113,5 × 87 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "Piccola leg. Fits different tops of the Sloyka Podium collection. Double-sided mount — can be stacked as a tier above another leg.\n\nWeight: 89 g · Print time: 3.5 h\nFinished size: 113.5 × 113.5 × 87 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/piccola-ph1.webp",
+      "/photos/legs-all.webp",
+      "/club-previews/bonbon-piccola-ph1.webp",
+      "/club-previews/piccola-1.webp",
+      "/club-previews/piccola-p1.webp"
+    ],
+    "sort": 100
+  },
+  {
+    "folder": "GRANDE (foot)",
+    "category": "modular",
+    "slug": "grande",
+    "title": "Grande (ножка)",
+    "titleEn": "Grande (leg)",
+    "description": "Ножка Grande, высота 14 см. Подходит к разным столешницам.\n\nВес: 153 г · Время печати: 5 ч\nГабариты готового изделия: 130,5 × 130,5 × 147 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
+    "descriptionEn": "Grande leg. Fits different tops of the Sloyka Podium collection.\n\nWeight: 153 g · Print time: 5 h\nFinished size: 130.5 × 130.5 × 147 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none\n• Fuzzy Skin: set up in Bambu Studio (3mf)",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/grande-ph1.webp",
+      "/photos/legs-all.webp",
+      "/club-previews/fleur-grande-ph1.webp",
+      "/club-previews/grande-1.webp",
+      "/club-previews/grande-p1.webp"
+    ],
+    "sort": 110
+  },
+  {
+    "folder": "CAPPOTTINA (EXCLUSIVE)",
+    "category": "modular",
+    "slug": "cappottina",
+    "title": "Cappottina",
+    "titleEn": "Cappottina",
+    "description": "‼️ Для сборки фруктовницы нужна ножка Grande — это отдельная модель в этой категории.\n\nГлавный трансформер коллекции sloyka.home, объединяющий в себе подиум, классическую тортовницу, фруктовницу и самостоятельный арт-объект. Конструкция поддерживает 6 вариантов сборки — от минималистичного Podium для одного акцента до многоуровневой сервировки Dei Dolci для большого стола. Подходит как для акцентной съёмки одного торта, так и для сервировки фруктов, выпечки или фуршетного стола. Даже без десертов Cappottina работает как выразительный предмет интерьера, который не хочется прятать в шкаф.\n\nCappottina Podium + Attico + соединитель:\nВес: 222 г + 108 г + 10,5 г (всего 340,5 г)\nВремя печати: 7 ч + 4 ч + 1 ч (всего 12 ч)\nГабариты готовых изделий: 273 × 273 × 50 мм, 219 × 219 × 40 мм, 51 × 51 × 23,5 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
+    "descriptionEn": "‼️ To build the fruit bowl you need the Grande leg — a separate model in this category.\n\nThe main transformer of the sloyka.home collection: a podium, a classic cake stand, a fruit bowl and an art object in one. Six assembly options — from a minimal Podium for a single accent to the multi-tier Dei Dolci for a big table. Even without desserts Cappottina is a striking interior piece you won’t want to hide in a cupboard.\n\nCappottina Podium + Attico + connector:\nWeight: 222 g + 108 g + 10.5 g (340.5 g total)\nPrint time: 7 h + 4 h + 1 h (12 h total)\nFinished sizes: 273 × 273 × 50 mm, 219 × 219 × 40 mm, 51 × 51 × 23.5 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none\n• Fuzzy Skin: set up in Bambu Studio (3mf)",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": true,
+    "free": false,
+    "images": [
+      "/club-previews/cappottina-ph1.webp",
+      "/club-previews/cappottina-ph2.webp",
+      "/club-previews/cappottina-ph3.webp",
+      "/club-previews/cappottina-ph4.webp",
+      "/club-previews/cappottina-ph5.webp",
+      "/club-previews/cappottina-ph6.webp",
+      "/club-previews/cappottina-ph7.webp",
+      "/club-previews/cappottina-ph8.webp",
+      "/club-previews/cappottina-1.webp",
+      "/club-previews/cappottina-2.webp",
+      "/club-previews/cappottina-3.webp",
+      "/club-previews/cappottina-p1.webp"
+    ],
+    "sort": 120
+  },
+  {
+    "folder": "MINIES",
+    "category": "podiums",
+    "slug": "minies",
+    "title": "Minies",
+    "titleEn": "Minies",
+    "description": "Крошечные подиумы на ножках-конфетах для порционных десертов: моти, макаронс, пирожных. Три формы — Flower, Cookie и Wave. Доступны сразу всем участникам клуба, бесплатно.\n\nВес и время печати:\nWave — 41 г, 1 ч\nCookie — 41 г, 1 ч\nFlower — 38 г, 1 ч\nГабариты готовых изделий: 100 × 100 × 27,8 мм; 100 × 100 × 27,8 мм; 100 × 97 × 27,8 мм\nБез клея · AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "Tiny podiums on candy-like legs for single servings — mochi, macarons, entremets. Three shapes: Flower, Cookie and Wave. Free for every club member.\n\nWeight and print time:\nWave — 41 g, 1 h\nCookie — 41 g, 1 h\nFlower — 38 g, 1 h\nFinished sizes: 100 × 100 × 27.8 mm; 100 × 100 × 27.8 mm; 100 × 97 × 27.8 mm\nNo glue · AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3\n• Infill: 10%, gyroid\n• Supports: none",
+    "badges": [
+      "ams"
+    ],
+    "exclusive": false,
+    "free": true,
+    "images": [
+      "/club-previews/minies-ph1.webp",
+      "/club-previews/minies-ph2.webp",
+      "/photos/minies-sets-color.webp",
+      "/photos/minies-one-2.webp",
+      "/photos/minies-one-3.webp",
+      "/club-previews/minies-1.webp",
+      "/club-previews/minies-2.webp",
+      "/club-previews/minies-3.webp"
+    ],
+    "sort": 0
+  },
+  {
+    "folder": "PENNY",
+    "category": "podiums",
+    "slug": "penny",
+    "title": "Penny",
+    "titleEn": "Penny",
+    "description": "Базовые подиумы — идеальный пьедестал для тортов, пирожных, свечей и всего, что в кадре. Три диаметра — 14, 16 и 18 см: ставьте друг на друга для многоуровневых композиций.\n\nВес и время печати:\nPenny 14 — 106 г, 2,5 ч\nPenny 16 — 135 г, 3 ч\nPenny 18 — 170 г, 3,5 ч\nГабариты готовых изделий: 153,5 × 153,5 × 24,5 мм; 174,5 × 174,5 × 24,5 мм; 197,5 × 197,5 × 24,5 мм\nБез клея · Без AMS\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "Basic podiums — a perfect pedestal for cakes, pastries, candles and anything in the frame. Three diameters — 14, 16 and 18 cm — stack them for multi-level compositions.\n\nWeight and print time:\nPenny 14 — 106 g, 2.5 h\nPenny 16 — 135 g, 3 h\nPenny 18 — 170 g, 3.5 h\nFinished sizes: 153.5 × 153.5 × 24.5 mm; 174.5 × 174.5 × 24.5 mm; 197.5 × 197.5 × 24.5 mm\nNo glue · No AMS\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 10%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/penny-ph1.webp",
+      "/club-previews/penny-ph2.webp",
+      "/club-previews/penny-ph3.webp",
+      "/club-previews/penny-ph4.webp",
+      "/club-previews/penny-ph5.webp",
+      "/club-previews/penny-ph6.webp",
+      "/photos/penny-stack-brown.webp",
+      "/photos/penny-trio.webp",
+      "/club-previews/penny-1.webp",
+      "/club-previews/penny-2.webp",
+      "/club-previews/penny-3.webp",
+      "/club-previews/penny-p1.webp"
+    ],
+    "sort": 10
+  },
+  {
+    "folder": "PENNY LOGO (EXCLUSIVE)",
+    "category": "podiums",
+    "slug": "penny-logo",
+    "title": "Penny Logo",
+    "titleEn": "Penny Logo",
+    "description": "Тот же подиум Penny, но с площадкой под логотип. В комплекте — подиумы 14, 16 и 18 см и табличка под логотип.\n\nВес и время печати:\nPenny 14 — 108 г, 2,5 ч\nPenny 16 — 138 г, 3 ч\nPenny 18 — 172 г, 3,5 ч\nТабличка — 2 г, 0,1 ч\nГабариты готовых изделий: 153,5 × 159 × 24,5 мм; 174,5 × 182 × 24,5 мм; 197,5 × 204,5 × 24,5 мм; табличка 59,5 × 22 × 1 мм\nНужен клей: табличка-логотип · AMS (для логотипа)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "The same Penny podium with a plate for a logo. Includes 14, 16 and 18 cm podiums and a logo plate.\n\nWeight and print time:\nPenny 14 — 108 g, 2.5 h\nPenny 16 — 138 g, 3 h\nPenny 18 — 172 g, 3.5 h\nLogo plate — 2 g, 0.1 h\nFinished sizes: 153.5 × 159 × 24.5 mm; 174.5 × 182 × 24.5 mm; 197.5 × 204.5 × 24.5 mm; plate 59.5 × 22 × 1 mm\nGlue needed: logo plate · AMS (for the logo)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 10%, gyroid\n• Supports: none",
+    "badges": [
+      "ams",
+      "glue"
+    ],
+    "exclusive": true,
+    "free": false,
+    "images": [
+      "/club-previews/penny-logo-ph1.webp",
+      "/club-previews/penny-logo-front.webp",
+      "/club-previews/penny-logo-3.webp",
+      "/club-previews/penny-logo-4.webp",
+      "/club-previews/penny-logo-p1.webp",
+      "/club-previews/penny-logo-1.webp"
+    ],
+    "sort": 20
+  },
+  {
+    "folder": "Marble",
+    "category": "cakes",
+    "slug": "marble",
+    "title": "Marble",
+    "titleEn": "Marble",
+    "description": "Модель со строгими архитектурными линиями, напоминающая мраморную колонну, — вечная классика в современном прочтении.\n\nMarble stand:\nMarble 16 — 147 г, 3,5 ч (160 × 160 × 95 мм)\nMarble 18 — 194 г, 4,5 ч (180 × 180 × 106,5 мм)\nMarble 20 — 250 г, 5,5 ч (200 × 200 × 118 мм)\nMarble 22 — 315 г, 6,5 ч (220 × 220 × 130 мм)\nMarble 24 — 390 г, 8 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 г, 10,5 ч (260 × 260 × 102,5 мм)\nMarble 28 — 416 г, 12,5 ч (280 × 280 × 110,3 мм)\nMarble 30 — 495 г, 15 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A model with strict architectural lines that resembles a marble column — a timeless classic in a modern take.\n\nMarble stand:\nMarble 16 — 147 g, 3.5 h (160 × 160 × 95 mm)\nMarble 18 — 194 g, 4.5 h (180 × 180 × 106.5 mm)\nMarble 20 — 250 g, 5.5 h (200 × 200 × 118 mm)\nMarble 22 — 315 g, 6.5 h (220 × 220 × 130 mm)\nMarble 24 — 390 g, 8 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 g, 10.5 h (260 × 260 × 102.5 mm)\nMarble 28 — 416 g, 12.5 h (280 × 280 × 110.3 mm)\nMarble 30 — 495 g, 15 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "ams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/marble-ph1.webp",
+      "/club-previews/marble-ph2.webp",
+      "/photos/cover-marble.webp",
+      "/club-previews/marble-1.webp",
+      "/club-previews/marble-2.webp",
+      "/club-previews/marble-p1.webp"
+    ],
+    "sort": 0
+  },
+  {
+    "folder": "Milano",
+    "category": "cakes",
+    "slug": "milano",
+    "title": "Milano",
+    "titleEn": "Milano",
+    "description": "Классический круглый столик с римскими мотивами. Главная фишка — съёмный подиум: высоту и объём подачи можно менять прямо на съёмке.\n\nВес и время печати:\nПодиум — 71 г, 2 ч\nНожка — 123 г, 3,5 ч\nГабариты готовых изделий: 160 × 160 × 24,5 мм; 152 × 152 × 90 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A classic round table with Roman motifs. Its key feature is a removable podium, so the height and volume of a presentation can change right during a shoot.\n\nWeight and print time:\nPodium — 71 g, 2 h\nFoot — 123 g, 3.5 h\nFinished sizes: 160 × 160 × 24.5 mm; 152 × 152 × 90 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/milano-ph1.webp",
+      "/photos/milano-blue.webp",
+      "/photos/milano-pair-pink.webp",
+      "/club-previews/milano-ph2.webp",
+      "/club-previews/milano-1.webp",
+      "/club-previews/milano-2.webp",
+      "/club-previews/milano-p1.webp"
+    ],
+    "sort": 10
+  },
+  {
+    "folder": "Modular",
+    "category": "cakes",
+    "slug": "modular",
+    "title": "Modular",
+    "titleEn": "Modular",
+    "description": "Первый столик-конструктор SLOYKA: модульные детали позволяют откручивать нижнюю часть ножки, менять высоту и сочетать цвета.\n\nВес и время печати:\nPart 1 — 119 г, 2,5 ч\nPart 2 — 20 г, 1 ч\nPart 3 — 27 г, 1 ч\nГабариты готовых изделий: 173,5 × 173,5 × 55 мм; 44 × 44 × 52 мм; 97 × 97 × 24 мм\nБез клея · AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "SLOYKA’s first table-constructor: modular parts let you unscrew the lower part of the leg to change the height and mix colours.\n\nWeight and print time:\nPart 1 — 119 g, 2.5 h\nPart 2 — 20 g, 1 h\nPart 3 — 27 g, 1 h\nFinished sizes: 173.5 × 173.5 × 55 mm; 44 × 44 × 52 mm; 97 × 97 × 24 mm\nNo glue · AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "ams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/modular-ph1.webp",
+      "/photos/modular-tower.webp",
+      "/photos/modular-pair.webp",
+      "/club-previews/modular-1.webp",
+      "/club-previews/modular-2.webp",
+      "/club-previews/modular-3.webp",
+      "/club-previews/modular-p1.webp"
+    ],
+    "sort": 20
+  },
+  {
+    "folder": "Muffin",
+    "category": "cakes",
+    "slug": "muffin",
+    "title": "Muffin",
+    "titleEn": "Muffin",
+    "description": "Столик, вдохновлённый мягкими волнистыми формами выпечки — аппетитная кондитерская геометрия.\n\nMuffin stand:\nMuffin 16 — 132 г, 2,5 ч (160 × 160 × 95 мм)\nMuffin 18 — 176 г, 3 ч (180 × 180 × 106,5 мм)\nMuffin 20 — 228 г, 4 ч (200 × 200 × 118 мм)\nMuffin 22 — 288 г, 5 ч (220 × 220 × 130 мм)\nMuffin 24 — 360 г, 6,5 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 г, 9 ч (260 × 260 × 102,5 мм)\nMuffin 28 — 392 г, 11 ч (280 × 280 × 110,3 мм)\nMuffin 30 — 465 г, 13 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A table inspired by the soft wavy shapes of pastry — appetising confectionery geometry.\n\nMuffin stand:\nMuffin 16 — 132 g, 2.5 h (160 × 160 × 95 mm)\nMuffin 18 — 176 g, 3 h (180 × 180 × 106.5 mm)\nMuffin 20 — 228 g, 4 h (200 × 200 × 118 mm)\nMuffin 22 — 288 g, 5 h (220 × 220 × 130 mm)\nMuffin 24 — 360 g, 6.5 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 g, 9 h (260 × 260 × 102.5 mm)\nMuffin 28 — 392 g, 11 h (280 × 280 × 110.3 mm)\nMuffin 30 — 465 g, 13 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "ams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/muffin-ph1.webp",
+      "/club-previews/muffin-ph2.webp",
+      "/photos/cover-muffin.webp",
+      "/photos/muffin-yanni.webp",
+      "/club-previews/muffin-1.webp",
+      "/club-previews/muffin-2.webp",
+      "/club-previews/muffin-p1.webp"
+    ],
+    "sort": 30
+  },
+  {
+    "folder": "Podium I (EXCLUSIVE)",
+    "category": "cakes",
+    "slug": "podium-i",
+    "title": "Podium I",
+    "titleEn": "Podium I",
+    "description": "Полноразмерный премиальный столик 30 см — чтобы большие красивые торты не приходилось ставить на что попало. Ножка откручивается, в комплекте табличка под логотип.\n\nВес и время печати:\nPodium I — 370 г, 10,5 ч\nНожка — 245 г, 8,5 ч\nТабличка — 5 г, 0,5 ч\nГабариты готовых изделий: 325 × 315 × 28 мм; 201 × 201 × 95 мм; табличка 68,5 × 23 × 2,2 мм\nНужен клей: табличка-логотип · AMS (для логотипа)\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "A full-size premium 30 cm table, made so that big beautiful cakes never end up on random stands. The leg unscrews; includes a logo plate.\n\nWeight and print time:\nPodium I — 370 g, 10.5 h\nFoot — 245 g, 8.5 h\nLogo plate — 5 g, 0.5 h\nFinished sizes: 325 × 315 × 28 mm; 201 × 201 × 95 mm; plate 68.5 × 23 × 2.2 mm\nGlue needed: logo plate · AMS (for the logo)\nMinimum build area: 330 × 320 mm (for printers with a large build area)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: tree",
+    "badges": [
+      "ams",
+      "lsize",
+      "glue"
+    ],
+    "exclusive": true,
+    "free": false,
+    "images": [
+      "/club-previews/podium-i-ph1.webp",
+      "/club-previews/podium-i-2.webp",
+      "/club-previews/podium-i-3.webp",
+      "/club-previews/podium-i-p1.webp",
+      "/club-previews/podium-i-1.webp"
+    ],
+    "sort": 40
+  },
+  {
+    "folder": "Rossi",
+    "category": "cakes",
+    "slug": "rossi",
+    "title": "Rossi",
+    "titleEn": "Rossi",
+    "description": "Первый квадратный столик бренда: вся функциональность и шарм Milano в новой форме, со съёмным подиумом.\n\nВес и время печати:\nПодиум — 109 г, 2 ч\nНожка — 165 г, 3,5 ч\nГабариты готовых изделий: 160 × 160 × 28 мм; 150 × 150 × 80 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "The brand’s first square table: all the function and charm of Milano in a new shape, with a removable podium.\n\nWeight and print time:\nPodium — 109 g, 2 h\nFoot — 165 g, 3.5 h\nFinished sizes: 160 × 160 × 28 mm; 150 × 150 × 80 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/rossi-1.webp",
+      "/club-previews/rossi-2.webp",
+      "/club-previews/rossi-p1.webp"
+    ],
+    "sort": 50
+  },
+  {
+    "folder": "Willy Wonka",
+    "category": "cakes",
+    "slug": "willy-wonka",
+    "title": "Willy Wonka",
+    "titleEn": "Willy Wonka",
+    "description": "Дофаминовый столик в духе «Чарли и шоколадной фабрики» с аппетитными подтёками и ножкой-маршмеллоу. Два размера: 22 и 28 см.\n\nWW 22:\nПодиум — 156 г, 3 ч; ножка — 98 г, 2,5 ч\nГабариты: 226 × 228 × 39 мм; 122 × 122 × 98 мм\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nWW 28:\nПодиум — 261 г, 6,5 ч; ножка — 162 г, 5 ч\nГабариты: 287 × 289 × 50 мм; 155 × 155 × 125 мм\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Без AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A dopamine table in the spirit of “Charlie and the Chocolate Factory” with tasty drips and a marshmallow leg. Two sizes: 22 and 28 cm.\n\nWW 22:\nPodium — 156 g, 3 h; foot — 98 g, 2.5 h\nSizes: 226 × 228 × 39 mm; 122 × 122 × 98 mm\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nWW 28:\nPodium — 261 g, 6.5 h; foot — 162 g, 5 h\nSizes: 287 × 289 × 50 mm; 155 × 155 × 125 mm\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · No AMS\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/willy-wonka-ph1.webp",
+      "/club-previews/willy-wonka-ph2.webp",
+      "/club-previews/willy-wonka-p1.webp",
+      "/club-previews/willy-wonka-1.webp",
+      "/club-previews/willy-wonka-2.webp",
+      "/club-previews/willy-wonka-3.webp",
+      "/club-previews/willy-wonka-4.webp"
+    ],
+    "sort": 60
+  },
+  {
+    "folder": "Амфитеатр-6",
+    "category": "stands",
+    "slug": "amphitheatre-6",
+    "title": "Амфитеатр-6",
+    "titleEn": "Amphitheatre-6",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 181 г · Время печати: 3,5 ч\nГабариты готового изделия: 252 × 70 × 95 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 181 g · Print time: 3.5 h\nFinished size: 252 × 70 × 95 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/amphitheatre-6-ph1.webp",
+      "/club-previews/amphitheatre-6-set-ph1.webp",
+      "/club-previews/amphitheatre-6-p1.webp",
+      "/club-previews/amphitheatre-6-1.webp"
+    ],
+    "sort": 0
+  },
+  {
+    "folder": "Амфитеатр-8",
+    "category": "stands",
+    "slug": "amphitheatre-8",
+    "title": "Амфитеатр-8",
+    "titleEn": "Amphitheatre-8",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 186 г · Время печати: 3,5 ч\nГабариты готового изделия: 252 × 70 × 95 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 186 g · Print time: 3.5 h\nFinished size: 252 × 70 × 95 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/amphitheatre-8-ph1.webp",
+      "/photos/mk-amphitheatre.webp",
+      "/photos/mk-pink-trio.webp",
+      "/club-previews/amphitheatre-8-p1.webp",
+      "/club-previews/amphitheatre-8-1.webp"
+    ],
+    "sort": 10
+  },
+  {
+    "folder": "Амфитеатр-12",
+    "category": "stands",
+    "slug": "amphitheatre-12",
+    "title": "Амфитеатр-12",
+    "titleEn": "Amphitheatre-12",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 195 г · Время печати: 3,5 ч\nГабариты готового изделия: 252 × 70 × 95 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 195 g · Print time: 3.5 h\nFinished size: 252 × 70 × 95 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/amphitheatre-12-ph1.webp",
+      "/club-previews/amphitheatre-12-1.webp"
+    ],
+    "sort": 20
+  },
+  {
+    "folder": "Каскад-1",
+    "category": "stands",
+    "slug": "cascade-1",
+    "title": "Каскад-1",
+    "titleEn": "Cascade-1",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 103 г · Время печати: 2 ч\nГабариты готового изделия: 252 × 80 × 30 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 103 g · Print time: 2 h\nFinished size: 252 × 80 × 30 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/cascade-1-ph1.webp",
+      "/club-previews/cascade-set-ph1.webp",
+      "/club-previews/cascade-1-p1.webp",
+      "/club-previews/cascade-1-1.webp"
+    ],
+    "sort": 30
+  },
+  {
+    "folder": "Каскад-2",
+    "category": "stands",
+    "slug": "cascade-2",
+    "title": "Каскад-2",
+    "titleEn": "Cascade-2",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 108 г · Время печати: 2 ч\nГабариты готового изделия: 252 × 80 × 40 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 108 g · Print time: 2 h\nFinished size: 252 × 80 × 40 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/cascade-2-ph1.webp",
+      "/club-previews/cascade-set-ph1.webp",
+      "/club-previews/cascade-2-p1.webp",
+      "/club-previews/cascade-2-1.webp"
+    ],
+    "sort": 40
+  },
+  {
+    "folder": "Каскад-3",
+    "category": "stands",
+    "slug": "cascade-3",
+    "title": "Каскад-3",
+    "titleEn": "Cascade-3",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 114 г · Время печати: 2 ч\nГабариты готового изделия: 252 × 80 × 50 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 114 g · Print time: 2 h\nFinished size: 252 × 80 × 50 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/cascade-3-ph1.webp",
+      "/club-previews/cascade-set-ph1.webp",
+      "/club-previews/cascade-3-p1.webp",
+      "/club-previews/cascade-3-1.webp"
+    ],
+    "sort": 50
+  },
+  {
+    "folder": "Ложе-1",
+    "category": "stands",
+    "slug": "loge-1",
+    "title": "Ложе-1",
+    "titleEn": "Loge-1",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 66 г · Время печати: 1,5 ч\nГабариты готового изделия: 252 × 70 × 15 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 66 g · Print time: 1.5 h\nFinished size: 252 × 70 × 15 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/loge-1-ph1.webp",
+      "/photos/mk-boutique-jewelry.webp",
+      "/club-previews/loge-1-p1.webp",
+      "/club-previews/loge-1-1.webp"
+    ],
+    "sort": 60
+  },
+  {
+    "folder": "Ложе-2",
+    "category": "stands",
+    "slug": "loge-2",
+    "title": "Ложе-2",
+    "titleEn": "Loge-2",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 68 г · Время печати: 1,5 ч\nГабариты готового изделия: 252 × 70 × 15 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 68 g · Print time: 1.5 h\nFinished size: 252 × 70 × 15 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/loge-2-ph1.webp",
+      "/photos/mk-boutique-jewelry.webp",
+      "/club-previews/loge-2-p1.webp",
+      "/club-previews/loge-2-1.webp"
+    ],
+    "sort": 70
+  },
+  {
+    "folder": "Ложе-3",
+    "category": "stands",
+    "slug": "loge-3",
+    "title": "Ложе-3",
+    "titleEn": "Loge-3",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 69 г · Время печати: 1,5 ч\nГабариты готового изделия: 252 × 70 × 15 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 69 g · Print time: 1.5 h\nFinished size: 252 × 70 × 15 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/loge-3-ph1.webp",
+      "/photos/mk-boutique-jewelry.webp",
+      "/club-previews/loge-3-p1.webp",
+      "/club-previews/loge-3-1.webp"
+    ],
+    "sort": 80
+  },
+  {
+    "folder": "Патио-1",
+    "category": "stands",
+    "slug": "patio-1",
+    "title": "Патио-1",
+    "titleEn": "Patio-1",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 70 г · Время печати: 1,5 ч\nГабариты готового изделия: 252 × 70 × 20 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 70 g · Print time: 1.5 h\nFinished size: 252 × 70 × 20 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/patio-1-ph1.webp",
+      "/club-previews/patio-set-ph1.webp",
+      "/club-previews/patio-set-ph2.webp",
+      "/photos/mk-patio-all.webp",
+      "/club-previews/patio-1-p1.webp",
+      "/club-previews/patio-1-1.webp"
+    ],
+    "sort": 90
+  },
+  {
+    "folder": "Патио-2",
+    "category": "stands",
+    "slug": "patio-2",
+    "title": "Патио-2",
+    "titleEn": "Patio-2",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 72 г · Время печати: 1,5 ч\nГабариты готового изделия: 252 × 70 × 20 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 72 g · Print time: 1.5 h\nFinished size: 252 × 70 × 20 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/patio-2-ph1.webp",
+      "/club-previews/patio-set-ph1.webp",
+      "/club-previews/patio-set-ph2.webp",
+      "/photos/mk-patio-all.webp",
+      "/club-previews/patio-2-p1.webp",
+      "/club-previews/patio-2-1.webp"
+    ],
+    "sort": 100
+  },
+  {
+    "folder": "Патио-3",
+    "category": "stands",
+    "slug": "patio-3",
+    "title": "Патио-3",
+    "titleEn": "Patio-3",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 75 г · Время печати: 1,5 ч\nГабариты готового изделия: 252 × 70 × 20 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 75 g · Print time: 1.5 h\nFinished size: 252 × 70 × 20 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/patio-3-ph1.webp",
+      "/club-previews/patio-set-ph1.webp",
+      "/club-previews/patio-set-ph2.webp",
+      "/photos/mk-patio-all.webp",
+      "/club-previews/patio-3-p1.webp",
+      "/club-previews/patio-3-1.webp"
+    ],
+    "sort": 110
+  },
+  {
+    "folder": "Трибуна-2",
+    "category": "stands",
+    "slug": "tribune-2",
+    "title": "Трибуна-2",
+    "titleEn": "Tribune-2",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 180 г · Время печати: 3 ч\nГабариты готового изделия: 252 × 70 × 95 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 180 g · Print time: 3 h\nFinished size: 252 × 70 × 95 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/tribune-2-ph1.webp",
+      "/photos/mk-tribune-2.webp",
+      "/photos/mk-pink-trio.webp",
+      "/club-previews/tribune-2-p1.webp",
+      "/club-previews/tribune-2-1.webp"
+    ],
+    "sort": 120
+  },
+  {
+    "folder": "Трибуна-3",
+    "category": "stands",
+    "slug": "tribune-3",
+    "title": "Трибуна-3",
+    "titleEn": "Tribune-3",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории.\n\nВес: 201 г · Время печати: 3,5 ч\nГабариты готового изделия: 252 × 70 × 95 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category.\n\nWeight: 201 g · Print time: 3.5 h\nFinished size: 252 × 70 × 95 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/tribune-3-ph1.webp",
+      "/photos/mk-tribune-3.webp",
+      "/club-previews/tribune-3-p1.webp",
+      "/club-previews/tribune-3-1.webp"
+    ],
+    "sort": 130
+  },
+  {
+    "folder": "Маркиза-21-25",
+    "category": "stands",
+    "slug": "marquise-21-25",
+    "title": "Маркиза-21 и Маркиза-25",
+    "titleEn": "Marquise-21 & Marquise-25",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории. В комплекте два размера: 21 и 25.\n\nВес и время печати:\nМаркиза-21 — 59 г, 1 ч\nМаркиза-25 — 70 г, 1,5 ч\nГабариты готовых изделий: 210 × 75 × 35 мм; 252 × 75 × 35 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category. Includes two sizes: 21 and 25.\n\nWeight and print time:\nMarquise-21 — 59 g, 1 h\nMarquise-25 — 70 g, 1.5 h\nFinished sizes: 210 × 75 × 35 mm; 252 × 75 × 35 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/marquise-21-25-ph1.webp",
+      "/club-previews/marquise-21-25-ph2.webp",
+      "/photos/mk-marquise-25.webp",
+      "/photos/mk-marquise-21.webp",
+      "/club-previews/marquise-21-25-p1.webp",
+      "/club-previews/marquise-21-25-p2.webp",
+      "/club-previews/marquise-21-25-1.webp",
+      "/club-previews/marquise-21-25-2.webp"
+    ],
+    "sort": 140
+  },
+  {
+    "folder": "Марсель-21-25",
+    "category": "stands",
+    "slug": "marseille-21-25",
+    "title": "Марсель-21 и Марсель-25",
+    "titleEn": "Marseille-21 & Marseille-25",
+    "description": "Подиум для модульных стоек: ставится на ножки Париж, Флоренция или Вавилон и сочетается с другими подиумами категории. В комплекте два размера: 21 и 25.\n\nВес и время печати:\nМарсель-21 — 47 г, 1 ч\nМарсель-25 — 56 г, 1 ч\nГабариты готовых изделий: 210 × 80 × 5 мм; 252 × 80 × 5 мм\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A podium for modular stands: fits the Paris, Florence or Babylon legs and combines with the other podiums in this category. Includes two sizes: 21 and 25.\n\nWeight and print time:\nMarseille-21 — 47 g, 1 h\nMarseille-25 — 56 g, 1 h\nFinished sizes: 210 × 80 × 5 mm; 252 × 80 × 5 mm\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "wrench"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/marseille-21-25-ph1.webp",
+      "/club-previews/marseille-21-25-ph2.webp",
+      "/club-previews/marseille-21-25-p1.webp",
+      "/club-previews/marseille-21-25-p2.webp",
+      "/club-previews/marseille-21-25-1.webp",
+      "/club-previews/marseille-21-25-2.webp"
+    ],
+    "sort": 150
+  },
+  {
+    "folder": "Ножки Вавилон",
+    "category": "stands",
+    "slug": "legs-babylon",
+    "title": "Ножки Вавилон",
+    "titleEn": "Babylon legs",
+    "description": "Трёхуровневая база модульной стойки. Подиумы — отдельные модели этой категории.\n\nВес: 114 г · Время печати: 2 ч\nРазмеры: глубина 210 мм, уровни на высоте 75 / 145 / 215 мм; в комплекте 2 ножки\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A three-level base for a modular stand. Podiums are separate models in this category.\n\nWeight: 114 g · Print time: 2 h\nDimensions: depth 210 mm, levels at 75 / 145 / 215 mm; 2 legs included\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/legs-babylon-ph1.webp",
+      "/club-previews/legs-babylon-p1.webp",
+      "/club-previews/legs-babylon-1.webp",
+      "/club-previews/legs-babylon-2.webp"
+    ],
+    "sort": 160
+  },
+  {
+    "folder": "Ножки Париж",
+    "category": "stands",
+    "slug": "legs-paris",
+    "title": "Ножки Париж",
+    "titleEn": "Paris legs",
+    "description": "Трёхуровневая база модульной стойки с табличкой под логотип. Подиумы — отдельные модели этой категории.\n\nВес: 122 г · Время печати: 3 ч\nРазмеры: глубина 210 мм, уровни на высоте 55 / 110 / 165 мм; в комплекте 2 ножки и 2 таблички-логотипа\nНужен клей: табличка-логотип\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A three-level base for a modular stand with a logo plate. Podiums are separate models in this category.\n\nWeight: 122 g · Print time: 3 h\nDimensions: depth 210 mm, levels at 55 / 110 / 165 mm; 2 legs and 2 logo plates included\nGlue needed: logo plate\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [
+      "glue"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/legs-paris-ph1.webp",
+      "/club-previews/legs-paris-p1.webp",
+      "/club-previews/legs-paris-1.webp",
+      "/club-previews/legs-paris-2.webp"
+    ],
+    "sort": 170
+  },
+  {
+    "folder": "Ножки Флоренция",
+    "category": "stands",
+    "slug": "legs-florence",
+    "title": "Ножки Флоренция",
+    "titleEn": "Florence legs",
+    "description": "Двухуровневая база модульной стойки. Подиумы — отдельные модели этой категории.\n\nВес: 91 г · Время печати: 5 ч\nРазмеры: глубина 140 мм, уровни на высоте 75 / 145 мм; в комплекте 2 ножки\nБез клея\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A two-level base for a modular stand. Podiums are separate models in this category.\n\nWeight: 91 g · Print time: 5 h\nDimensions: depth 140 mm, levels at 75 / 145 mm; 2 legs included\nNo glue\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "badges": [],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/legs-florence-ph1.webp",
+      "/club-previews/legs-florence-p1.webp",
+      "/club-previews/legs-florence-1.webp",
+      "/club-previews/legs-florence-2.webp"
+    ],
+    "sort": 180
+  },
+  {
+    "folder": "Корона-крючки",
+    "category": "stands",
+    "slug": "crown-hooks",
+    "title": "Корона с крючками",
+    "titleEn": "Crown with hooks",
+    "description": "Корона для модульной стойки: маркиза с крючками, стойки и переходники. Ставится поверх ножек.\n\nВес: 220 г · Время печати: 6 ч\nРазмеры: высота от подиума до крючков 195 мм\nНужен клей: соединение переходника со штифтами и элементов навеса\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: древовидные\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
+    "descriptionEn": "A crown for a modular stand: a marquise with hooks, posts and adapters. Sits on top of the legs.\n\nWeight: 220 g · Print time: 6 h\nDimensions: 195 mm from the podium to the hooks\nGlue needed: adapter-to-pin joints and canopy parts\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: tree\n• Fuzzy Skin: set in Bambu Studio (3mf)",
+    "badges": [
+      "wrench",
+      "glue"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/crown-hooks-ph1.webp",
+      "/club-previews/crown-hooks-ph2.webp",
+      "/club-previews/crown-hooks-ph3.webp",
+      "/club-previews/crown-hooks-ph4.webp",
+      "/club-previews/crown-hooks-1.webp",
+      "/club-previews/crown-hooks-2.webp",
+      "/club-previews/crown-hooks-3.webp"
+    ],
+    "sort": 190
+  },
+  {
+    "folder": "Корона-лого",
+    "category": "stands",
+    "slug": "crown-logo",
+    "title": "Корона с логотипом",
+    "titleEn": "Crown with logo",
+    "description": "Корона для модульной стойки с табличкой под логотип: маркиза, стойки и переходники. Ставится поверх ножек.\n\nВес: 248 г · Время печати: 6,5 ч\nНужен клей: соединение переходника со штифтами и элементов навеса\nДополнительно понадобятся: цепочки или верёвочки, чтобы закрепить табличку-логотип\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: древовидные\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
+    "descriptionEn": "A crown for a modular stand with a logo plate: a marquise, posts and adapters. Sits on top of the legs.\n\nWeight: 248 g · Print time: 6.5 h\nGlue needed: adapter-to-pin joints and canopy parts\nYou will also need: small chains or cords to hang the logo plate\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: tree\n• Fuzzy Skin: set in Bambu Studio (3mf)",
+    "badges": [
+      "wrench",
+      "glue"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/crown-logo-ph2.webp",
+      "/club-previews/crown-logo-ph3.webp",
+      "/club-previews/crown-logo-ph4.webp",
+      "/club-previews/crown-logo-ph5.webp",
+      "/club-previews/crown-logo-ph1.webp",
+      "/club-previews/crown-logo-1.webp",
+      "/club-previews/crown-logo-2.webp",
+      "/club-previews/crown-logo-3.webp"
+    ],
+    "sort": 200
+  },
+  {
+    "folder": "ЛЕОН (EXCLUSIVE)",
+    "category": "stands",
+    "slug": "leon",
+    "title": "Леон",
+    "titleEn": "Leon",
+    "description": "Отдельная модель вне конструктора: два подиума-полки на ножках с табличкой под логотип.\n\nВес: 561 г · Время печати: 15 ч\nГабариты готового изделия: 290 × 260 × 205 мм\nНужен клей: табличка-логотип\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A standalone model outside the constructor: two shelf podiums on legs with a logo plate.\n\nWeight: 561 g · Print time: 15 h\nFinished size: 290 × 260 × 205 mm\nGlue needed: logo plate\nMinimum build area: 300 × 300 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 10%, gyroid\n• Supports: none",
+    "badges": [
+      "glue"
+    ],
+    "exclusive": true,
+    "free": false,
+    "images": [
+      "/photos/mk-leon-2.webp",
+      "/photos/mk-leon-3.webp",
+      "/club-previews/leon-p1.webp",
+      "/club-previews/leon-1.webp",
+      "/club-previews/leon-2.webp",
+      "/club-previews/leon-3.webp"
+    ],
+    "sort": 210
+  },
+  {
+    "folder": "CACHETTE - Baguette",
+    "category": "organizers",
+    "slug": "cachette-baguette",
+    "title": "Cachette Baguette",
+    "titleEn": "Cachette Baguette",
+    "description": "«Багет». Шкатулка с крышкой из коллекции Cachette — для украшений, мелочей и маленьких подарков. Печатается по деталям, их можно раскрасить в разные цвета.\n\nВес: 63 г · Время печати: 2,5 ч\nГабариты: 6 × 6 × 7 см + крышка 2–3 см\nНужен клей · Без AMS\nРекомендуем принтер CoreXY\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "“Baguette”. A lidded box from the Cachette collection — for jewellery, small things and little gifts. Printed in parts that can be coloured differently.\n\nWeight: 63 g · Print time: 2.5 h\nDimensions: 6 × 6 × 7 cm + lid 2–3 cm\nGlue needed · No AMS\nCoreXY printer recommended\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [
+      "glue",
+      "noams",
+      "xycore"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/cachette-baguette-pastel.webp",
+      "/photos/cachette-baguette-vintage.webp",
+      "/club-previews/cachette-baguette-1.webp"
+    ],
+    "sort": 0
+  },
+  {
+    "folder": "CACHETTE - Cafe",
+    "category": "organizers",
+    "slug": "cachette-cafe",
+    "title": "Cachette Cafe",
+    "titleEn": "Cachette Cafe",
+    "description": "«Кафе». Шкатулка с крышкой из коллекции Cachette — для украшений, мелочей и маленьких подарков. Печатается по деталям, их можно раскрасить в разные цвета.\n\nВес: 60 г · Время печати: 2,5 ч\nГабариты: 6 × 6 × 7 см + крышка 2–3 см\nНужен клей · AMS\nРекомендуем принтер CoreXY\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "“Cafe”. A lidded box from the Cachette collection — for jewellery, small things and little gifts. Printed in parts that can be coloured differently.\n\nWeight: 60 g · Print time: 2.5 h\nDimensions: 6 × 6 × 7 cm + lid 2–3 cm\nGlue needed · AMS\nCoreXY printer recommended\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [
+      "glue",
+      "ams",
+      "xycore"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/cachette-cafe-pastel.webp",
+      "/photos/cachette-cafe-vintage.webp",
+      "/club-previews/cachette-cafe-1.webp"
+    ],
+    "sort": 10
+  },
+  {
+    "folder": "CACHETTE - Circus",
+    "category": "organizers",
+    "slug": "cachette-circus",
+    "title": "Cachette Circus",
+    "titleEn": "Cachette Circus",
+    "description": "«Цирк». Шкатулка с крышкой из коллекции Cachette — для украшений, мелочей и маленьких подарков. Печатается по деталям, их можно раскрасить в разные цвета.\n\nВес: 71 г · Время печати: 2,5 ч\nГабариты: 6 × 6 × 7 см + крышка 2–3 см\nНужен клей · AMS\nРекомендуем принтер CoreXY\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "“Circus”. A lidded box from the Cachette collection — for jewellery, small things and little gifts. Printed in parts that can be coloured differently.\n\nWeight: 71 g · Print time: 2.5 h\nDimensions: 6 × 6 × 7 cm + lid 2–3 cm\nGlue needed · AMS\nCoreXY printer recommended\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [
+      "glue",
+      "ams",
+      "xycore"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/cachette-circus-pastel.webp",
+      "/photos/cachette-circus-vintage.webp",
+      "/photos/cachette-circus-all.webp",
+      "/club-previews/cachette-circus-1.webp"
+    ],
+    "sort": 20
+  },
+  {
+    "folder": "CACHETTE - Column",
+    "category": "organizers",
+    "slug": "cachette-column",
+    "title": "Cachette Column",
+    "titleEn": "Cachette Column",
+    "description": "«Колонны». Шкатулка с крышкой из коллекции Cachette — для украшений, мелочей и маленьких подарков. Печатается по деталям, их можно раскрасить в разные цвета.\n\nВес: 66 г · Время печати: 4 ч\nГабариты: 6 × 6 × 7 см + крышка 2–3 см\nНужен клей · AMS\nРекомендуем принтер CoreXY\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "“Column”. A lidded box from the Cachette collection — for jewellery, small things and little gifts. Printed in parts that can be coloured differently.\n\nWeight: 66 g · Print time: 4 h\nDimensions: 6 × 6 × 7 cm + lid 2–3 cm\nGlue needed · AMS\nCoreXY printer recommended\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [
+      "glue",
+      "ams",
+      "xycore"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/cachette-columns-pastel.webp",
+      "/photos/cachette-columns-vintage.webp",
+      "/photos/cachette-cherry-stand.webp",
+      "/club-previews/cachette-column-1.webp"
+    ],
+    "sort": 30
+  },
+  {
+    "folder": "Waffle Jewellery Tray",
+    "category": "organizers",
+    "slug": "waffle-jewellery-tray",
+    "title": "Waffle Jewellery Tray",
+    "titleEn": "Waffle Jewellery Tray",
+    "description": "Монетница-вафля для колец, серёжек и мелочей: половина с маленькими ячейками, половина с одной большой.\n\nВес: 70 г · Время печати: 2 ч\nГабариты: Ø 15 см\nБез клея\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "A waffle tray for rings, earrings and small things: one half with small cells, the other with one big one.\n\nWeight: 70 g · Print time: 2 h\nDimensions: Ø 15 cm\nNo glue\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/cover-waffle-tray.webp",
+      "/club-previews/waffle-jewellery-tray-1.webp"
+    ],
+    "sort": 40
+  },
+  {
+    "folder": "Waffle Round",
+    "category": "organizers",
+    "slug": "waffle-round",
+    "title": "Waffle Round",
+    "titleEn": "Waffle Round",
+    "description": "Круглый органайзер-вафля для кистей, ручек и мелочей.\n\nВес: 54 г · Время печати: 2 ч\nГабариты: Ø 8,5 см (внутри Ø 6 см), высота 8 см\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "A round waffle organizer for brushes, pens and small things.\n\nWeight: 54 g · Print time: 2 h\nDimensions: Ø 8.5 cm (inside Ø 6 cm), height 8 cm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/waffle-round-butter.webp",
+      "/photos/waffle-round-pistachio.webp",
+      "/club-previews/waffle-round-1.webp"
+    ],
+    "sort": 50
+  },
+  {
+    "folder": "Waffle Square",
+    "category": "organizers",
+    "slug": "waffle-square",
+    "title": "Waffle Square",
+    "titleEn": "Waffle Square",
+    "description": "Квадратный органайзер-вафля для рабочего стола и туалетного столика.\n\nВес: 103 г · Время печати: 3 ч\nГабариты: 8,5 × 8,5 см (внутри 6 × 6 см), высота 10 см\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "A square waffle organizer for a desk or dressing table.\n\nWeight: 103 g · Print time: 3 h\nDimensions: 8.5 × 8.5 cm (inside 6 × 6 cm), height 10 cm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/waffle-square-butter.webp",
+      "/photos/waffle-square-pistachio.webp",
+      "/club-previews/waffle-square-1.webp"
+    ],
+    "sort": 60
+  },
+  {
+    "folder": "Waffle Tall",
+    "category": "organizers",
+    "slug": "waffle-tall",
+    "title": "Waffle Tall",
+    "titleEn": "Waffle Tall",
+    "description": "Высокий органайзер-вафля для кистей и ручек.\n\nВес: 67 г · Время печати: 2,5 ч\nГабариты: Ø 8,5 см (внутри Ø 6 см), высота 10 см\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства принтеров, включая мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8–10%, гироид (Gyroid)",
+    "descriptionEn": "A tall waffle organizer for brushes and pens.\n\nWeight: 67 g · Print time: 2.5 h\nDimensions: Ø 8.5 cm (inside Ø 6 cm), height 10 cm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most printers, including mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8–10%, gyroid",
+    "badges": [
+      "noams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/photos/waffle-tall-butter.webp",
+      "/photos/waffle-tall-pistachio.webp",
+      "/club-previews/waffle-tall-1.webp"
+    ],
+    "sort": 70
+  },
+  {
+    "folder": "Колесо Фортуны Карнавал (EXCLUSIVE)",
+    "category": "artdecor",
+    "slug": "wheel-carnival",
+    "title": "Колесо Фортуны «Карнавал»",
+    "titleEn": "Wheel of Fortune “Carnival”",
+    "description": "Колесо фортуны «Карнавал» — арт-объект для витрины, праздника или мероприятия: настоящее вращающееся колесо на подшипнике со стрелкой и цветными секциями. Эксклюзив категории «Арт-декор».\n\nВес: 189 г · Время печати: 5,5 ч\nНужен клей: склеиваются все элементы · AMS\nДополнительно понадобится: подшипник 625Z (автомобильный) — внутренний диаметр 5 мм, внешний 16 мм, ширина 5 мм\nПеред сборкой проверьте соединения: секции идут в трёх вариантах посадки (part 7.1–7.3)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3–4 (по желанию)\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: древовидные\n\nСборка:\n1. Секции (part 7.1, 7.2 или 7.3 — выберите после теста соединения: зависит от типа и усадки пластика и точности принтера) вставьте в пазы колеса (part 1) вокруг бортика, при необходимости склейте.\n2. Разделители (part 8) вставьте в отверстия с задней части, посадочную площадку приклейте к колесу (part 1).\n3. Шарики (part 9) наденьте на разделители (part 8). Если резьба держит плохо — склейте.\n4. Подшипник 625Z наденьте на штифт центрального диска (part 4), аккуратно склеив внутреннюю часть подшипника со штифтом.\n5. Штифт (part 4) с подшипником вставьте в отверстие колеса (part 1) со стороны бортика, оставив зазор ~1 мм между бортиком и поверхностью штифта.\n6. Ножку (part 3) вставьте в подставку (part 2).\n7. Проклейте обратную сторону штифта (part 4) и вставьте колесо со штифтом в центральный паз ножки (part 3) до упора. Подшипник должен быть плотно прижат ножкой и центральным диском.\n8. Стрелочку (part 6) наденьте на штифт (part 5), проклеив место соединения, и прижмите до упора.\n9. Штифт (part 5) со стрелочкой установите на верхний штифт ножки (part 3), проклеив соединение. ВАЖНО: стрелка — под углом 35–45° вправо относительно всей конструкции, чтобы колесо крутилось корректно. Перед склейкой проверьте угол без клея: придерживая штифт рукой, вращайте колесо по часовой стрелке.",
+    "descriptionEn": "Wheel of Fortune “Carnival” — an art piece for a shop window, party or event: a real spinning wheel on a bearing with a pointer and colourful sections. The exclusive of the Art decor category.\n\nWeight: 189 g · Print time: 5.5 h\nGlue needed: all parts are glued · AMS\nYou will also need: a 625Z bearing (automotive) — inner diameter 5 mm, outer 16 mm, width 5 mm\nCheck the joints before assembly: the sections come in three fit variants (part 7.1–7.3)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3–4 (optional)\n• Infill: 10%, gyroid\n• Supports: tree\n\nAssembly:\n1. Insert the sections (part 7.1, 7.2 or 7.3 — choose after a fit test: it depends on the filament type and shrinkage and on your printer’s accuracy) into the slots of the wheel (part 1) around the rim; glue if needed.\n2. Insert the dividers (part 8) into the holes from the back and glue their seats to the wheel (part 1).\n3. Put the balls (part 9) on the dividers (part 8). If the thread holds poorly, glue them.\n4. Put the 625Z bearing on the pin of the central disc (part 4), carefully gluing the inner ring of the bearing to the pin.\n5. Insert the pin (part 4) with the bearing into the hole of the wheel (part 1) from the rim side, leaving a ~1 mm gap between the rim and the pin surface.\n6. Insert the leg (part 3) into the base (part 2).\n7. Glue the back of the pin (part 4) and push the wheel with the pin into the central slot of the leg (part 3) all the way. The bearing must be pressed tightly between the leg and the central disc.\n8. Put the pointer (part 6) on the pin (part 5), gluing the joint, and press it all the way.\n9. Mount the pin (part 5) with the pointer on the top pin of the leg (part 3), gluing the joint. IMPORTANT: the pointer must be at 35–45° to the right relative to the whole structure so the wheel spins correctly. Before gluing, check the angle without glue: hold the pin and spin the wheel clockwise.",
+    "badges": [
+      "glue",
+      "ams",
+      "wrench"
+    ],
+    "exclusive": true,
+    "free": false,
+    "images": [
+      "/club-previews/wheel-carnival-1.webp",
+      "/club-previews/wheel-carnival-2.webp",
+      "/club-previews/wheel-carnival-3.webp"
+    ],
+    "sort": 0
+  },
+  {
+    "folder": "Атриум",
+    "category": "collections",
+    "slug": "odyssey-atrium",
+    "title": "Атриум",
+    "titleEn": "Atrium",
+    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес: 49 г · Время печати: 2 ч\nБез клея\nРекомендуем принтер CoreXY\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные, выставлены вручную — уже в 3mf",
+    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight: 49 g · Print time: 2 h\nNo glue\nCoreXY printer recommended\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree, placed manually — already in the 3mf",
+    "badges": [
+      "xycore"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/odyssey-atrium-1.webp"
+    ],
+    "sort": 0
+  },
+  {
+    "folder": "Персеполь",
+    "category": "collections",
+    "slug": "odyssey-persepolis",
+    "title": "Персеполь",
+    "titleEn": "Persepolis",
+    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес: 725 г · Время печати: 21,5 ч\nГабариты: 33,5 × 14,5 × 42 см\nНужен клей · AMS\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight: 725 g · Print time: 21.5 h\nDimensions: 33.5 × 14.5 × 42 cm\nGlue needed · AMS\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree",
+    "badges": [
+      "glue",
+      "ams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/odyssey-persepolis-1.webp",
+      "/club-previews/odyssey-persepolis-2.webp"
+    ],
+    "sort": 10
+  },
+  {
+    "folder": "Помпеи",
+    "category": "collections",
+    "slug": "odyssey-pompeii",
+    "title": "Помпеи",
+    "titleEn": "Pompeii",
+    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес и время печати:\nПомпеи-10 — 80 г, 2,5 ч\nПомпеи-14 — 173 г, 4,5 ч\nГабариты: Ø 10 см, высота 6 см; Ø 14 см, высота 10 см\nБез клея\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight and print time:\nPompeii-10 — 80 g, 2.5 h\nPompeii-14 — 173 g, 4.5 h\nDimensions: Ø 10 cm, height 6 cm; Ø 14 cm, height 10 cm\nNo glue\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree",
+    "badges": [],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/odyssey-pompeii-1.webp",
+      "/club-previews/odyssey-pompeii-2.webp",
+      "/club-previews/odyssey-pompeii-3.webp"
+    ],
+    "sort": 20
+  },
+  {
+    "folder": "Эллада",
+    "category": "collections",
+    "slug": "odyssey-ellada",
+    "title": "Эллада",
+    "titleEn": "Hellas",
+    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес: 865 г · Время печати: 25 ч\nГабариты: 37,5 × 13,5 × 39 см\nНужен клей · AMS\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight: 865 g · Print time: 25 h\nDimensions: 37.5 × 13.5 × 39 cm\nGlue needed · AMS\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree",
+    "badges": [
+      "glue",
+      "ams"
+    ],
+    "exclusive": false,
+    "free": false,
+    "images": [
+      "/club-previews/odyssey-ellada-1.webp",
+      "/club-previews/odyssey-ellada-2.webp"
+    ],
+    "sort": 30
+  }
 ]

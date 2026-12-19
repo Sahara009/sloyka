@@ -9,7 +9,7 @@ export type Tariff = {
   price: { rub?: string; usd?: string };
   extra?: { rub?: string; usd?: string; max: number };
   points: Record<Lang, string[]>;
-  /** личная — можно купить; коммерческая — в январе; эксклюзивная — заявка */
+  /** личная — можно купить; коммерческая — в январе; VIP — заявка (юрист 19.12: «VIP» вместо «Эксклюзивная», в оферте так же) */
   status: "open" | "january" | "apply";
 };
 
@@ -55,7 +55,7 @@ export const TARIFFS: Tariff[] = [
         "Эксклюзивные коллекции — к покупке через 1 месяц после дропа",
         "Бонус за всю базу: одна эксклюзивная коллекция бесплатно",
         "Онлайн-конструктор логотипов на весь срок подписки",
-        "Лицензия: печать и продажа физических изделий, пока активна подписка (перепродажа файлов STL/3MF запрещена)",
+        "Лицензия: печать и продажа физических изделий только за пределами России, пока активна подписка (перепродажа файлов STL/3MF запрещена)",
         "Пакет на 12 месяцев — $440",
       ],
       en: [
@@ -65,16 +65,16 @@ export const TARIFFS: Tariff[] = [
         "Exclusive collections — available to buy 1 month after the drop",
         "Collect the whole base: one exclusive collection free",
         "Online logo constructor for the whole subscription",
-        "License: print and sell physical products while the subscription is active (reselling STL/3MF files is prohibited)",
+        "License: print and sell physical products outside Russia only, while the subscription is active (reselling STL/3MF files is prohibited)",
         "12-month package — $440",
       ],
     },
   },
   {
     id: "exclusive",
-    name: { ru: "Эксклюзивная", en: "Exclusive" },
+    name: { ru: "VIP", en: "VIP" },
     for: { ru: "Максимальный доступ ко всему каталогу, инструментам и ранним релизам.", en: "Full access to the whole catalogue, tools and early releases." },
-    price: { rub: "20 000 ₽ + 3 000 ₽/мес", usd: "$250 + от $33/мес" },
+    price: { rub: "20 000 ₽ + 3 000 ₽/мес", usd: "$250 + from $33/mo" },
     status: "apply",
     points: {
       ru: [
@@ -83,7 +83,7 @@ export const TARIFFS: Tariff[] = [
         "Эксклюзивные коллекции — бесплатно через 2 недели после дропа",
         "Конструкторы логотипов и паттернов на весь срок подписки",
         "От 6 месяцев + единовременный паушальный взнос",
-        "Лицензия: расширенное коммерческое право на печать и продажу изделий, пока активна подписка",
+        "Лицензия: печать и продажа изделий в согласованных странах, пока активна подписка (по заявке)",
         "Можно использовать наши фото и Reels для своих соцсетей и витрин",
         "Статус официального партнёра: отметим вас как лицензированного продавца в наших соцсетях",
       ],
@@ -93,7 +93,7 @@ export const TARIFFS: Tariff[] = [
         "Exclusive collections free 2 weeks after the drop",
         "Logo and pattern constructors for the whole subscription",
         "From 6 months + one-time entry fee: 6 months — $210 ($35/mo), 12 months — $400 ($33.3/mo), entry fee $250",
-        "License: extended commercial right to print and sell products while the subscription is active",
+        "License: print and sell products in the agreed countries while the subscription is active (by application)",
         "You may use our photos and Reels for your own social media and storefronts",
         "Official partner status: we feature you as a licensed seller on our social media",
       ],

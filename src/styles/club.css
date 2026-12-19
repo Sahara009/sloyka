@@ -114,10 +114,11 @@ h1 .club-tag { position: static; display: inline-block; vertical-align: middle; 
 .club-tariff.is-open { border-color: var(--c-accent); }
 .club-tariff h3 { margin: 0; font-size: 24px; }
 .club-tariff__for { color: var(--c-muted); margin: 0; }
-.club-tariff__price { font-size: 30px; font-weight: 800; margin: 6px 0 0; }
+.club-tariff__price { font-size: 30px; font-weight: 800; line-height: 1.15; margin: 6px 0 0; }
+.club-tariff__price.is-long { font-size: 24px; }
 .club-tariff__price small { font-size: 14px; font-weight: 400; color: var(--c-muted); }
 .club-tariff__extra { font-size: 14px; color: var(--c-accent); margin: 0; }
-.club-tariff ul { margin: 6px 0 12px; padding-left: 18px; display: grid; gap: 8px; line-height: 1.45; font-size: 15px; flex: 1; }
+.club-tariff ul { margin: 6px 0 12px; padding-left: 18px; display: grid; gap: 8px; line-height: 1.45; font-size: 15px; flex: 1; align-content: start; }
 @media (max-width: 960px) { .club-tariffs { grid-template-columns: 1fr; } }
 
 /* кабинет, формы */
@@ -132,10 +133,10 @@ h1 .club-tag { position: static; display: inline-block; vertical-align: middle; 
 @media (max-width: 720px) { .club-panels { grid-template-columns: 1fr; } }
 .club-auth { max-width: 520px; }
 .club-form { display: grid; gap: 14px; margin: 20px 0; }
-.club-form label { display: grid; gap: 6px; font-size: 14px; color: var(--c-muted); }
-.club-form input:not([type="checkbox"]),
+.club-form label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-size: 14px; color: var(--c-muted); }
+.club-form input:not([type="checkbox"]):not([type="radio"]),
 .club-form select,
-.club-form textarea { font: inherit; font-size: 16px; color: var(--c-text); background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 14px; padding: 12px 14px; }
+.club-form textarea { box-sizing: border-box; width: 100%; min-width: 0; font: inherit; font-size: 16px; color: var(--c-text); background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 14px; padding: 12px 14px; }
 .club-form .club-check { display: flex; gap: 10px; align-items: flex-start; color: var(--c-text); }
 .club-form .club-check input { margin-top: 3px; accent-color: var(--c-accent); }
 .club-doc ul { line-height: 1.6; }
@@ -169,4 +170,27 @@ h1 .club-tag { position: static; display: inline-block; vertical-align: middle; 
 @media (max-width: 640px) {
   .club-excard { grid-template-columns: 1fr; }
   .club-excard__count { font-size: 32px; }
+}
+
+/* вход по коду, выбор языка, ловушка для ботов (18.12) */
+.club-code { font-size: 28px !important; letter-spacing: 0.3em; text-indent: 0.3em; text-align: center; font-weight: 700; }
+.club-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.club-region { border: 1px solid var(--c-line); border-radius: 16px; padding: 12px 16px 14px; margin: 0; display: grid; gap: 8px; }
+.club-region legend { padding: 0 6px; font-size: 14px; opacity: 0.85; }
+.club-radio { display: flex !important; flex-direction: row !important; align-items: center; gap: 10px; cursor: pointer; }
+.club-radio input { width: auto !important; accent-color: var(--c-accent); }
+.club-form .club-radio { color: var(--c-text); font-size: 15px; }
+
+/* согласие на автоплатежи у кнопки подписки (оферта п. 7.1–7.2) */
+.club-consent { display: grid; gap: 0.55rem; }
+.club-consent .club-btn { width: 100%; }
+.club-consent p { margin: 0; }
+.club-consent__text {
+  max-height: 7.5em;
+  overflow: auto;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--c-muted);
+  line-height: 1.45;
 }

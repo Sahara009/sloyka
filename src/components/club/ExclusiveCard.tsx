@@ -20,7 +20,7 @@ export function ExclusiveCard({
   left: M[];
 }) {
   const name = (x: M) => (lang === "en" && x.titleEn) || x.title;
-  const open = done >= total && total > 0;
+  const open = done >= total;
   const shown = left.slice(0, 8);
   return (
     <Link href={`/club/models/${m.slug}`} className={`club-excard${open || got ? "" : " is-locked"}`}>
@@ -31,9 +31,11 @@ export function ExclusiveCard({
       <span className="club-excard__body">
         <span className="club-tag is-ex">{t(lang, "exclusive")}</span>
         <span className="club-excard__title">{name(m)}</span>
-        <span className="club-excard__count">
-          {done}/{total}
-        </span>
+        {total > 0 && (
+          <span className="club-excard__count">
+            {done}/{total}
+          </span>
+        )}
         <span className="club-muted small">{t(lang, "exclusiveCost")}</span>
         {got ? (
           <span className="club-card__state is-got">✓ {t(lang, "received")}</span>

@@ -7,6 +7,8 @@
 // Повторный запуск обновляет модели: тексты и фото — из json, файлы заменяются новыми. Скачивания клиентов не трогаются.
 // Модели, которых нет в json, создаются скрытыми — их видно в админке, там можно дописать и включить.
 // Ключ --dry — только показать, что будет сделано.
+// Ключ --texts (без архива) — обновить только тексты, значки и фото уже загруженных моделей из json; файлы не трогаются:
+//   node --env-file=.env.local scripts/club-import.mjs --texts
 import { PrismaClient } from "@prisma/client";
 import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync, statSync } from "node:fs";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
@@ -18,6 +20,28 @@ import { inflateRawSync } from "node:zlib";
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
 const src = args.find((a) => !a.startsWith("--"));
+
+if (args.includes("--texts")) {
+  const { PrismaClient: PC } = await import("@prisma/client");
+  const here0 = path.dirname(fileURLToPath(import.meta.url));
+  const list = JSON.parse(readFileSync(path.join(here0, "club-models.json"), "utf8"));
+  const db0 = new PC();
+  let n = 0;
+  const skipped = [];
+  try {
+    for (const m of list) {
+      const existing = await db0.clubModel.findUnique({ where: { slug: m.slug } });
+      if (!existing) { skipped.push(m.title); continue; }
+      if (!dry) await db0.clubModel.update({ where: { slug: m.slug }, data: {
+        title: m.title, titleEn: m.titleEn ?? null, description: m.description ?? null, descriptionEn: m.descriptionEn ?? null,
+        exclusive: !!m.exclusive, free: !!m.free, badges: m.badges ?? [], images: m.images ?? [], sort: m.sort ?? 0 } });
+      n++;
+    }
+  } finally { await db0.$disconnect(); }
+  if (skipped.length) console.log(`Ещё не загружены (пропущены): ${skipped.join(", ")}`);
+  console.log(`${dry ? "Будут обновлены" : "Готово: обновлены"} тексты ${n} моделей. Файлы не тронуты.`);
+  process.exit(0);
+}
 if (!src || !existsSync(src)) {
   console.log("Укажите архив или папку с моделями: node --env-file=.env.local scripts/club-import.mjs /root/stl.zip");
   process.exit(1);
@@ -26,7 +50,10 @@ if (!src || !existsSync(src)) {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const manifest = JSON.parse(readFileSync(path.join(here, "club-models.json"), "utf8"));
 const uploadDir = process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
-const CATS = { "подиумы": "podiums", "столики для тортов": "cakes", "столики": "cakes", "модульные столики": "modular", "модульные стойки": "stands", "арт-декор": "artdecor", "арт декор": "artdecor", "органайзеры": "organizers", "коллекции": "collections" };
+const CATS = { "подиумы": "podiums", "столики для тортов": "cakes", "столики": "cakes", "модульные столики": "modular", "модульные стойки": "stands", "арт-декор": "artdecor", "арт декор": "artdecor", "органайзеры": "organizers", "коллекции": "collections", "одиссея": "collections",
+  // один архив на две категории (Сергей, 19.12): шкатулки Cachette и Waffle — органайзеры, остальное — арт-декор
+  "арт-декор и органайзеры": "artdecor+organizers" };
+const splitCat = (cat, folder) => (cat === "artdecor+organizers" ? (/cachette|waffle/i.test(folder) ? "organizers" : "artdecor") : cat);
 const norm = (s) => s.normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ");
 const catOf = (name) => CATS[norm(name).replace(/^категория\s*-\s*/, "").replace(/\.zip$/, "")];
 
@@ -100,7 +127,7 @@ function addPath(p, load, catHint) {
     return;
   }
   if (!cat || rest.length < 2) return;
-  addFile(cat, rest[0], rest[rest.length - 1], load);
+  addFile(splitCat(cat, rest[0]), rest[0], rest[rest.length - 1], load);
 }
 function scanZip(read, size, catHint) {
   for (const e of centralDir(read, size)) {

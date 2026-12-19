@@ -5,7 +5,7 @@ import { COUNTRIES, t } from "@/lib/club/i18n";
 import { applyExclusive } from "@/app/club/actions";
 import { Flash } from "@/components/club/Flash";
 
-export const metadata: Metadata = { title: "Заявка на Эксклюзивную подписку" };
+export const metadata: Metadata = { title: "Заявка на VIP-подписку" };
 
 export default async function Apply({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
@@ -35,6 +35,18 @@ export default async function Apply({ searchParams }: { searchParams: Promise<Re
                 </option>
               ))}
             </select>
+          </label>
+          <label>
+            {t(lang, "applyCity")}
+            <input name="city" maxLength={120} />
+          </label>
+          <label>
+            {t(lang, "applyEquipment")}
+            <textarea name="equipment" rows={3} maxLength={1000} placeholder={t(lang, "applyEquipmentHint")} />
+          </label>
+          <label>
+            {t(lang, "applyExperience")}
+            <textarea name="experience" rows={3} maxLength={1000} placeholder={t(lang, "applyExperienceHint")} />
           </label>
           <label>
             {t(lang, "applyShops")}

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checklistKeyboard, checklistText, parseChecklist, tgCall } from "@/lib/integrations/telegram-checklist";
+import { checklistKeyboard, tgCall, toggleChecklist } from "@/lib/integrations/telegram-checklist";
 
 /**
  * Нажатия кнопок чек-листа заказа в Telegram. Telegram присылает секрет в заголовке —
@@ -25,20 +25,20 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const { number, lines, done, meta } = parseChecklist(cb.message.text);
   const i = Number(cb.data.slice(3));
-  if (!lines.length || !(i >= 0 && i < lines.length)) {
+  const res = toggleChecklist(cb.message.text, i);
+  if (!res) {
     await tgCall("answerCallbackQuery", { callback_query_id: cb.id });
     return NextResponse.json({ ok: true });
   }
-  done[i] = !done[i];
+  const { done } = res;
   // ссылку «Открыть в админке» сохраняем как была
   const url = cb.message.reply_markup?.inline_keyboard.flat().find((b) => b.url)?.url;
   const orderId = url?.split("/admin/orders/")[1];
   await tgCall("editMessageText", {
     chat_id: cb.message.chat.id,
     message_id: cb.message.message_id,
-    text: checklistText(number, lines, done, meta),
+    text: res.text,
     reply_markup: checklistKeyboard(done, orderId),
   });
   await tgCall("answerCallbackQuery", { callback_query_id: cb.id, text: done[i] ? `Готово: ${i + 1}` : `Снято: ${i + 1}` });

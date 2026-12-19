@@ -1,13 +1,14 @@
 import "server-only";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { db } from "@/lib/server/db";
 import { sha256, sign } from "@/lib/server/auth";
 import { uploadDir } from "@/lib/server/uploads";
 import { site } from "@/lib/format";
-import { decide, newLicenseNo, normEmail, periodKey, quota, type Decision } from "./rules";
+import { activeTier, decide, needsRenewalNotice, newLicenseNo, normEmail, periodKey, quota, type Decision } from "./rules";
+import { TARIFFS } from "./tariffs";
 import { packForMember, safeName } from "./files";
 import { sendMail, smtpConfig } from "./smtp";
 import { t, type Lang } from "./i18n";
@@ -59,8 +60,14 @@ export type Member = NonNullable<Awaited<ReturnType<typeof currentMember>>>;
  * Отправить ссылку для входа. Новый участник регистрируется сразу (страна и язык — из формы).
  * Возвращает "sent" | "unknown" (нет такого участника и не передана страна) | "often" (слишком часто)
  */
-export async function requestLogin(emailRaw: string, reg?: { country: string; lang: Lang; news: boolean }): Promise<"sent" | "unknown" | "often"> {
+export async function requestLogin(
+  emailRaw: string,
+  reg?: { country: string; lang: Lang; news: boolean },
+  ip?: string | null,
+): Promise<"sent" | "unknown" | "often"> {
   const email = normEmail(emailRaw);
+  // защита от ботов: не больше 10 писем в час с одного IP
+  if (ip && (await db().clubLogin.count({ where: { ip, createdAt: { gt: new Date(Date.now() - 3600e3) } } })) >= 10) return "often";
   let member = await db().clubMember.findUnique({ where: { email } });
   if (!member) {
     if (!reg) return "unknown";
@@ -76,17 +83,46 @@ export async function requestLogin(emailRaw: string, reg?: { country: string; la
   const recent = await db().clubLogin.count({ where: { email, createdAt: { gt: new Date(Date.now() - 10 * 60e3) } } });
   if (recent >= 3) return "often";
   const token = randomBytes(24).toString("base64url");
-  await db().clubLogin.create({ data: { email, tokenHash: sha256(token), expiresAt: new Date(Date.now() + LOGIN_MIN * 60e3) } });
-  const lang = (member!.lang === "en" ? "en" : "ru") as Lang;
+  const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+  await db().clubLogin.create({
+    data: { email, tokenHash: sha256(token), codeHash: sha256(`${email}:${code}`), ip: ip ?? null, expiresAt: new Date(Date.now() + LOGIN_MIN * 60e3) },
+  });
+  const lang = memberLang(member!);
   const link = `${site.url}/club/auth?t=${token}`;
   await sendMail({
     to: email,
-    subject: t(lang, "mailLoginSubject"),
-    text: `${t(lang, "mailLoginText")}\n\n${link}\n\n${t(lang, "mailLoginNote")}`,
-    html: mailHtml(lang, `<p>${t(lang, "mailLoginText")}</p><p><a href="${link}" style="display:inline-block;padding:12px 22px;background:#3b2a20;color:#fff;border-radius:999px;text-decoration:none">${t(lang, "mailLoginButton")}</a></p><p style="color:#888;font-size:13px">${t(lang, "mailLoginNote")}</p>`),
+    subject: `${code} — ${t(lang, "mailLoginSubject")}`,
+    text: `${t(lang, "mailLoginCode")}\n\n${code}\n\n${t(lang, "mailLoginText")}\n${link}\n\n${t(lang, "mailLoginNote")}`,
+    html: mailHtml(
+      lang,
+      `<p>${t(lang, "mailLoginCode")}</p>
+       <p style="font-size:34px;font-weight:800;letter-spacing:0.3em;margin:8px 0 18px;color:#3b2a20">${code}</p>
+       <p>${t(lang, "mailLoginText")}</p><p><a href="${link}" style="display:inline-block;padding:12px 22px;background:#3b2a20;color:#fff;border-radius:999px;text-decoration:none">${t(lang, "mailLoginButton")}</a></p><p style="color:#888;font-size:13px">${t(lang, "mailLoginNote")}</p>`,
+    ),
   });
   return "sent";
 }
+
+/** Вход по коду из письма: последний запрос этой почты, 5 попыток, 30 минут */
+export async function verifyCode(emailRaw: string, codeRaw: string): Promise<"ok" | "bad" | "locked" | "expired"> {
+  const email = normEmail(emailRaw);
+  const code = String(codeRaw ?? "").replace(/\D/g, "");
+  const row = await db().clubLogin.findFirst({ where: { email, usedAt: null }, orderBy: { createdAt: "desc" } });
+  if (!row || row.expiresAt < new Date() || !row.codeHash) return "expired";
+  if (row.attempts >= 5) return "locked";
+  if (code.length !== 6 || row.codeHash !== sha256(`${email}:${code}`)) {
+    await db().clubLogin.update({ where: { id: row.id }, data: { attempts: { increment: 1 } } });
+    return row.attempts + 1 >= 5 ? "locked" : "bad";
+  }
+  await db().clubLogin.update({ where: { id: row.id }, data: { usedAt: new Date() } });
+  const member = await db().clubMember.findUnique({ where: { email } });
+  if (!member) return "expired";
+  await setSession(member.id);
+  return "ok";
+}
+
+/** Язык и тарифы фиксируются при регистрации (18.12): Россия — русский и рубли, остальные — английский и доллары */
+export const memberLang = (m: { country: string }): Lang => (m.country === "RU" ? "ru" : "en");
 
 /** Вход по ссылке: токен одноразовый, живёт 30 минут */
 export async function verifyLogin(token: string) {
@@ -104,10 +140,13 @@ export async function verifyLogin(token: string) {
 
 export async function memberState(member: Member | null, now = new Date()) {
   if (!member) return { downloaded: new Set<string>(), used: 0, quota: quota({ tier: null, paidUntil: null, extraSlots: 0, extraPeriod: null }, 0, now) };
-  const rows = await db().clubDownload.findMany({ where: { memberId: member.id }, select: { modelId: true, period: true, via: true } });
+  const rows = await db().clubDownload.findMany({ where: { memberId: member.id }, select: { modelId: true, period: true, via: true, obtainedAt: true, createdAt: true } });
   const period = periodKey(member, now);
   const used = rows.filter((r) => r.period === period && (r.via === "limit" || r.via === "extra" || r.via === "exclusive")).length;
-  return { downloaded: new Set<string>(rows.map((r) => r.modelId)), used, quota: quota(member, used, now) };
+  // права на модели — только полученные в текущей непрерывной подписке (оферта п. 8.1); бесплатные — всегда
+  const since = member.subscribedSince?.getTime() ?? 0;
+  const current = rows.filter((r) => r.via === "free" || (r.obtainedAt ?? r.createdAt).getTime() >= since);
+  return { downloaded: new Set<string>(current.map((r) => r.modelId)), used, quota: quota(member, used, now) };
 }
 
 type FileRec = { name: string; path: string; size: number };
@@ -129,7 +168,7 @@ export async function deliver(member: Member, modelId: string): Promise<Decision
   if (!files.length) return { ok: false, reason: "nofiles" };
   if (!smtpConfig()) return { ok: false, reason: "mail" };
 
-  const lang = (member.lang === "en" ? "en" : "ru") as Lang;
+  const lang = memberLang(member);
   const title = (lang === "en" && model.titleEn) || model.title;
   const now = new Date();
   // Файлы — всегда по личной ссылке (одобрено юристом 16.12): письмо = подтверждение получения модели + ссылка.
@@ -180,8 +219,9 @@ export async function deliver(member: Member, modelId: string): Promise<Decision
   } else {
     await db().clubDownload.upsert({
       where: { memberId_modelId: { memberId: member.id, modelId: model.id } },
-      create: { memberId: member.id, modelId: model.id, period, via: d.via, sentAt: now, messageId, ...linkData },
-      update: { sentAt: now, messageId, ...linkData },
+      create: { memberId: member.id, modelId: model.id, period, via: d.via, obtainedAt: now, sentAt: now, messageId, ...linkData },
+      // получена заново после перерыва — новые права, новый период и способ (оферта п. 8.1)
+      update: { period, via: d.via, obtainedAt: now, sentAt: now, messageId, ...linkData },
     });
   }
   return d;
@@ -189,7 +229,7 @@ export async function deliver(member: Member, modelId: string): Promise<Decision
 
 /** Архив модели для участника: файлы с номером лицензии + LICENSE.txt */
 export async function buildPack(model: { id: string; title: string; titleEn: string | null; files: unknown }, member: Member, date: Date) {
-  const lang = member.lang === "en" ? "en" : "ru";
+  const lang = memberLang(member);
   const title = (lang === "en" && model.titleEn) || model.title;
   const files = filesOf(model.files);
   const data = await Promise.all(files.map(async (f) => ({ name: f.name, data: await readFile(path.join(clubFilesDir(model.id), path.basename(f.path))) })));
@@ -203,9 +243,11 @@ export async function fileByLink(token: string, hit: { ip: string; ua: string })
   if (!dl || !dl.linkExpires || dl.linkExpires < new Date()) return null;
   const [member, model] = await Promise.all([db().clubMember.findUnique({ where: { id: dl.memberId } }), db().clubModel.findUnique({ where: { id: dl.modelId } })]);
   if (!member || !model) return null;
+  // подписка кончилась — ссылки отключаются (оферта п. 8.3); бесплатные модели — без подписки
+  if (!model.free && !activeTier(member)) return null;
   const hits = Array.isArray(dl.linkHits) ? dl.linkHits : [];
   await db().clubDownload.update({ where: { id: dl.id }, data: { linkHits: [...hits, { at: new Date().toISOString(), ip: hit.ip.slice(0, 64), ua: hit.ua.slice(0, 200) }].slice(-50) } });
-  const lang = member.lang === "en" ? "en" : "ru";
+  const lang = memberLang(member);
   const title = (lang === "en" && model.titleEn) || model.title;
   return { zip: await buildPack(model, member, dl.sentAt ?? new Date()), name: `${safeName(title)} — ${member.licenseNo}.zip` };
 }
@@ -239,9 +281,10 @@ function mailHtml(lang: Lang, body: string) {
 
 /** Язык страниц клуба: из профиля, иначе из переключателя, иначе русский */
 export async function clubLang(member: Member | null): Promise<Lang> {
-  if (member?.lang === "en" || member?.lang === "ru") return member.lang;
-  const c = (await cookies()).get("club_lang")?.value;
-  return c === "en" ? "en" : "ru";
+  if (member) return memberLang(member);
+  // гость: по языку браузера (переключателя языка больше нет — язык выбирают при регистрации)
+  const al = (await headers()).get("accept-language") ?? "";
+  return /^\s*(ru|uk|be|kk)\b/i.test(al) || !al ? "ru" : "en";
 }
 
 /* ---------- модели для страниц ---------- */
@@ -254,3 +297,60 @@ export async function listModels(category?: string) {
   });
 }
 export const modelBySlug = (slug: string) => db().clubModel.findUnique({ where: { slug } });
+
+/* ---------- уведомление о продлении (юрист, 18.12) ---------- */
+
+const fmtDay = (d: Date, lang: Lang) => d.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" });
+const fmtMoney = (amount: number, currency: string) =>
+  currency === "RUB" ? `${Math.round(amount).toLocaleString("ru-RU")} ₽` : currency === "EUR" ? `€${amount}` : `$${amount}`;
+
+/** Раз в день (api/club/cron): участникам, у кого подписка продлится через ≤ 3–4 дня, — письмо. Один раз за период. */
+export async function sendRenewalNotices(now = new Date()) {
+  const until = new Date(now.getTime() + 5 * 864e5);
+  const members = await db().clubMember.findMany({ where: { tier: { not: null }, contractId: { not: null }, paidUntil: { gt: now, lte: until } } });
+  let sent = 0;
+  const failed: string[] = [];
+  for (const m of members) {
+    if (!needsRenewalNotice(m, now)) continue;
+    const lang = memberLang(m);
+    const last = await db().clubPayment.findFirst({ where: { memberId: m.id, kind: "subscription", status: "paid" }, orderBy: { paidAt: "desc" } });
+    const tariff = TARIFFS.find((x) => x.id === m.tier) ?? TARIFFS[0];
+    const fallback = m.country === "RU" ? tariff.price.rub : tariff.price.usd;
+    const amount = last?.amount ? fmtMoney(last.amount, last.currency) : (fallback ?? "");
+    const vars = { date: fmtDay(m.paidUntil!, lang), amount, tariff: tariff.name[lang] };
+    const link = `${site.url}/club/account`;
+    try {
+      await sendMail({
+        to: m.email,
+        subject: t(lang, "mailRenewSubject", vars),
+        text: [t(lang, "mailRenewText", vars), t(lang, "mailRenewKeep"), t(lang, "mailRenewCancel", vars), link, t(lang, "mailRenewNote")].join("\n\n"),
+        html: mailHtml(
+          lang,
+          `<p>${t(lang, "mailRenewText", vars)}</p><p>${t(lang, "mailRenewKeep")}</p><p>${t(lang, "mailRenewCancel", vars)}</p>
+           <p><a href="${link}" style="display:inline-block;padding:12px 22px;background:#3b2a20;color:#fff;border-radius:999px;text-decoration:none">${t(lang, "mailRenewButton")}</a></p>
+           <p style="color:#888;font-size:13px">${t(lang, "mailRenewNote")}</p>`,
+        ),
+      });
+      await db().clubMember.update({ where: { id: m.id }, data: { renewNoticeFor: m.paidUntil } });
+      sent++;
+    } catch (e) {
+      failed.push(m.id);
+      console.error("[club] письмо о продлении", m.id, e instanceof Error ? e.message : e);
+    }
+  }
+  return { checked: members.length, sent, failed: failed.length };
+}
+
+/** Письмо-подтверждение после отключения автопродления (оферта п. 7.4) */
+export async function sendCancelConfirmation(m: Member) {
+  const lang = memberLang(m);
+  const tariff = TARIFFS.find((x) => x.id === m.tier) ?? TARIFFS[0];
+  const date = m.paidUntil ? fmtDay(m.paidUntil, lang) : "—";
+  const vars = { tariff: tariff.name[lang], date };
+  await sendMail({
+    to: m.email,
+    subject: t(lang, "mailCancelSubject"),
+    text: [t(lang, "mailCancelText", vars), t(lang, "mailCancelAgain"), `${site.url}/club/account`].join("\n\n"),
+    html: mailHtml(lang, `<p>${t(lang, "mailCancelText", vars)}</p><p>${t(lang, "mailCancelAgain")}</p>`),
+  });
+}

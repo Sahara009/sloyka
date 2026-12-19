@@ -2,7 +2,7 @@
  * SLOYKA CLUB — правила доступа к моделям (заказчик, 16.12). Чистые функции: работают и на сервере, и в тестах.
  *
  *  • Личная подписка: 5 моделей в месяц подписки + докупка до 5 штук в том же месяце.
- *  • Коммерческая (январь): 10 + до 10. Эксклюзивная (январь): без лимита.
+ *  • Коммерческая (январь): 10 + до 10. VIP (январь): без лимита.
  *  • MINIES (free) — сразу и вне лимита.
  *  • Эксклюзив категории открывается, когда получены все остальные модели этой категории (18.12: стоит 1 билет,
  *    бесплатные модели вроде MINIES засчитываются сразу). Все эксклюзивы клуба → золотой билет.
@@ -52,9 +52,28 @@ export const isBadge = (v: unknown): v is BadgeId => typeof v === "string" && v 
 
 const DAY = 24 * 3600 * 1000;
 /** Длина месяца подписки — как продлевает Lava (31 день с запасом на задержку списания) */
+/** (устар.) примерная длина месяца — только для подсказок; сам период — календарный, см. addMonth */
 export const PERIOD_DAYS = 31;
 
-type MemberLike = { tier: string | null; paidUntil: Date | null; extraSlots: number; extraPeriod: string | null };
+/*
+ * Период подписки (оферта п. 3.3, 19.12): первый месяц — с оплаты до того же времени того же числа
+ * следующего месяца; нет такого числа — последний день месяца; при продлении — от исходного числа.
+ * Границы — по московскому времени (UTC+3, без перехода на летнее).
+ */
+const MSK = 3 * 3600e3;
+/** число месяца по Москве */
+export const mskDay = (d: Date) => new Date(d.getTime() + MSK).getUTCDate();
+/** +n календарных месяцев по Москве; день — anchorDay (число первой оплаты), не больше последнего дня месяца */
+export function addMonth(d: Date, anchorDay?: number | null, n = 1): Date {
+  const m = new Date(d.getTime() + MSK);
+  const y = m.getUTCFullYear();
+  const mon = m.getUTCMonth() + n;
+  const last = new Date(Date.UTC(y, mon + 1, 0)).getUTCDate();
+  const day = Math.min(anchorDay ?? m.getUTCDate(), last);
+  return new Date(Date.UTC(y, mon, day, m.getUTCHours(), m.getUTCMinutes(), m.getUTCSeconds(), m.getUTCMilliseconds()) - MSK);
+}
+
+type MemberLike = { tier: string | null; paidUntil: Date | null; extraSlots: number; extraPeriod: string | null; anchorDay?: number | null };
 type ModelLike = { id: string; category: string; exclusive: boolean; free: boolean; active: boolean };
 
 export const isTier = (v: unknown): v is TierId => v === "personal" || v === "commercial" || v === "exclusive";
@@ -65,10 +84,11 @@ export function activeTier(m: MemberLike, now = new Date()): TierId | null {
 /** Месяц подписки, в котором мы сейчас: ключ — дата его начала (YYYY-MM-DD) */
 export function periodKey(m: MemberLike, now = new Date()): string | null {
   if (!activeTier(m, now) || !m.paidUntil) return null;
-  let start = m.paidUntil.getTime() - PERIOD_DAYS * DAY;
+  const anchor = m.anchorDay ?? mskDay(m.paidUntil);
+  let start = addMonth(m.paidUntil, anchor, -1);
   // оплачено вперёд на несколько месяцев — считаем текущий
-  while (start > now.getTime()) start -= PERIOD_DAYS * DAY;
-  return new Date(start).toISOString().slice(0, 10);
+  for (let k = 2; start.getTime() > now.getTime() && k < 60; k++) start = addMonth(m.paidUntil, anchor, -k);
+  return new Date(start.getTime() + MSK).toISOString().slice(0, 10);
 }
 
 /** Сколько скачиваний ещё доступно в этом месяце: по тарифу и докупленные */
@@ -99,7 +119,8 @@ export function decide(
   const now = ctx.now ?? new Date();
   if (!model.active) return { ok: false, reason: "inactive" };
   if (!member) return { ok: false, reason: "login" };
-  if (ctx.downloaded.has(model.id)) return { ok: true, via: "resend", costs: false };
+  // повторная выдача — только пока действует подписка (оферта п. 3.5, 8.3: права прекращаются вместе с подпиской)
+  if (ctx.downloaded.has(model.id) && (model.free || activeTier(member, now))) return { ok: true, via: "resend", costs: false };
   if (model.free) return { ok: true, via: "free", costs: false };
   if (isCollection(model.category)) return { ok: false, reason: "collection" };
   const tier = activeTier(member, now);
@@ -119,7 +140,8 @@ export function exclusiveProgress<T extends ModelLike>(category: string, models:
   const rest = models.filter((x) => x.category === category && !x.exclusive && x.active);
   const isDone = (x: T) => x.free || downloaded.has(x.id);
   const done = rest.filter(isDone).length;
-  return { total: rest.length, done, open: rest.length > 0 && done === rest.length, left: rest.filter((x) => !isDone(x)) };
+  // в категории пока только эксклюзив (Арт-декор, 19.12) — открыт сразу, стоит 1 билет
+  return { total: rest.length, done, open: done === rest.length, left: rest.filter((x) => !isDone(x)) };
 }
 
 /** Золотой билет — получены все эксклюзивы клуба (во всех категориях, где они есть) */
@@ -139,3 +161,20 @@ export function newLicenseNo(rand: () => number = Math.random): string {
 
 export const normEmail = (e: string) => e.trim().toLowerCase();
 export const okEmail = (e: string) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(e) && e.length <= 254;
+
+/**
+ * Уведомление о продлении подписки (юрист, 18.12): по закону о защите прав потребителей — не позже чем
+ * за 3 дня до автосписания. Проверка идёт раз в день; пишем, когда до продления 4 дня или меньше
+ * (так между письмом и списанием всегда ≥ 3 дней). Один раз на каждый оплаченный период.
+ * Без договора (contractId) автопродления нет — отменено или не было — письмо не нужно.
+ */
+export const RENEW_NOTICE_DAYS = 3;
+export function needsRenewalNotice(
+  m: { tier: string | null; paidUntil: Date | null; contractId: string | null; renewNoticeFor?: Date | null },
+  now = new Date(),
+): boolean {
+  if (!m.tier || !m.contractId || !m.paidUntil) return false;
+  const left = m.paidUntil.getTime() - now.getTime();
+  if (left <= 0 || left > (RENEW_NOTICE_DAYS + 1) * 864e5) return false;
+  return m.renewNoticeFor?.getTime() !== m.paidUntil.getTime();
+}

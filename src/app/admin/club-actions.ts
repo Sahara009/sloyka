@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/server/auth";
 import { db } from "@/lib/server/db";
 import { deleteImage } from "@/lib/server/uploads";
-import { BADGES, isCategory, PERIOD_DAYS } from "@/lib/club/rules";
+import { addMonth, BADGES, isCategory, mskDay } from "@/lib/club/rules";
 import { deleteModelFile, filesOf } from "@/lib/club/server";
 
 const back = (path: string, msg: string) => redirect(`${path}${path.includes("?") ? "&" : "?"}msg=${encodeURIComponent(msg)}`);
@@ -103,7 +103,11 @@ export async function grantClub(fd: FormData) {
     await db().clubMember.update({ where: { id }, data: { paidUntil: new Date(), tier: null } });
     back("/admin/club/members", `Подписка ${m!.email} выключена`);
   }
-  const from = m!.paidUntil && m!.paidUntil > new Date() ? m!.paidUntil : new Date();
-  await db().clubMember.update({ where: { id }, data: { tier: "personal", paidUntil: new Date(from.getTime() + PERIOD_DAYS * 864e5) } });
-  back("/admin/club/members", `${m!.email}: Личная продлена на ${PERIOD_DAYS} дн.`);
+  const now = new Date();
+  const going = m!.paidUntil && m!.paidUntil > now;
+  const data = going
+    ? { tier: "personal", paidUntil: addMonth(m!.paidUntil!, m!.anchorDay ?? mskDay(m!.paidUntil!)) }
+    : { tier: "personal", paidUntil: addMonth(now, mskDay(now)), anchorDay: mskDay(now), subscribedSince: now };
+  await db().clubMember.update({ where: { id }, data });
+  back("/admin/club/members", `${m!.email}: Личная продлена на месяц`);
 }

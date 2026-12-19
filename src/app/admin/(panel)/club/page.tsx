@@ -13,7 +13,7 @@ export default async function AdminClub({ searchParams }: { searchParams: Promis
     <>
       <h1>SLOYKA CLUB — модели</h1>
       <p>
-        <Link href="/admin/club/members">Участники →</Link> · <Link href="/club">Открыть клуб →</Link>
+        <Link href="/admin/club/members">Участники →</Link> · <Link href="/admin/club/report">Продажи и 10 % →</Link> · <Link href="/club">Открыть клуб →</Link>
       </p>
       <p className="muted small">
         Почта: {smtpConfig() ? "настроена" : "не настроена (SMTP_* в .env.local)"} · Оплата Lava: {lavaReady("personal") ? "подключена" : "не подключена (LAVA_* в .env.local)"}

@@ -112,12 +112,12 @@ const adminLink = (o: { id?: string }) => (o.id ? `\n<a href="${site.url}/admin/
 export function newOrderText(o: OrderInfo) {
   // коротко (заказчик, 14.12): позиции одной строкой, ниже — что печатать, сложено по детали и цвету
   const lines = o.items.map((i) => `• ${esc(i.name)} × ${i.qty} — ${formatPrice(i.price * i.qty)}`);
-  const jobs = printPlan(o.items.map((i) => ({ name: i.name, qty: i.qty, details: i.details ?? [], ref: i.ref }))).jobs;
+  const jobs = printPlan(o.items.map((i) => ({ name: i.name, qty: i.qty, details: i.details ?? [], ref: i.ref }))).entries;
   const total = o.amount + (o.deliveryPrice ?? 0);
   return [
     `🧁 <b>Новый заказ ${o.number}</b> — ждёт оплаты`,
     ...lines,
-    ...(jobs.length ? ["", "🖨 <b>Печать:</b>", ...jobs.map((j) => `▫️ ${esc(j)}`), ""] : []),
+    ...(jobs.length ? ["", "🖨 <b>Печать:</b>", ...jobs.flatMap((j) => [`▫️ ${esc(j.title)} — ${j.qty} шт`, ...j.sub.map((s) => `\u2003\u2003${esc(s)}`)]), ""] : []),
     `Товары: ${formatPrice(o.amount)}${o.deliveryPrice ? ` · доставка: ${formatPrice(o.deliveryPrice)}` : ""} · <b>итого ${formatPrice(total)}</b>`,
     // персональные данные покупателя в Telegram не отправляем (26.11, Политика): имя, телефон, почту, адрес и связь — смотреть в админке
     ...(o.contactVia ? [`📲 Удобная связь: ${contactLabels[o.contactVia]}`] : []),

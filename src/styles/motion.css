@@ -125,6 +125,115 @@
   to { opacity: 0; transform: translateY(16px); }
 }
 
+/* ===================== Заставка SLOYKA CLUB (18.12) ===================== */
+/* магазин и клуб — в одном #preloader; boot-скрипт ставит .is-club на страницах /club */
+.preloader__shop,
+.preloader__club { position: absolute; inset: 0; }
+.preloader__club { display: none; background: #241914; }
+.is-club .preloader__shop { display: none; }
+.is-club .preloader__club { display: block; }
+.is-club.is-preloading .preloader { background: #241914; }
+
+.pclub__curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  z-index: 2;
+  will-change: transform;
+}
+/* бархат — картинка левой половины (public/club-curtain.webp), правая — её зеркало.
+   Полотно чуть шире шторы: когда низ раскачивается, у края экрана не видно щели. */
+.pclub__curtain::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -12%;
+  right: 0;
+  background: url("/club-curtain.webp") right top / cover no-repeat;
+  transform-origin: 50% 0;
+  animation: curtain-sway-l 2.3s cubic-bezier(0.3, 0, 0.3, 1) 0.35s both;
+}
+.pclub__curtain--r::before { left: 0; right: -12%; animation-name: curtain-sway-r; }
+/* на широких экранах (ПК) — более широкое полотно */
+@media (min-aspect-ratio: 1/1) {
+  .pclub__curtain::before { background-image: url("/club-curtain-wide.webp"); }
+}
+/* ткань живая: низ отстаёт, когда штору тянут, потом покачивается и успокаивается */
+@keyframes curtain-sway-l {
+  0% { transform: skewX(0deg); }
+  22% { transform: skewX(5deg); }
+  45% { transform: skewX(-3deg); }
+  65% { transform: skewX(1.6deg); }
+  82% { transform: skewX(-0.7deg); }
+  100% { transform: skewX(0deg); }
+}
+@keyframes curtain-sway-r {
+  0% { transform: scaleX(-1) skewX(0deg); }
+  22% { transform: scaleX(-1) skewX(5deg); }
+  45% { transform: scaleX(-1) skewX(-3deg); }
+  65% { transform: scaleX(-1) skewX(1.6deg); }
+  82% { transform: scaleX(-1) skewX(-0.7deg); }
+  100% { transform: scaleX(-1) skewX(0deg); }
+}
+/* складки собираются — между ними глубже тени */
+.pclub__curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.55) 0 5%, transparent 9% 13%, rgb(0 0 0 / 0.35) 17% 20%);
+  opacity: 0;
+  pointer-events: none;
+  animation: curtain-bunch 1.5s ease-in 0.35s forwards;
+}
+@keyframes curtain-bunch { to { opacity: 0.7; } }
+.pclub__curtain--l { left: 0; transform-origin: left; animation: curtain-l 1.5s cubic-bezier(0.65, 0, 0.25, 1) 0.35s forwards; }
+.pclub__curtain--r { right: 0; transform-origin: right; animation: curtain-r 1.5s cubic-bezier(0.65, 0, 0.25, 1) 0.35s forwards; }
+/* занавес «собирается» к краям, как в театре: складки остаются по бокам */
+@keyframes curtain-l { to { transform: scaleX(0.2); } }
+@keyframes curtain-r { to { transform: scaleX(0.2); } }
+
+.pclub__logo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.15em;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  font-size: clamp(38px, 9vw, 96px);
+  opacity: 0;
+  animation: logo-in 0.9s ease 0.55s forwards;
+}
+.pclub__logo span { padding-left: 0.24em; } /* компенсация letter-spacing справа — центр по буквам */
+.pclub__sloyka,
+.pclub__club {
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: club-shimmer 2.6s ease-in-out 1s infinite;
+}
+.pclub__sloyka { background-image: linear-gradient(100deg, #e9dcc6 0%, #f4ebda 40%, #fffaf0 50%, #f4ebda 60%, #e9dcc6 100%); }
+.pclub__club { background-image: linear-gradient(100deg, #b8893a 0%, #e8c66a 35%, #fff1c2 50%, #e8c66a 65%, #b8893a 100%); }
+@keyframes club-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -50% 0; }
+}
+
+/* уход: надпись гаснет, заставка растворяется */
+.preloader.is-leaving .preloader__club { animation: club-leave 0.9s ease forwards; }
+@keyframes club-leave { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pclub__curtain { display: none; }
+  .pclub__logo, .pclub__sloyka, .pclub__club { animation: none !important; opacity: 1; }
+}
+
 /* ===================== Появление при скролле ===================== */
 
 .js .reveal {

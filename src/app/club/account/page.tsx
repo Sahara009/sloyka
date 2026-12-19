@@ -20,7 +20,10 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const got = await db().clubDownload.findMany({ where: { memberId: member.id }, include: { model: true }, orderBy: { createdAt: "desc" } });
   const tariff = TARIFFS.find((x) => x.id === st.quota.tier);
   const golden = goldenTicket(await listModels(), st.downloaded);
-  const until = member.paidUntil?.toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  // границы периода — по Москве (оферта п. 3.3)
+  const until = member.paidUntil
+    ? `${member.paidUntil.toLocaleString(lang === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" })} ${t(lang, "msk")}`
+    : undefined;
   return (
     <section className="club-section club-account">
       <h1>{t(lang, "account")}</h1>
@@ -36,8 +39,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <p className="club-muted small">{t(lang, "tier")}</p>
           {tariff ? (
             <>
-              <p className="club-big">
-                {tariff.name[lang]} <span className="club-muted small">· {t(lang, "activeUntil")} {until}</span>
+              <p className="club-big">{tariff.name[lang]}</p>
+              <p className="club-muted small">
+                {t(lang, "activeUntil")} {until}
               </p>
               <p>
                 {t(lang, "downloadsLeft")}: <b>{st.quota.left}</b> {t(lang, "of")} {st.quota.limit + st.quota.extra}

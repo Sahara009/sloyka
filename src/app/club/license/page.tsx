@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
 import { clubLang, currentMember } from "@/lib/club/server";
 import { hasDb } from "@/lib/server/db";
-import { t } from "@/lib/club/i18n";
-import { TARIFFS } from "@/lib/club/tariffs";
+import { OFFER, OFFER_VERSION } from "@/lib/club/offer";
 import { ClubAd } from "@/components/club/ClubAd";
 
-export const metadata: Metadata = { title: "Лицензии" };
+export const metadata: Metadata = { title: "Лицензионный договор — SLOYKA CLUB" };
 
-/** Тексты лицензий — после юриста заменить на полные (заказчик пришлёт) */
+/** Публичная оферта (лицензионный договор) — текст юриста 19.12; на английском — перевод для удобства */
 export default async function License() {
   const member = hasDb ? await currentMember() : null;
   const lang = await clubLang(member);
+  const doc = OFFER[lang];
+  const date = new Date(`${OFFER_VERSION}T12:00:00Z`).toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   return (
     <section className="club-section club-doc">
-      <h1>{t(lang, "licenseTitle")}</h1>
-      <p className="club-lead">{t(lang, "licenseSoon")}</p>
-      {TARIFFS.map((tr) => (
-        <div key={tr.id} className="club-block">
-          <h2>{tr.name[lang]}</h2>
-          <ul>
-            {tr.points[lang]
-              .filter((p) => /лиценз|license|запрещ|prohibit|разреш|may use/i.test(p))
-              .map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-          </ul>
+      <h1>{doc.title}</h1>
+      <p className="club-lead">
+        {doc.subtitle} · {lang === "ru" ? "редакция от" : "version of"} {date}
+      </p>
+      {lang === "en" && (
+        <p className="club-muted small">This English text is a translation for convenience. In case of any discrepancy, the Russian version prevails.</p>
+      )}
+      {doc.sections.map((s, i) => (
+        <div key={s.h} className="club-block" id={`s${i + 1}`}>
+          <h2>{s.h}</h2>
+          {s.p.map((p) => (
+            <p key={p.slice(0, 40)}>{p}</p>
+          ))}
         </div>
       ))}
       <ClubAd lang={lang} />
