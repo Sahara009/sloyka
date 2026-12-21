@@ -94,7 +94,8 @@ const FULL = 1 + 1e-6;
 
 /** Подбор коробок для набора деталей (используется и в «Проверке упаковки» в админке) */
 export function packPieces(pieces: Piece[], list: Box[] = defaultBoxes, cap: Capacity = {}): Packing {
-  const sorted = [...list].sort((a, b) => vol(a) - vol(b));
+  // коробки «только вручную» (manual) сайт сам не подбирает
+  const sorted = list.filter((b) => !b.manual).sort((a, b) => vol(a) - vol(b));
   const fillOf = (ps: Piece[], b: Box) => ps.reduce((s, p) => s + shareOf(p, b, cap), 0);
   const weightOf = (ps: Piece[]) => ps.reduce((s, p) => s + p.weight, 0);
   const smallest = (ps: Piece[]) => sorted.find((b) => fillOf(ps, b) <= FULL && weightOf(ps) <= b.maxWeight);

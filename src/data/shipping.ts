@@ -8,7 +8,8 @@
 export const ORIGIN = { city: "Санкт-Петербург", cdekCityCode: 137, address: "пр-кт Луначарского, 62к1" };
 
 /** Коробка: внутренние размеры, см; maxWeight — граммы */
-export type Box = { id: string; name: string; length: number; width: number; height: number; maxWeight: number; price?: number };
+/** manual — коробка только для ручного выбора в заказе, сайт её сам не подбирает */
+export type Box = { id: string; name: string; length: number; width: number; height: number; maxWeight: number; price?: number; manual?: boolean };
 
 /*
  * Коробки заказчика (27.10, подтверждены 03.11 — пока так, размеры можно поправить здесь в любой момент).
@@ -26,6 +27,8 @@ export const boxes: Box[] = [
   { id: "30", name: "30×30×20 — столик 25,5 см, Cappottina, большие наборы-солянки", length: 30, width: 30, height: 20, maxWeight: 15000 },
   // заказчик (01.12): новая коробка под стойки Market — влезают две стойки целиком
   { id: "40x20", name: "40×20×20 — стойки Market (до двух целиком)", length: 40, width: 20, height: 20, maxWeight: 15000 },
+  // заказчик (21.12): коробка для СДЭК, ни под что не подбирается — только ручной выбор в заказе
+  { id: "30x15", name: "30×30×15 — ручной выбор (СДЭК)", length: 30, width: 30, height: 15, maxWeight: 12000, manual: true },
 ];
 
 /**

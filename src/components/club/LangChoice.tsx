@@ -1,13 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { setLang } from "@/app/club/actions";
 import { LANGS, type Lang } from "@/lib/club/i18n";
 
 /*
  * Язык интерфейса клуба (19.12, Сергей): после заставки гость выбирает язык,
  * дальше его можно сменить в подвале (и в кабинете). Валюта от языка не зависит — она от страны.
+ * 21.12: обычные ссылки на /club/lang, а не формы — работают и там, где скрипты сайта не запустились (старые iPhone).
  */
+const href = (code: Lang, path: string) => `/club/lang?${new URLSearchParams({ l: code, from: path })}`;
 
 /** «Выберите язык» на всех языках — гость может ещё не понимать язык браузера */
 const TITLE: Record<Lang, string> = {
@@ -35,14 +36,13 @@ export function LangChooser({ lang }: { lang: Lang }) {
         <p className="club-langpick__also" aria-hidden="true">
           {others.join(" · ")}
         </p>
-        <form action={setLang} className="club-langpick__list">
-          <input type="hidden" name="from" value={path} />
+        <div className="club-langpick__list">
           {LANGS.map((l) => (
-            <button key={l.code} name="lang" value={l.code} className={`club-langpick__btn${l.code === lang ? " is-guess" : ""}`} lang={l.code}>
+            <a key={l.code} href={href(l.code, path)} rel="nofollow" className={`club-langpick__btn${l.code === lang ? " is-guess" : ""}`} lang={l.code}>
               {l.name}
-            </button>
+            </a>
           ))}
-        </form>
+        </div>
       </div>
     </div>
   );
@@ -52,13 +52,12 @@ export function LangChooser({ lang }: { lang: Lang }) {
 export function LangSwitch({ lang }: { lang: Lang }) {
   const path = usePathname() || "/club";
   return (
-    <form action={setLang} className="club-langswitch" aria-label="Language">
-      <input type="hidden" name="from" value={path} />
+    <nav className="club-langswitch" aria-label="Language">
       {LANGS.map((l) => (
-        <button key={l.code} name="lang" value={l.code} className={l.code === lang ? "is-on" : undefined} title={l.name} lang={l.code} aria-current={l.code === lang || undefined}>
+        <a key={l.code} href={href(l.code, path)} rel="nofollow" className={l.code === lang ? "is-on" : undefined} title={l.name} lang={l.code} aria-current={l.code === lang || undefined}>
           {l.code.toUpperCase()}
-        </button>
+        </a>
       ))}
-    </form>
+    </nav>
   );
 }

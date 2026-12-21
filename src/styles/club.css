@@ -209,13 +209,13 @@ h1 .club-tag { position: static; display: inline-block; vertical-align: middle; 
 .club-langpick h2 { margin: 0 0 8px; font-size: 30px; }
 .club-langpick__also { margin: 0 0 26px; font-size: 13px; line-height: 1.6; color: var(--c-muted); }
 .club-langpick__list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.club-langpick__btn { font: inherit; font-size: 17px; font-weight: 600; padding: 15px 12px; border-radius: 999px; border: 1px solid var(--c-line); background: var(--c-panel); color: var(--c-text); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.club-langpick__btn { font: inherit; font-size: 17px; font-weight: 600; padding: 15px 12px; border-radius: 999px; border: 1px solid var(--c-line); background: var(--c-panel); color: var(--c-text); cursor: pointer; transition: border-color 0.2s, background 0.2s; display: block; text-decoration: none; }
 .club-langpick__btn:hover, .club-langpick__btn:focus-visible { border-color: var(--c-accent); }
 .club-langpick__btn.is-guess { border-color: var(--c-accent); background: rgb(232 198 106 / 0.12); }
 .club-langswitch { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
-.club-langswitch button { font: inherit; font-size: 12px; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 999px; border: 1px solid transparent; background: none; color: var(--c-muted); cursor: pointer; }
-.club-langswitch button:hover { color: var(--c-text); }
-.club-langswitch button.is-on { border-color: var(--c-line); color: var(--c-text); }
+.club-langswitch a { font: inherit; font-size: 12px; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 999px; border: 1px solid transparent; background: none; color: var(--c-muted); cursor: pointer; text-decoration: none; }
+.club-langswitch a:hover { color: var(--c-text); }
+.club-langswitch a.is-on { border-color: var(--c-line); color: var(--c-text); }
 .club-account-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
 .club-account-lang .club-langswitch { margin-left: 0; }
 
