@@ -13,7 +13,8 @@ import { PhotoUploader } from "@/components/admin/PhotoUploader";
 import { ShareLink } from "@/components/admin/ShareLink";
 import { Photo } from "@/components/ui/Photo";
 import { deleteOrderPhoto } from "../../../upload-actions";
-import { shareLink } from "@/lib/contact";
+import { shareLink, tgNickOf } from "@/lib/contact";
+import { SendPhotos } from "@/components/admin/SendPhotos";
 import { site } from "@/lib/format";
 import { deliveryLabels, paymentLabels, statusLabels } from "../../../labels";
 
@@ -258,14 +259,13 @@ export default async function AdminOrder({ params, searchParams }: Props) {
         {photosUrl && order.photos.length > 0 && (
           <div className="admin-share">
             <ShareLink url={photosUrl} />
-            <span className="admin-inline">
-              <a className="btn btn--sm" href={shareLink("telegram", order.phone, photosUrl, shareText)} target="_blank" rel="noreferrer">
-                Отправить в Telegram
-              </a>
-              <a className="btn btn--sm" href={shareLink("whatsapp", order.phone, photosUrl, shareText)} target="_blank" rel="noreferrer">
-                Отправить в WhatsApp
-              </a>
-            </span>
+            <SendPhotos
+              url={photosUrl}
+              text={shareText}
+              photos={order.photos.map((p) => p.src)}
+              whatsapp={shareLink("whatsapp", order.phone, photosUrl, shareText)}
+              tgNick={order.contactVia === "telegram" ? tgNickOf(order.contactHandle) : null}
+            />
           </div>
         )}
       </section>

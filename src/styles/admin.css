@@ -169,3 +169,5 @@
 .admin-photo-editor__box { display: grid; gap: 12px; width: min(380px, 100%); padding: 18px; border-radius: 16px; background: var(--paper, #fff); color: inherit; box-shadow: 0 20px 60px rgb(0 0 0 / 0.35); }
 .admin-photo-editor__row { display: grid; gap: 4px; font-size: 14px; }
 .admin-photo-editor__row input { width: 100%; }
+.admin-send { display: grid; gap: 8px; }
+.admin-send .admin-inline { flex-wrap: wrap; }

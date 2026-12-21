@@ -17,6 +17,9 @@ const digits = (phone: string) => {
 const nickOf = (handle?: string | null) =>
   handle?.trim().replace(/^https?:\/\/(www\.)?(t\.me|instagram\.com|vk\.com)\//, "").replace(/^@/, "").replace(/\/$/, "") || "";
 
+/** ник Telegram из поля покупателя (@name, t.me/name) или null */
+export const tgNickOf = (handle?: string | null) => nickOf(handle) || null;
+
 /** Ссылка, чтобы написать покупателю. Без ника — Telegram по номеру; Instagram и ВК без ника не найти */
 export function contactLink(via: ContactVia, phone: string, handle?: string | null): string | null {
   const nick = nickOf(handle);
@@ -28,7 +31,7 @@ export function contactLink(via: ContactVia, phone: string, handle?: string | nu
 
 /**
  * Отправить покупателю ссылку (фото перед отправкой). WhatsApp — сразу в чат с номером и готовым текстом;
- * Telegram — окно «переслать», где выбрать чат покупателя (написать конкретному человеку с текстом Telegram не даёт).
+ * Telegram в админке — компонент SendPhotos (tg:// сразу в приложение); этот веб-вариант — запасной.
  */
 export function shareLink(via: "telegram" | "whatsapp", phone: string, url: string, text: string): string {
   if (via === "whatsapp") return `https://wa.me/${digits(phone)}?text=${encodeURIComponent(`${text}\n${url}`)}`;
