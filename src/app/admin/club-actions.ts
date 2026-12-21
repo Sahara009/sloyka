@@ -7,6 +7,7 @@ import { db } from "@/lib/server/db";
 import { deleteImage } from "@/lib/server/uploads";
 import { addMonth, BADGES, isCategory, mskDay } from "@/lib/club/rules";
 import { deleteModelFile, filesOf } from "@/lib/club/server";
+import { isSetPhoto, makeMain, moveImage, toggleSet } from "@/lib/club/images";
 
 const back = (path: string, msg: string) => redirect(`${path}${path.includes("?") ? "&" : "?"}msg=${encodeURIComponent(msg)}`);
 const slugify = (s: string) =>
@@ -56,6 +57,7 @@ export async function saveClubModel(fd: FormData) {
       exclusive,
       active,
       sort: Number(fd.get("sort")) || 0,
+      textsManual: true,
     },
   });
   revalidatePath("/club", "layout");
@@ -79,18 +81,45 @@ export async function deleteClubImage(fd: FormData) {
   const m = await db().clubModel.findUnique({ where: { id } });
   if (!m) redirect("/admin/club");
   await deleteImage(src);
-  await db().clubModel.update({ where: { id }, data: { images: m!.images.filter((s) => s !== src) } });
-  back(`/admin/club/${id}`, "Фото удалено");
+  await saveImages(id, m!.images.filter((s) => s !== src));
+  back(`/admin/club/${id}#photos`, "Фото удалено");
 }
 
-/** Фото — первым (главное, на нём значки меток) */
+/** Фото — первым (главное, на нём значки меток, оно же в каталоге) */
 export async function makeMainImage(fd: FormData) {
   await requireAdmin();
   const id = String(fd.get("id")), src = String(fd.get("src"));
   const m = await db().clubModel.findUnique({ where: { id } });
   if (!m) redirect("/admin/club");
-  await db().clubModel.update({ where: { id }, data: { images: [src, ...m!.images.filter((s) => s !== src)] } });
-  back(`/admin/club/${id}`, "Главное фото обновлено");
+  await saveImages(id, makeMain(m!.images, src));
+  back(`/admin/club/${id}#photos`, "Главное фото обновлено");
+}
+
+/** Сдвинуть фото влево/вправо */
+export async function moveClubImage(fd: FormData) {
+  await requireAdmin();
+  const id = String(fd.get("id")), src = String(fd.get("src"));
+  const dir = fd.get("dir") === "-1" ? -1 : 1;
+  const m = await db().clubModel.findUnique({ where: { id } });
+  if (!m) redirect("/admin/club");
+  await saveImages(id, moveImage(m!.images, src, dir));
+  back(`/admin/club/${id}#photos`, "Порядок фото обновлён");
+}
+
+/** Пометка «комбинация»: на фото подпись «Вариант сборки с другими моделями» */
+export async function toggleSetImage(fd: FormData) {
+  await requireAdmin();
+  const id = String(fd.get("id")), src = String(fd.get("src"));
+  const m = await db().clubModel.findUnique({ where: { id } });
+  if (!m) redirect("/admin/club");
+  await saveImages(id, toggleSet(m!.images, src));
+  back(`/admin/club/${id}#photos`, isSetPhoto(src) ? "Пометка «комбинация» снята" : "Фото отмечено как комбинация");
+}
+
+/** Фото поменяли в админке: запоминаем, чтобы импорт при обновлении сайта их не перезаписал */
+async function saveImages(id: string, images: string[]) {
+  await db().clubModel.update({ where: { id }, data: { images, imagesManual: true } });
+  revalidatePath("/club", "layout");
 }
 
 /** Участнику вручную: включить Личную на месяц (тест, подарок, оплата мимо Lava) или выключить */

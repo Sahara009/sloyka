@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { buy } from "@/app/club/actions";
 import { TARIFFS } from "@/lib/club/tariffs";
-import { t, type Lang } from "@/lib/club/i18n";
+import { locale, t, type Lang } from "@/lib/club/i18n";
 import { addMonth, mskDay } from "@/lib/club/rules";
-import { CONSENT_TEXT, CONSENT_VERSION } from "@/lib/club/offer";
+import { CONSENT_VERSION } from "@/lib/club/offer";
 
 /** Карточки тарифов. Россия — цены в рублях (где есть), остальные — в долларах */
 export function TariffCards({ lang, rub, current, loggedIn }: { lang: Lang; rub: boolean; current: string | null; loggedIn: boolean }) {
   // оферта п. 7.1–7.2: у кнопки — условия списаний (сумма, валюта, дата первого автоплатежа) и текст согласия
   const now = new Date();
-  const firstAuto = addMonth(now, mskDay(now)).toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" });
+  const firstAuto = addMonth(now, mskDay(now)).toLocaleDateString(locale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" });
   return (
     <div className="club-tariffs">
       {TARIFFS.filter((tr) => !(rub && tr.id === "commercial")).map((tr) => {
@@ -43,9 +43,8 @@ export function TariffCards({ lang, rub, current, loggedIn }: { lang: Lang; rub:
                   <button className="club-btn">{t(lang, "payAuto")}</button>
                   <p className="club-muted small">{t(lang, "autoTerms", { tariff: tr.name[lang], price: price ?? "", date: firstAuto })}</p>
                   <p className="club-muted small">
-                    {t(lang, "consentLead")} <Link href="/club/license#s7">{lang === "ru" ? "п. 7" : "section 7"}</Link>
+                    {t(lang, "consentLead")} (<Link href="/club/license#s7">{lang === "ru" ? "п. 7 лицензии" : "section 7 of the license"}</Link>).
                   </p>
-                  <p className="club-consent__text small">«{CONSENT_TEXT[lang]}»</p>
                 </form>
               ) : (
                 <Link href="/club/login?mode=register" className="club-btn">

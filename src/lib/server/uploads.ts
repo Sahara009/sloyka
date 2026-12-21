@@ -38,6 +38,7 @@ export async function saveImage(subdir: string, buf: Buffer, w: number, h: numbe
 
 /** Удалить загруженный файл по его адресу /uploads/… (чужие пути не трогаем) */
 export async function deleteImage(src: string) {
+  src = src.split("#")[0];
   if (!src.startsWith("/uploads/") || src.includes("..")) return;
   await rm(path.join(/*turbopackIgnore: true*/ uploadDir(), src.slice("/uploads/".length)), { force: true });
 }

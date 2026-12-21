@@ -15,12 +15,11 @@
     "images": [
       "/photos/bonbon-podium-pair.webp",
       "/photos/bonbon-podium-mauve.webp",
-      "/club-previews/bonbon-podium-ph1.webp",
-      "/club-previews/bonbon-podium-ph2.webp",
-      "/club-previews/bonbon-piccola-ph1.webp",
       "/club-previews/bonbon-podium-1.webp",
       "/club-previews/bonbon-podium-2.webp",
-      "/club-previews/bonbon-podium-p1.webp"
+      "/club-previews/bonbon-podium-ph1.webp#set",
+      "/club-previews/bonbon-podium-ph2.webp#set",
+      "/club-previews/bonbon-piccola-ph1.webp#set"
     ],
     "sort": 0
   },
@@ -38,15 +37,14 @@
     "exclusive": false,
     "free": false,
     "images": [
-      "/club-previews/fleur-podium-ph1.webp",
-      "/club-previews/fleur-podium-ph2.webp",
-      "/club-previews/fleur-podium-ph3.webp",
       "/club-previews/fleur-podium-ph4.webp",
-      "/photos/fleur-tower.webp",
-      "/club-previews/fleur-grande-ph1.webp",
-      "/club-previews/fleur-pumpkin-ph1.webp",
       "/club-previews/fleur-podium-1.webp",
-      "/club-previews/fleur-podium-p1.webp"
+      "/club-previews/fleur-podium-ph1.webp#set",
+      "/club-previews/fleur-podium-ph2.webp#set",
+      "/club-previews/fleur-podium-ph3.webp#set",
+      "/photos/fleur-tower.webp#set",
+      "/club-previews/fleur-grande-ph1.webp#set",
+      "/club-previews/fleur-pumpkin-ph1.webp#set"
     ],
     "sort": 10
   },
@@ -66,13 +64,12 @@
     "images": [
       "/club-previews/classic-podium-ph1.webp",
       "/club-previews/classic-podium-ph2.webp",
-      "/club-previews/classic-podium-ph3.webp",
-      "/club-previews/classic-podium-ph4.webp",
-      "/club-previews/classic-podium-ph5.webp",
-      "/photos/classic-podium-2.webp",
-      "/photos/classic-podium-3.webp",
       "/club-previews/classic-podium-1.webp",
-      "/club-previews/classic-podium-p1.webp"
+      "/club-previews/classic-podium-ph3.webp#set",
+      "/club-previews/classic-podium-ph4.webp#set",
+      "/club-previews/classic-podium-ph5.webp#set",
+      "/photos/classic-podium-2.webp#set",
+      "/photos/classic-podium-3.webp#set"
     ],
     "sort": 20
   },
@@ -90,11 +87,10 @@
     "exclusive": false,
     "free": false,
     "images": [
-      "/club-previews/nuts-for-fleur-ph1.webp",
-      "/club-previews/nuts-for-fleur-ph2.webp",
       "/club-previews/nuts-for-fleur-ph3.webp",
       "/club-previews/nuts-for-fleur-1.webp",
-      "/club-previews/nuts-for-fleur-p1.webp"
+      "/club-previews/nuts-for-fleur-ph1.webp#set",
+      "/club-previews/nuts-for-fleur-ph2.webp#set"
     ],
     "sort": 30
   },
@@ -113,11 +109,10 @@
     "free": false,
     "images": [
       "/club-previews/honey-for-fleur-ph1.webp",
-      "/club-previews/fleur-podium-ph2.webp",
-      "/club-previews/honey-for-fleur-ph2.webp",
-      "/club-previews/honey-for-fleur-ph3.webp",
       "/club-previews/honey-for-fleur-1.webp",
-      "/club-previews/honey-for-fleur-p1.webp"
+      "/club-previews/fleur-podium-ph2.webp#set",
+      "/club-previews/honey-for-fleur-ph2.webp#set",
+      "/club-previews/honey-for-fleur-ph3.webp#set"
     ],
     "sort": 40
   },
@@ -136,9 +131,8 @@
     "free": false,
     "images": [
       "/club-previews/flower-for-fleur-ph1.webp",
-      "/club-previews/fleur-podium-ph3.webp",
       "/club-previews/flower-for-fleur-1.webp",
-      "/club-previews/flower-for-fleur-p1.webp"
+      "/club-previews/fleur-podium-ph3.webp#set"
     ],
     "sort": 50
   },
@@ -156,10 +150,10 @@
     "exclusive": false,
     "free": false,
     "images": [
-      "/club-previews/flute-for-fleur-ph1.webp",
-      "/club-previews/flute-for-fleur-ph2.webp",
       "/club-previews/flute-for-fleur-ph3.webp",
-      "/club-previews/flute-for-fleur-1.webp"
+      "/club-previews/flute-for-fleur-1.webp",
+      "/club-previews/flute-for-fleur-ph1.webp#set",
+      "/club-previews/flute-for-fleur-ph2.webp#set"
     ],
     "sort": 60
   },
@@ -178,11 +172,10 @@
     "free": false,
     "images": [
       "/club-previews/muff-ph1.webp",
-      "/club-previews/muff-ph2.webp",
       "/photos/leg-muff-2.webp",
       "/photos/leg-muff-3.webp",
       "/club-previews/muff-1.webp",
-      "/club-previews/muff-p1.webp"
+      "/club-previews/muff-ph2.webp#set"
     ],
     "sort": 70
   },
@@ -200,11 +193,10 @@
     "exclusive": false,
     "free": false,
     "images": [
-      "/club-previews/fleur-pumpkin-ph2.webp",
       "/photos/leg-souffle-2.webp",
-      "/photos/legs-all.webp",
       "/club-previews/souffle-1.webp",
-      "/club-previews/souffle-p1.webp"
+      "/club-previews/fleur-pumpkin-ph2.webp#set",
+      "/photos/legs-all.webp#set"
     ],
     "sort": 80
   },
@@ -222,11 +214,10 @@
     "exclusive": false,
     "free": false,
     "images": [
-      "/club-previews/fleur-pumpkin-ph1.webp",
-      "/club-previews/fleur-pumpkin-ph2.webp",
-      "/photos/legs-all.webp",
       "/club-previews/pumpkin-1.webp",
-      "/club-previews/pumpkin-p1.webp"
+      "/club-previews/fleur-pumpkin-ph1.webp#set",
+      "/club-previews/fleur-pumpkin-ph2.webp#set",
+      "/photos/legs-all.webp#set"
     ],
     "sort": 90
   },
@@ -245,10 +236,9 @@
     "free": false,
     "images": [
       "/club-previews/piccola-ph1.webp",
-      "/photos/legs-all.webp",
-      "/club-previews/bonbon-piccola-ph1.webp",
       "/club-previews/piccola-1.webp",
-      "/club-previews/piccola-p1.webp"
+      "/photos/legs-all.webp#set",
+      "/club-previews/bonbon-piccola-ph1.webp#set"
     ],
     "sort": 100
   },
@@ -267,10 +257,9 @@
     "free": false,
     "images": [
       "/club-previews/grande-ph1.webp",
-      "/photos/legs-all.webp",
-      "/club-previews/fleur-grande-ph1.webp",
       "/club-previews/grande-1.webp",
-      "/club-previews/grande-p1.webp"
+      "/photos/legs-all.webp#set",
+      "/club-previews/fleur-grande-ph1.webp#set"
     ],
     "sort": 110
   },
@@ -280,18 +269,15 @@
     "slug": "cappottina",
     "title": "Cappottina",
     "titleEn": "Cappottina",
-    "description": "‼️ Для сборки фруктовницы нужна ножка Grande — это отдельная модель в этой категории.\n\nГлавный трансформер коллекции sloyka.home, объединяющий в себе подиум, классическую тортовницу, фруктовницу и самостоятельный арт-объект. Конструкция поддерживает 6 вариантов сборки — от минималистичного Podium для одного акцента до многоуровневой сервировки Dei Dolci для большого стола. Подходит как для акцентной съёмки одного торта, так и для сервировки фруктов, выпечки или фуршетного стола. Даже без десертов Cappottina работает как выразительный предмет интерьера, который не хочется прятать в шкаф.\n\nCappottina Podium + Attico + соединитель:\nВес: 222 г + 108 г + 10,5 г (всего 340,5 г)\nВремя печати: 7 ч + 4 ч + 1 ч (всего 12 ч)\nГабариты готовых изделий: 273 × 273 × 50 мм, 219 × 219 × 40 мм, 51 × 51 × 23,5 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
-    "descriptionEn": "‼️ To build the fruit bowl you need the Grande leg — a separate model in this category.\n\nThe main transformer of the sloyka.home collection: a podium, a classic cake stand, a fruit bowl and an art object in one. Six assembly options — from a minimal Podium for a single accent to the multi-tier Dei Dolci for a big table. Even without desserts Cappottina is a striking interior piece you won’t want to hide in a cupboard.\n\nCappottina Podium + Attico + connector:\nWeight: 222 g + 108 g + 10.5 g (340.5 g total)\nPrint time: 7 h + 4 h + 1 h (12 h total)\nFinished sizes: 273 × 273 × 50 mm, 219 × 219 × 40 mm, 51 × 51 × 23.5 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none\n• Fuzzy Skin: set up in Bambu Studio (3mf)",
+    "description": "‼️ Для сборки фруктовницы нужна ножка Grande — это отдельная модель в этой категории.\n\nГлавный трансформер коллекции sloyka.home, объединяющий в себе подиум, классическую тортовницу, фруктовницу и самостоятельный арт-объект. Конструкция поддерживает 6 вариантов сборки — от минималистичного Podium для одного акцента до многоуровневой сервировки Dei Dolci для большого стола. Подходит как для акцентной съёмки одного торта, так и для сервировки фруктов, выпечки или фуршетного стола. Даже без десертов Cappottina работает как выразительный предмет интерьера, который не хочется прятать в шкаф.\n\nCappottina Podium + Attico + соединитель:\nВес: 222 г + 108 г + 10,5 г (всего 340,5 г)\nВремя печати: 7 ч + 4 ч + 1 ч (всего 12 ч)\nГабариты готовых изделий: 273 × 273 × 50 мм, 219 × 219 × 40 мм, 51 × 51 × 23,5 мм\nБез клея · Без AMS\nМинимальная область печати: 180 × 180 мм (подходит для большинства стандартных 3D-принтеров и Мини)\n\nРекомендуемые настройки печати (проверено на Bambu Lab A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 7%, гироид (Gyroid)\n• Поддержки: отсутствуют\n• Fuzzy Skin: выставлен в Bambu Studio (3mf)",
+    "descriptionEn": "‼️ To build the fruit bowl you need the Grande leg — a separate model in this category.\n\nThe main transformer of the sloyka.home collection: a podium, a classic cake stand, a fruit bowl and an art object in one. Six assembly options — from a minimal Podium for a single accent to the multi-tier Dei Dolci for a big table. Even without desserts Cappottina is a striking interior piece you won’t want to hide in a cupboard.\n\nCappottina Podium + Attico + connector:\nWeight: 222 g + 108 g + 10.5 g (340.5 g total)\nPrint time: 7 h + 4 h + 1 h (12 h total)\nFinished sizes: 273 × 273 × 50 mm, 219 × 219 × 40 mm, 51 × 51 × 23.5 mm\nNo glue · No AMS\nMinimum build area: 180 × 180 mm (fits most standard 3D printers and Mini)\n\nRecommended print settings (tested on Bambu Lab A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 7%, gyroid\n• Supports: none\n• Fuzzy Skin: set up in Bambu Studio (3mf)",
     "badges": [
       "noams"
     ],
     "exclusive": true,
     "free": false,
     "images": [
-      "/club-previews/cappottina-ph1.webp",
-      "/club-previews/cappottina-ph2.webp",
-      "/club-previews/cappottina-ph3.webp",
-      "/club-previews/cappottina-ph4.webp",
+      "/club-previews/cappottina-ph1.webp#set",
       "/club-previews/cappottina-ph5.webp",
       "/club-previews/cappottina-ph6.webp",
       "/club-previews/cappottina-ph7.webp",
@@ -299,7 +285,9 @@
       "/club-previews/cappottina-1.webp",
       "/club-previews/cappottina-2.webp",
       "/club-previews/cappottina-3.webp",
-      "/club-previews/cappottina-p1.webp"
+      "/club-previews/cappottina-ph2.webp#set",
+      "/club-previews/cappottina-ph3.webp#set",
+      "/club-previews/cappottina-ph4.webp#set"
     ],
     "sort": 120
   },
@@ -347,13 +335,9 @@
       "/club-previews/penny-ph3.webp",
       "/club-previews/penny-ph4.webp",
       "/club-previews/penny-ph5.webp",
-      "/club-previews/penny-ph6.webp",
       "/photos/penny-stack-brown.webp",
-      "/photos/penny-trio.webp",
       "/club-previews/penny-1.webp",
-      "/club-previews/penny-2.webp",
-      "/club-previews/penny-3.webp",
-      "/club-previews/penny-p1.webp"
+      "/club-previews/penny-ph6.webp#set"
     ],
     "sort": 10
   },
@@ -374,9 +358,6 @@
     "images": [
       "/club-previews/penny-logo-ph1.webp",
       "/club-previews/penny-logo-front.webp",
-      "/club-previews/penny-logo-3.webp",
-      "/club-previews/penny-logo-4.webp",
-      "/club-previews/penny-logo-p1.webp",
       "/club-previews/penny-logo-1.webp"
     ],
     "sort": 20
@@ -387,8 +368,8 @@
     "slug": "marble",
     "title": "Marble",
     "titleEn": "Marble",
-    "description": "Модель со строгими архитектурными линиями, напоминающая мраморную колонну, — вечная классика в современном прочтении.\n\nMarble stand:\nMarble 16 — 147 г, 3,5 ч (160 × 160 × 95 мм)\nMarble 18 — 194 г, 4,5 ч (180 × 180 × 106,5 мм)\nMarble 20 — 250 г, 5,5 ч (200 × 200 × 118 мм)\nMarble 22 — 315 г, 6,5 ч (220 × 220 × 130 мм)\nMarble 24 — 390 г, 8 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 г, 10,5 ч (260 × 260 × 102,5 мм)\nMarble 28 — 416 г, 12,5 ч (280 × 280 × 110,3 мм)\nMarble 30 — 495 г, 15 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-    "descriptionEn": "A model with strict architectural lines that resembles a marble column — a timeless classic in a modern take.\n\nMarble stand:\nMarble 16 — 147 g, 3.5 h (160 × 160 × 95 mm)\nMarble 18 — 194 g, 4.5 h (180 × 180 × 106.5 mm)\nMarble 20 — 250 g, 5.5 h (200 × 200 × 118 mm)\nMarble 22 — 315 g, 6.5 h (220 × 220 × 130 mm)\nMarble 24 — 390 g, 8 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 g, 10.5 h (260 × 260 × 102.5 mm)\nMarble 28 — 416 g, 12.5 h (280 × 280 × 110.3 mm)\nMarble 30 — 495 g, 15 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "description": "Модель со строгими архитектурными линиями, напоминающая мраморную колонну, — вечная классика в современном прочтении.\n\nMarble stand:\nMarble 16 — 147 г, 3,5 ч (160 × 160 × 95 мм)\nMarble 18 — 194 г, 4,5 ч (180 × 180 × 106,5 мм)\nMarble 20 — 250 г, 5,5 ч (200 × 200 × 118 мм)\nMarble 22 — 315 г, 6,5 ч (220 × 220 × 130 мм)\nMarble 24 — 390 г, 8 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 г, 10,5 ч (260 × 260 × 102,5 мм)\nMarble 28 — 416 г, 12,5 ч (280 × 280 × 110,3 мм)\nMarble 30 — 495 г, 15 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\nMarble L: проверено на Bambu Lab A2L\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A model with strict architectural lines that resembles a marble column — a timeless classic in a modern take.\n\nMarble stand:\nMarble 16 — 147 g, 3.5 h (160 × 160 × 95 mm)\nMarble 18 — 194 g, 4.5 h (180 × 180 × 106.5 mm)\nMarble 20 — 250 g, 5.5 h (200 × 200 × 118 mm)\nMarble 22 — 315 g, 6.5 h (220 × 220 × 130 mm)\nMarble 24 — 390 g, 8 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMarble L stand:\nMarble 26 — 350 g, 10.5 h (260 × 260 × 102.5 mm)\nMarble 28 — 416 g, 12.5 h (280 × 280 × 110.3 mm)\nMarble 30 — 495 g, 15 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\nMarble L: tested on Bambu Lab A2L\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
     "badges": [
       "ams"
     ],
@@ -397,10 +378,8 @@
     "images": [
       "/club-previews/marble-ph1.webp",
       "/club-previews/marble-ph2.webp",
-      "/photos/cover-marble.webp",
       "/club-previews/marble-1.webp",
-      "/club-previews/marble-2.webp",
-      "/club-previews/marble-p1.webp"
+      "/club-previews/marble-2.webp"
     ],
     "sort": 0
   },
@@ -421,10 +400,8 @@
       "/club-previews/milano-ph1.webp",
       "/photos/milano-blue.webp",
       "/photos/milano-pair-pink.webp",
-      "/club-previews/milano-ph2.webp",
       "/club-previews/milano-1.webp",
-      "/club-previews/milano-2.webp",
-      "/club-previews/milano-p1.webp"
+      "/club-previews/milano-2.webp"
     ],
     "sort": 10
   },
@@ -447,8 +424,7 @@
       "/photos/modular-pair.webp",
       "/club-previews/modular-1.webp",
       "/club-previews/modular-2.webp",
-      "/club-previews/modular-3.webp",
-      "/club-previews/modular-p1.webp"
+      "/club-previews/modular-3.webp"
     ],
     "sort": 20
   },
@@ -458,8 +434,8 @@
     "slug": "muffin",
     "title": "Muffin",
     "titleEn": "Muffin",
-    "description": "Столик, вдохновлённый мягкими волнистыми формами выпечки — аппетитная кондитерская геометрия.\n\nMuffin stand:\nMuffin 16 — 132 г, 2,5 ч (160 × 160 × 95 мм)\nMuffin 18 — 176 г, 3 ч (180 × 180 × 106,5 мм)\nMuffin 20 — 228 г, 4 ч (200 × 200 × 118 мм)\nMuffin 22 — 288 г, 5 ч (220 × 220 × 130 мм)\nMuffin 24 — 360 г, 6,5 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 г, 9 ч (260 × 260 × 102,5 мм)\nMuffin 28 — 392 г, 11 ч (280 × 280 × 110,3 мм)\nMuffin 30 — 465 г, 13 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-    "descriptionEn": "A table inspired by the soft wavy shapes of pastry — appetising confectionery geometry.\n\nMuffin stand:\nMuffin 16 — 132 g, 2.5 h (160 × 160 × 95 mm)\nMuffin 18 — 176 g, 3 h (180 × 180 × 106.5 mm)\nMuffin 20 — 228 g, 4 h (200 × 200 × 118 mm)\nMuffin 22 — 288 g, 5 h (220 × 220 × 130 mm)\nMuffin 24 — 360 g, 6.5 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 g, 9 h (260 × 260 × 102.5 mm)\nMuffin 28 — 392 g, 11 h (280 × 280 × 110.3 mm)\nMuffin 30 — 465 g, 13 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
+    "description": "Столик, вдохновлённый мягкими волнистыми формами выпечки — аппетитная кондитерская геометрия.\n\nMuffin stand:\nMuffin 16 — 132 г, 2,5 ч (160 × 160 × 95 мм)\nMuffin 18 — 176 г, 3 ч (180 × 180 × 106,5 мм)\nMuffin 20 — 228 г, 4 ч (200 × 200 × 118 мм)\nMuffin 22 — 288 г, 5 ч (220 × 220 × 130 мм)\nMuffin 24 — 360 г, 6,5 ч (240 × 240 × 142 мм)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\nРазмеры 16 и 18 можно напечатать и на принтерах с меньшей областью печати (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 г, 9 ч (260 × 260 × 102,5 мм)\nMuffin 28 — 392 г, 11 ч (280 × 280 × 110,3 мм)\nMuffin 30 — 465 г, 13 ч (300 × 300 × 118 мм)\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\nMuffin L: проверено на Bambu Lab A2L\n\nБез клея · Доступны версии с AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A table inspired by the soft wavy shapes of pastry — appetising confectionery geometry.\n\nMuffin stand:\nMuffin 16 — 132 g, 2.5 h (160 × 160 × 95 mm)\nMuffin 18 — 176 g, 3 h (180 × 180 × 106.5 mm)\nMuffin 20 — 228 g, 4 h (200 × 200 × 118 mm)\nMuffin 22 — 288 g, 5 h (220 × 220 × 130 mm)\nMuffin 24 — 360 g, 6.5 h (240 × 240 × 142 mm)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\nSizes 16 and 18 also fit printers with a smaller build area (A1 mini)\n\nMuffin L stand:\nMuffin 26 — 325 g, 9 h (260 × 260 × 102.5 mm)\nMuffin 28 — 392 g, 11 h (280 × 280 × 110.3 mm)\nMuffin 30 — 465 g, 13 h (300 × 300 × 118 mm)\nMinimum build area: 300 × 300 mm (for printers with a large build area)\nMuffin L: tested on Bambu Lab A2L\n\nNo glue · AMS versions available\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: none",
     "badges": [
       "ams"
     ],
@@ -471,8 +447,7 @@
       "/photos/cover-muffin.webp",
       "/photos/muffin-yanni.webp",
       "/club-previews/muffin-1.webp",
-      "/club-previews/muffin-2.webp",
-      "/club-previews/muffin-p1.webp"
+      "/club-previews/muffin-2.webp"
     ],
     "sort": 30
   },
@@ -482,8 +457,8 @@
     "slug": "podium-i",
     "title": "Podium I",
     "titleEn": "Podium I",
-    "description": "Полноразмерный премиальный столик 30 см — чтобы большие красивые торты не приходилось ставить на что попало. Ножка откручивается, в комплекте табличка под логотип.\n\nВес и время печати:\nPodium I — 370 г, 10,5 ч\nНожка — 245 г, 8,5 ч\nТабличка — 5 г, 0,5 ч\nГабариты готовых изделий: 325 × 315 × 28 мм; 201 × 201 × 95 мм; табличка 68,5 × 23 × 2,2 мм\nНужен клей: табличка-логотип · AMS (для логотипа)\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: древовидные",
-    "descriptionEn": "A full-size premium 30 cm table, made so that big beautiful cakes never end up on random stands. The leg unscrews; includes a logo plate.\n\nWeight and print time:\nPodium I — 370 g, 10.5 h\nFoot — 245 g, 8.5 h\nLogo plate — 5 g, 0.5 h\nFinished sizes: 325 × 315 × 28 mm; 201 × 201 × 95 mm; plate 68.5 × 23 × 2.2 mm\nGlue needed: logo plate · AMS (for the logo)\nMinimum build area: 330 × 320 mm (for printers with a large build area)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: tree",
+    "description": "Полноразмерный премиальный столик 30 см — чтобы большие красивые торты не приходилось ставить на что попало. Ножка откручивается, в комплекте табличка под логотип.\n\nВес и время печати:\nPodium I — 370 г, 10,5 ч\nНожка — 245 г, 8,5 ч\nТабличка — 5 г, 0,5 ч\nГабариты готовых изделий: 325 × 315 × 28 мм; 201 × 201 × 95 мм; табличка 68,5 × 23 × 2,2 мм\nНужен клей: табличка-логотип · AMS (для логотипа)\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "A full-size premium 30 cm table, made so that big beautiful cakes never end up on random stands. The leg unscrews; includes a logo plate.\n\nWeight and print time:\nPodium I — 370 g, 10.5 h\nFoot — 245 g, 8.5 h\nLogo plate — 5 g, 0.5 h\nFinished sizes: 325 × 315 × 28 mm; 201 × 201 × 95 mm; plate 68.5 × 23 × 2.2 mm\nGlue needed: logo plate · AMS (for the logo)\nMinimum build area: 330 × 320 mm (for printers with a large build area)\n\nRecommended print settings (tested on Bambu Lab A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 8%, gyroid\n• Supports: tree",
     "badges": [
       "ams",
       "lsize",
@@ -495,7 +470,6 @@
       "/club-previews/podium-i-ph1.webp",
       "/club-previews/podium-i-2.webp",
       "/club-previews/podium-i-3.webp",
-      "/club-previews/podium-i-p1.webp",
       "/club-previews/podium-i-1.webp"
     ],
     "sort": 40
@@ -514,9 +488,10 @@
     "exclusive": false,
     "free": false,
     "images": [
+      "/club-previews/rossi-ph-violet.webp",
+      "/club-previews/rossi-ph-pair.webp",
       "/club-previews/rossi-1.webp",
-      "/club-previews/rossi-2.webp",
-      "/club-previews/rossi-p1.webp"
+      "/club-previews/rossi-2.webp"
     ],
     "sort": 50
   },
@@ -526,8 +501,8 @@
     "slug": "willy-wonka",
     "title": "Willy Wonka",
     "titleEn": "Willy Wonka",
-    "description": "Дофаминовый столик в духе «Чарли и шоколадной фабрики» с аппетитными подтёками и ножкой-маршмеллоу. Два размера: 22 и 28 см.\n\nWW 22:\nПодиум — 156 г, 3 ч; ножка — 98 г, 2,5 ч\nГабариты: 226 × 228 × 39 мм; 122 × 122 × 98 мм\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nWW 28:\nПодиум — 261 г, 6,5 ч; ножка — 162 г, 5 ч\nГабариты: 287 × 289 × 50 мм; 155 × 155 × 125 мм\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nБез клея · Без AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-    "descriptionEn": "A dopamine table in the spirit of “Charlie and the Chocolate Factory” with tasty drips and a marshmallow leg. Two sizes: 22 and 28 cm.\n\nWW 22:\nPodium — 156 g, 3 h; foot — 98 g, 2.5 h\nSizes: 226 × 228 × 39 mm; 122 × 122 × 98 mm\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nWW 28:\nPodium — 261 g, 6.5 h; foot — 162 g, 5 h\nSizes: 287 × 289 × 50 mm; 155 × 155 × 125 mm\nMinimum build area: 300 × 300 mm (for printers with a large build area)\n\nNo glue · No AMS\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3\n• Infill: 8%, gyroid\n• Supports: none",
+    "description": "Дофаминовый столик в духе «Чарли и шоколадной фабрики» с аппетитными подтёками и ножкой-маршмеллоу. Два размера: 22 и 28 см.\n\nWW 22:\nПодиум — 156 г, 3 ч; ножка — 98 г, 2,5 ч\nГабариты: 226 × 228 × 39 мм; 122 × 122 × 98 мм\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nWW 28:\nПодиум — 261 г, 6,5 ч; ножка — 162 г, 5 ч\nГабариты: 287 × 289 × 50 мм; 155 × 155 × 125 мм\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\nWW 28: проверено на Bambu Lab A2L\n\nБез клея · Без AMS\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3\n• Заполнение: 8%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A dopamine table in the spirit of “Charlie and the Chocolate Factory” with tasty drips and a marshmallow leg. Two sizes: 22 and 28 cm.\n\nWW 22:\nPodium — 156 g, 3 h; foot — 98 g, 2.5 h\nSizes: 226 × 228 × 39 mm; 122 × 122 × 98 mm\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nWW 28:\nPodium — 261 g, 6.5 h; foot — 162 g, 5 h\nSizes: 287 × 289 × 50 mm; 155 × 155 × 125 mm\nMinimum build area: 300 × 300 mm (for printers with a large build area)\nWW 28: tested on Bambu Lab A2L\n\nNo glue · No AMS\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3\n• Infill: 8%, gyroid\n• Supports: none",
     "badges": [
       "noams"
     ],
@@ -536,11 +511,8 @@
     "images": [
       "/club-previews/willy-wonka-ph1.webp",
       "/club-previews/willy-wonka-ph2.webp",
-      "/club-previews/willy-wonka-p1.webp",
       "/club-previews/willy-wonka-1.webp",
-      "/club-previews/willy-wonka-2.webp",
-      "/club-previews/willy-wonka-3.webp",
-      "/club-previews/willy-wonka-4.webp"
+      "/club-previews/willy-wonka-3.webp"
     ],
     "sort": 60
   },
@@ -559,9 +531,8 @@
     "free": false,
     "images": [
       "/club-previews/amphitheatre-6-ph1.webp",
-      "/club-previews/amphitheatre-6-set-ph1.webp",
-      "/club-previews/amphitheatre-6-p1.webp",
-      "/club-previews/amphitheatre-6-1.webp"
+      "/club-previews/amphitheatre-6-1.webp",
+      "/club-previews/amphitheatre-6-set-ph1.webp#set"
     ],
     "sort": 0
   },
@@ -580,10 +551,8 @@
     "free": false,
     "images": [
       "/club-previews/amphitheatre-8-ph1.webp",
-      "/photos/mk-amphitheatre.webp",
-      "/photos/mk-pink-trio.webp",
-      "/club-previews/amphitheatre-8-p1.webp",
-      "/club-previews/amphitheatre-8-1.webp"
+      "/club-previews/amphitheatre-8-1.webp",
+      "/photos/mk-pink-trio.webp#set"
     ],
     "sort": 10
   },
@@ -621,9 +590,8 @@
     "free": false,
     "images": [
       "/club-previews/cascade-1-ph1.webp",
-      "/club-previews/cascade-set-ph1.webp",
-      "/club-previews/cascade-1-p1.webp",
-      "/club-previews/cascade-1-1.webp"
+      "/club-previews/cascade-1-1.webp",
+      "/club-previews/cascade-set-ph1.webp#set"
     ],
     "sort": 30
   },
@@ -642,9 +610,8 @@
     "free": false,
     "images": [
       "/club-previews/cascade-2-ph1.webp",
-      "/club-previews/cascade-set-ph1.webp",
-      "/club-previews/cascade-2-p1.webp",
-      "/club-previews/cascade-2-1.webp"
+      "/club-previews/cascade-2-1.webp",
+      "/club-previews/cascade-set-ph1.webp#set"
     ],
     "sort": 40
   },
@@ -663,9 +630,8 @@
     "free": false,
     "images": [
       "/club-previews/cascade-3-ph1.webp",
-      "/club-previews/cascade-set-ph1.webp",
-      "/club-previews/cascade-3-p1.webp",
-      "/club-previews/cascade-3-1.webp"
+      "/club-previews/cascade-3-1.webp",
+      "/club-previews/cascade-set-ph1.webp#set"
     ],
     "sort": 50
   },
@@ -684,9 +650,8 @@
     "free": false,
     "images": [
       "/club-previews/loge-1-ph1.webp",
-      "/photos/mk-boutique-jewelry.webp",
-      "/club-previews/loge-1-p1.webp",
-      "/club-previews/loge-1-1.webp"
+      "/club-previews/loge-1-1.webp",
+      "/photos/mk-boutique-jewelry.webp#set"
     ],
     "sort": 60
   },
@@ -705,9 +670,8 @@
     "free": false,
     "images": [
       "/club-previews/loge-2-ph1.webp",
-      "/photos/mk-boutique-jewelry.webp",
-      "/club-previews/loge-2-p1.webp",
-      "/club-previews/loge-2-1.webp"
+      "/club-previews/loge-2-1.webp",
+      "/photos/mk-boutique-jewelry.webp#set"
     ],
     "sort": 70
   },
@@ -726,9 +690,8 @@
     "free": false,
     "images": [
       "/club-previews/loge-3-ph1.webp",
-      "/photos/mk-boutique-jewelry.webp",
-      "/club-previews/loge-3-p1.webp",
-      "/club-previews/loge-3-1.webp"
+      "/club-previews/loge-3-1.webp",
+      "/photos/mk-boutique-jewelry.webp#set"
     ],
     "sort": 80
   },
@@ -747,11 +710,10 @@
     "free": false,
     "images": [
       "/club-previews/patio-1-ph1.webp",
-      "/club-previews/patio-set-ph1.webp",
-      "/club-previews/patio-set-ph2.webp",
-      "/photos/mk-patio-all.webp",
-      "/club-previews/patio-1-p1.webp",
-      "/club-previews/patio-1-1.webp"
+      "/club-previews/patio-1-1.webp",
+      "/club-previews/patio-set-ph1.webp#set",
+      "/club-previews/patio-set-ph2.webp#set",
+      "/photos/mk-patio-all.webp#set"
     ],
     "sort": 90
   },
@@ -770,11 +732,10 @@
     "free": false,
     "images": [
       "/club-previews/patio-2-ph1.webp",
-      "/club-previews/patio-set-ph1.webp",
-      "/club-previews/patio-set-ph2.webp",
-      "/photos/mk-patio-all.webp",
-      "/club-previews/patio-2-p1.webp",
-      "/club-previews/patio-2-1.webp"
+      "/club-previews/patio-2-1.webp",
+      "/club-previews/patio-set-ph1.webp#set",
+      "/club-previews/patio-set-ph2.webp#set",
+      "/photos/mk-patio-all.webp#set"
     ],
     "sort": 100
   },
@@ -793,11 +754,10 @@
     "free": false,
     "images": [
       "/club-previews/patio-3-ph1.webp",
-      "/club-previews/patio-set-ph1.webp",
-      "/club-previews/patio-set-ph2.webp",
-      "/photos/mk-patio-all.webp",
-      "/club-previews/patio-3-p1.webp",
-      "/club-previews/patio-3-1.webp"
+      "/club-previews/patio-3-1.webp",
+      "/club-previews/patio-set-ph1.webp#set",
+      "/club-previews/patio-set-ph2.webp#set",
+      "/photos/mk-patio-all.webp#set"
     ],
     "sort": 110
   },
@@ -816,10 +776,8 @@
     "free": false,
     "images": [
       "/club-previews/tribune-2-ph1.webp",
-      "/photos/mk-tribune-2.webp",
-      "/photos/mk-pink-trio.webp",
-      "/club-previews/tribune-2-p1.webp",
-      "/club-previews/tribune-2-1.webp"
+      "/club-previews/tribune-2-1.webp",
+      "/photos/mk-pink-trio.webp#set"
     ],
     "sort": 120
   },
@@ -838,8 +796,6 @@
     "free": false,
     "images": [
       "/club-previews/tribune-3-ph1.webp",
-      "/photos/mk-tribune-3.webp",
-      "/club-previews/tribune-3-p1.webp",
       "/club-previews/tribune-3-1.webp"
     ],
     "sort": 130
@@ -860,12 +816,7 @@
     "images": [
       "/club-previews/marquise-21-25-ph1.webp",
       "/club-previews/marquise-21-25-ph2.webp",
-      "/photos/mk-marquise-25.webp",
-      "/photos/mk-marquise-21.webp",
-      "/club-previews/marquise-21-25-p1.webp",
-      "/club-previews/marquise-21-25-p2.webp",
-      "/club-previews/marquise-21-25-1.webp",
-      "/club-previews/marquise-21-25-2.webp"
+      "/club-previews/marquise-21-25-1.webp"
     ],
     "sort": 140
   },
@@ -884,11 +835,8 @@
     "free": false,
     "images": [
       "/club-previews/marseille-21-25-ph1.webp",
-      "/club-previews/marseille-21-25-ph2.webp",
-      "/club-previews/marseille-21-25-p1.webp",
-      "/club-previews/marseille-21-25-p2.webp",
       "/club-previews/marseille-21-25-1.webp",
-      "/club-previews/marseille-21-25-2.webp"
+      "/club-previews/marseille-21-25-ph2.webp#set"
     ],
     "sort": 150
   },
@@ -905,7 +853,6 @@
     "free": false,
     "images": [
       "/club-previews/legs-babylon-ph1.webp",
-      "/club-previews/legs-babylon-p1.webp",
       "/club-previews/legs-babylon-1.webp",
       "/club-previews/legs-babylon-2.webp"
     ],
@@ -926,7 +873,6 @@
     "free": false,
     "images": [
       "/club-previews/legs-paris-ph1.webp",
-      "/club-previews/legs-paris-p1.webp",
       "/club-previews/legs-paris-1.webp",
       "/club-previews/legs-paris-2.webp"
     ],
@@ -945,7 +891,6 @@
     "free": false,
     "images": [
       "/club-previews/legs-florence-ph1.webp",
-      "/club-previews/legs-florence-p1.webp",
       "/club-previews/legs-florence-1.webp",
       "/club-previews/legs-florence-2.webp"
     ],
@@ -967,12 +912,13 @@
     "free": false,
     "images": [
       "/club-previews/crown-hooks-ph1.webp",
-      "/club-previews/crown-hooks-ph2.webp",
-      "/club-previews/crown-hooks-ph3.webp",
       "/club-previews/crown-hooks-ph4.webp",
-      "/club-previews/crown-hooks-1.webp",
+      "/club-previews/crown-adapter.webp",
+      "/club-previews/crown-hook.webp",
       "/club-previews/crown-hooks-2.webp",
-      "/club-previews/crown-hooks-3.webp"
+      "/club-previews/crown-hooks-1.webp",
+      "/club-previews/crown-hooks-ph2.webp#set",
+      "/club-previews/crown-hooks-ph3.webp#set"
     ],
     "sort": 190
   },
@@ -992,13 +938,14 @@
     "free": false,
     "images": [
       "/club-previews/crown-logo-ph2.webp",
-      "/club-previews/crown-logo-ph3.webp",
-      "/club-previews/crown-logo-ph4.webp",
-      "/club-previews/crown-logo-ph5.webp",
       "/club-previews/crown-logo-ph1.webp",
-      "/club-previews/crown-logo-1.webp",
+      "/club-previews/crown-adapter.webp",
+      "/club-previews/crown-logo-table.webp",
       "/club-previews/crown-logo-2.webp",
-      "/club-previews/crown-logo-3.webp"
+      "/club-previews/crown-logo-1.webp",
+      "/club-previews/crown-logo-ph3.webp#set",
+      "/club-previews/crown-logo-ph4.webp#set",
+      "/club-previews/crown-logo-ph5.webp#set"
     ],
     "sort": 200
   },
@@ -1008,26 +955,25 @@
     "slug": "leon",
     "title": "Леон",
     "titleEn": "Leon",
-    "description": "Отдельная модель вне конструктора: два подиума-полки на ножках с табличкой под логотип.\n\nВес: 561 г · Время печати: 15 ч\nГабариты готового изделия: 290 × 260 × 205 мм\nНужен клей: табличка-логотип\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
-    "descriptionEn": "A standalone model outside the constructor: two shelf podiums on legs with a logo plate.\n\nWeight: 561 g · Print time: 15 h\nFinished size: 290 × 260 × 205 mm\nGlue needed: logo plate\nMinimum build area: 300 × 300 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 10%, gyroid\n• Supports: none",
+    "description": "Отдельная модель вне конструктора: два подиума-полки на ножках с табличкой под логотип.\n\nВес: 561 г · Время печати: 15 ч\nГабариты готового изделия: 290 × 260 × 205 мм\nНужен клей: табличка-логотип\nМинимальная область печати: 300 × 300 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: отсутствуют",
+    "descriptionEn": "A standalone model outside the constructor: two shelf podiums on legs with a logo plate.\n\nWeight: 561 g · Print time: 15 h\nFinished size: 290 × 260 × 205 mm\nGlue needed: logo plate\nMinimum build area: 300 × 300 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2\n• Infill: 10%, gyroid\n• Supports: none",
     "badges": [
       "glue"
     ],
     "exclusive": true,
     "free": false,
     "images": [
-      "/photos/mk-leon-2.webp",
       "/photos/mk-leon-3.webp",
-      "/club-previews/leon-p1.webp",
       "/club-previews/leon-1.webp",
       "/club-previews/leon-2.webp",
-      "/club-previews/leon-3.webp"
+      "/club-previews/leon-3.webp",
+      "/photos/mk-leon-2.webp#set"
     ],
     "sort": 210
   },
   {
     "folder": "CACHETTE - Baguette",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "cachette-baguette",
     "title": "Cachette Baguette",
     "titleEn": "Cachette Baguette",
@@ -1049,7 +995,7 @@
   },
   {
     "folder": "CACHETTE - Cafe",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "cachette-cafe",
     "title": "Cachette Cafe",
     "titleEn": "Cachette Cafe",
@@ -1071,7 +1017,7 @@
   },
   {
     "folder": "CACHETTE - Circus",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "cachette-circus",
     "title": "Cachette Circus",
     "titleEn": "Cachette Circus",
@@ -1094,7 +1040,7 @@
   },
   {
     "folder": "CACHETTE - Column",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "cachette-column",
     "title": "Cachette Column",
     "titleEn": "Cachette Column",
@@ -1110,14 +1056,14 @@
     "images": [
       "/photos/cachette-columns-pastel.webp",
       "/photos/cachette-columns-vintage.webp",
-      "/photos/cachette-cherry-stand.webp",
-      "/club-previews/cachette-column-1.webp"
+      "/club-previews/cachette-column-1.webp",
+      "/photos/cachette-cherry-stand.webp#set"
     ],
     "sort": 30
   },
   {
     "folder": "Waffle Jewellery Tray",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "waffle-jewellery-tray",
     "title": "Waffle Jewellery Tray",
     "titleEn": "Waffle Jewellery Tray",
@@ -1134,7 +1080,7 @@
   },
   {
     "folder": "Waffle Round",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "waffle-round",
     "title": "Waffle Round",
     "titleEn": "Waffle Round",
@@ -1154,7 +1100,7 @@
   },
   {
     "folder": "Waffle Square",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "waffle-square",
     "title": "Waffle Square",
     "titleEn": "Waffle Square",
@@ -1174,7 +1120,7 @@
   },
   {
     "folder": "Waffle Tall",
-    "category": "organizers",
+    "category": "artdecor",
     "slug": "waffle-tall",
     "title": "Waffle Tall",
     "titleEn": "Waffle Tall",
@@ -1198,8 +1144,8 @@
     "slug": "wheel-carnival",
     "title": "Колесо Фортуны «Карнавал»",
     "titleEn": "Wheel of Fortune “Carnival”",
-    "description": "Колесо фортуны «Карнавал» — арт-объект для витрины, праздника или мероприятия: настоящее вращающееся колесо на подшипнике со стрелкой и цветными секциями. Эксклюзив категории «Арт-декор».\n\nВес: 189 г · Время печати: 5,5 ч\nНужен клей: склеиваются все элементы · AMS\nДополнительно понадобится: подшипник 625Z (автомобильный) — внутренний диаметр 5 мм, внешний 16 мм, ширина 5 мм\nПеред сборкой проверьте соединения: секции идут в трёх вариантах посадки (part 7.1–7.3)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3–4 (по желанию)\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: древовидные\n\nСборка:\n1. Секции (part 7.1, 7.2 или 7.3 — выберите после теста соединения: зависит от типа и усадки пластика и точности принтера) вставьте в пазы колеса (part 1) вокруг бортика, при необходимости склейте.\n2. Разделители (part 8) вставьте в отверстия с задней части, посадочную площадку приклейте к колесу (part 1).\n3. Шарики (part 9) наденьте на разделители (part 8). Если резьба держит плохо — склейте.\n4. Подшипник 625Z наденьте на штифт центрального диска (part 4), аккуратно склеив внутреннюю часть подшипника со штифтом.\n5. Штифт (part 4) с подшипником вставьте в отверстие колеса (part 1) со стороны бортика, оставив зазор ~1 мм между бортиком и поверхностью штифта.\n6. Ножку (part 3) вставьте в подставку (part 2).\n7. Проклейте обратную сторону штифта (part 4) и вставьте колесо со штифтом в центральный паз ножки (part 3) до упора. Подшипник должен быть плотно прижат ножкой и центральным диском.\n8. Стрелочку (part 6) наденьте на штифт (part 5), проклеив место соединения, и прижмите до упора.\n9. Штифт (part 5) со стрелочкой установите на верхний штифт ножки (part 3), проклеив соединение. ВАЖНО: стрелка — под углом 35–45° вправо относительно всей конструкции, чтобы колесо крутилось корректно. Перед склейкой проверьте угол без клея: придерживая штифт рукой, вращайте колесо по часовой стрелке.",
-    "descriptionEn": "Wheel of Fortune “Carnival” — an art piece for a shop window, party or event: a real spinning wheel on a bearing with a pointer and colourful sections. The exclusive of the Art decor category.\n\nWeight: 189 g · Print time: 5.5 h\nGlue needed: all parts are glued · AMS\nYou will also need: a 625Z bearing (automotive) — inner diameter 5 mm, outer 16 mm, width 5 mm\nCheck the joints before assembly: the sections come in three fit variants (part 7.1–7.3)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3–4 (optional)\n• Infill: 10%, gyroid\n• Supports: tree\n\nAssembly:\n1. Insert the sections (part 7.1, 7.2 or 7.3 — choose after a fit test: it depends on the filament type and shrinkage and on your printer’s accuracy) into the slots of the wheel (part 1) around the rim; glue if needed.\n2. Insert the dividers (part 8) into the holes from the back and glue their seats to the wheel (part 1).\n3. Put the balls (part 9) on the dividers (part 8). If the thread holds poorly, glue them.\n4. Put the 625Z bearing on the pin of the central disc (part 4), carefully gluing the inner ring of the bearing to the pin.\n5. Insert the pin (part 4) with the bearing into the hole of the wheel (part 1) from the rim side, leaving a ~1 mm gap between the rim and the pin surface.\n6. Insert the leg (part 3) into the base (part 2).\n7. Glue the back of the pin (part 4) and push the wheel with the pin into the central slot of the leg (part 3) all the way. The bearing must be pressed tightly between the leg and the central disc.\n8. Put the pointer (part 6) on the pin (part 5), gluing the joint, and press it all the way.\n9. Mount the pin (part 5) with the pointer on the top pin of the leg (part 3), gluing the joint. IMPORTANT: the pointer must be at 35–45° to the right relative to the whole structure so the wheel spins correctly. Before gluing, check the angle without glue: hold the pin and spin the wheel clockwise.",
+    "description": "Колесо фортуны «Карнавал» — арт-объект для витрины, праздника или мероприятия: настоящее вращающееся колесо на подшипнике со стрелкой и цветными секциями. Эксклюзив категории «Арт-декор и органайзеры»: открывается, когда получены все остальные модели категории.\n\nВес: 189 г · Время печати: 5,5 ч\nНужен клей: склеиваются все элементы · AMS\nДополнительно понадобится: подшипник 625Z (автомобильный) — внутренний диаметр 5 мм, внешний 16 мм, ширина 5 мм\nПеред сборкой проверьте соединения: секции идут в трёх вариантах посадки (part 7.1–7.3)\nМинимальная область печати: 256 × 256 мм (подходит для большинства стандартных 3D-принтеров)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 3–4 (по желанию)\n• Заполнение: 10%, гироид (Gyroid)\n• Поддержки: древовидные\n\nСборка:\n1. Секции (part 7.1, 7.2 или 7.3 — выберите после теста соединения: зависит от типа и усадки пластика и точности принтера) вставьте в пазы колеса (part 1) вокруг бортика, при необходимости склейте.\n2. Разделители (part 8) вставьте в отверстия с задней части, посадочную площадку приклейте к колесу (part 1).\n3. Шарики (part 9) наденьте на разделители (part 8). Если резьба держит плохо — склейте.\n4. Подшипник 625Z наденьте на штифт центрального диска (part 4), аккуратно склеив внутреннюю часть подшипника со штифтом.\n5. Штифт (part 4) с подшипником вставьте в отверстие колеса (part 1) со стороны бортика, оставив зазор ~1 мм между бортиком и поверхностью штифта.\n6. Ножку (part 3) вставьте в подставку (part 2).\n7. Проклейте обратную сторону штифта (part 4) и вставьте колесо со штифтом в центральный паз ножки (part 3) до упора. Подшипник должен быть плотно прижат ножкой и центральным диском.\n8. Стрелочку (part 6) наденьте на штифт (part 5), проклеив место соединения, и прижмите до упора.\n9. Штифт (part 5) со стрелочкой установите на верхний штифт ножки (part 3), проклеив соединение. ВАЖНО: стрелка — под углом 35–45° вправо относительно всей конструкции, чтобы колесо крутилось корректно. Перед склейкой проверьте угол без клея: придерживая штифт рукой, вращайте колесо по часовой стрелке.",
+    "descriptionEn": "Wheel of Fortune “Carnival” — an art piece for a shop window, party or event: a real spinning wheel on a bearing with a pointer and colourful sections. The exclusive of the Art decor & organizers category: it opens once you have all the other models in the category.\n\nWeight: 189 g · Print time: 5.5 h\nGlue needed: all parts are glued · AMS\nYou will also need: a 625Z bearing (automotive) — inner diameter 5 mm, outer 16 mm, width 5 mm\nCheck the joints before assembly: the sections come in three fit variants (part 7.1–7.3)\nMinimum build area: 256 × 256 mm (fits most standard 3D printers)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 3–4 (optional)\n• Infill: 10%, gyroid\n• Supports: tree\n\nAssembly:\n1. Insert the sections (part 7.1, 7.2 or 7.3 — choose after a fit test: it depends on the filament type and shrinkage and on your printer’s accuracy) into the slots of the wheel (part 1) around the rim; glue if needed.\n2. Insert the dividers (part 8) into the holes from the back and glue their seats to the wheel (part 1).\n3. Put the balls (part 9) on the dividers (part 8). If the thread holds poorly, glue them.\n4. Put the 625Z bearing on the pin of the central disc (part 4), carefully gluing the inner ring of the bearing to the pin.\n5. Insert the pin (part 4) with the bearing into the hole of the wheel (part 1) from the rim side, leaving a ~1 mm gap between the rim and the pin surface.\n6. Insert the leg (part 3) into the base (part 2).\n7. Glue the back of the pin (part 4) and push the wheel with the pin into the central slot of the leg (part 3) all the way. The bearing must be pressed tightly between the leg and the central disc.\n8. Put the pointer (part 6) on the pin (part 5), gluing the joint, and press it all the way.\n9. Mount the pin (part 5) with the pointer on the top pin of the leg (part 3), gluing the joint. IMPORTANT: the pointer must be at 35–45° to the right relative to the whole structure so the wheel spins correctly. Before gluing, check the angle without glue: hold the pin and spin the wheel clockwise.",
     "badges": [
       "glue",
       "ams",
@@ -1208,6 +1154,7 @@
     "exclusive": true,
     "free": false,
     "images": [
+      "/club-previews/wheel-carnival-ph1.webp",
       "/club-previews/wheel-carnival-1.webp",
       "/club-previews/wheel-carnival-2.webp",
       "/club-previews/wheel-carnival-3.webp"
@@ -1215,79 +1162,39 @@
     "sort": 0
   },
   {
-    "folder": "Атриум",
+    "folder": "Одиссея",
     "category": "collections",
-    "slug": "odyssey-atrium",
-    "title": "Атриум",
-    "titleEn": "Atrium",
-    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес: 49 г · Время печати: 2 ч\nБез клея\nРекомендуем принтер CoreXY\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные, выставлены вручную — уже в 3mf",
-    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight: 49 g · Print time: 2 h\nNo glue\nCoreXY printer recommended\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree, placed manually — already in the 3mf",
+    "slug": "odyssey",
+    "title": "Одиссея",
+    "titleEn": "Odyssey",
+    "description": "Время стирает всё случайное, оставляя только то, в чём был замысел и характер. Мы знаем античность по руинам великих городов и страницам хроник. «Одиссея» создана с той же идеей: чтобы ваш продукт не просто стоял на прилавке, а оставался в памяти как часть красивой истории. Стойки, которые превращают обычную выкладку мастера в собственную историю бренда.\n\nКоллекция продаётся целиком: в архиве все 5 позиций, каждая деталь печатается в свой цвет.\n\nСостав коллекции:\n\n1. Персеполь — двухъярусная витрина-прилавок с маркизой и подвесной вывеской, вдохновлённая восточными базарами Персии. Вместительная и устойчивая — для выкладки на ярмарках, маркетах и дегустациях.\nГабариты: 33,5 × 14,5 × 42 см (ш × г × в). Полка 1 — 31 × 14 см (высота этажа 3 см), полка 2 — 31 × 10 см (высота этажа 18,5 см).\n725 г · 21,5 ч печати · нужен клей · AMS\n\n2. Эллада — двухъярусный стеллаж с фигурным фронтоном, как фасады греческих храмов и античные библиотеки. Боковые опоры — стопки книг, стоящих друг на друге.\nГабариты: 37,5 × 13,5 × 39 см (ш × г × в). Полка 1 — 31 × 13 см (высота этажа 7,5 см), полка 2 — 31 × 10 см (высота этажа 22 см).\n865 г · 25 ч печати · нужен клей · AMS\n\n3. Помпеи-10 и 4. Помпеи-14 — разноуровневые столики-колонны с волнистым краем столешниц, отсылающие к сводам Древнего Рима. Можно ставить по отдельности или собрать в сет.\nПомпеи-10: Ø 10 см, высота 6 см · 80 г · 2,5 ч · без клея\nПомпеи-14: Ø 14 см, высота 10 см · 173 г · 4,5 ч · без клея\n\n5. Атриум — завершает выкладку в едином стиле: для блоттеров и мелочей на маркете, а на рабочем столе — органайзер для кистей и ручек.\nРазмер: 7 × 6 см · 49 г · 2 ч · без клея, рекомендуем принтер CoreXY. Поддержки выставлены вручную — уже в 3mf.\n\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные",
+    "descriptionEn": "Time erases everything accidental, leaving only what had intent and character. We know antiquity through the ruins of great cities and the pages of chronicles. “Odyssey” was created with the same idea: so that your product doesn't just sit on the counter but stays in memory as part of a beautiful story. Displays that turn an ordinary maker's table into your brand's own story.\n\nThe collection is sold as a whole: the archive contains all 5 pieces, and every part is printed in its own colour.\n\nWhat's in the collection:\n\n1. Persepolis — a two-tier counter display with an awning and a hanging sign, inspired by the bazaars of ancient Persia. Roomy and stable — for fairs, markets and tastings.\nSize: 33.5 × 14.5 × 42 cm (W × D × H). Shelf 1 — 31 × 14 cm (3 cm clearance), shelf 2 — 31 × 10 cm (18.5 cm clearance).\n725 g · 21.5 h print · glue needed · AMS\n\n2. Hellas — a two-tier shelf with a shaped pediment, like the façades of Greek temples and ancient libraries. The side supports are stacks of books.\nSize: 37.5 × 13.5 × 39 cm (W × D × H). Shelf 1 — 31 × 13 cm (7.5 cm clearance), shelf 2 — 31 × 10 cm (22 cm clearance).\n865 g · 25 h print · glue needed · AMS\n\n3. Pompeii-10 and 4. Pompeii-14 — column stands of different heights with scalloped tops, a nod to the vaults of Ancient Rome. Use them separately or as a set.\nPompeii-10: Ø 10 cm, height 6 cm · 80 g · 2.5 h · no glue\nPompeii-14: Ø 14 cm, height 10 cm · 173 g · 4.5 h · no glue\n\n5. Atrium — completes the display in the same style: for blotters and small items at a market, and a desk organiser for brushes and pens.\nSize: 7 × 6 cm · 49 g · 2 h · no glue, CoreXY printer recommended. Supports placed manually — already in the 3mf.\n\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree",
     "badges": [
+      "glue",
+      "ams",
       "xycore"
     ],
     "exclusive": false,
     "free": false,
     "images": [
+      "/club-previews/odyssey-ph1.webp",
+      "/club-previews/odyssey-ph2.webp",
+      "/club-previews/odyssey-ph3.webp",
+      "/club-previews/odyssey-ph4.webp",
+      "/club-previews/odyssey-ph5.webp",
+      "/club-previews/odyssey-ph6.webp",
+      "/club-previews/odyssey-ph7.webp",
+      "/club-previews/odyssey-ph8.webp",
+      "/club-previews/odyssey-ph9.webp",
+      "/club-previews/odyssey-ph10.webp",
+      "/club-previews/odyssey-ph11.webp",
+      "/club-previews/odyssey-ph12.webp",
+      "/club-previews/odyssey-ellada-r.webp",
+      "/club-previews/odyssey-persepolis-r.webp",
+      "/club-previews/odyssey-pompeii-14-r.webp",
+      "/club-previews/odyssey-pompeii-10-r.webp",
       "/club-previews/odyssey-atrium-1.webp"
     ],
     "sort": 0
-  },
-  {
-    "folder": "Персеполь",
-    "category": "collections",
-    "slug": "odyssey-persepolis",
-    "title": "Персеполь",
-    "titleEn": "Persepolis",
-    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес: 725 г · Время печати: 21,5 ч\nГабариты: 33,5 × 14,5 × 42 см\nНужен клей · AMS\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные",
-    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight: 725 g · Print time: 21.5 h\nDimensions: 33.5 × 14.5 × 42 cm\nGlue needed · AMS\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree",
-    "badges": [
-      "glue",
-      "ams"
-    ],
-    "exclusive": false,
-    "free": false,
-    "images": [
-      "/club-previews/odyssey-persepolis-1.webp",
-      "/club-previews/odyssey-persepolis-2.webp"
-    ],
-    "sort": 10
-  },
-  {
-    "folder": "Помпеи",
-    "category": "collections",
-    "slug": "odyssey-pompeii",
-    "title": "Помпеи",
-    "titleEn": "Pompeii",
-    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес и время печати:\nПомпеи-10 — 80 г, 2,5 ч\nПомпеи-14 — 173 г, 4,5 ч\nГабариты: Ø 10 см, высота 6 см; Ø 14 см, высота 10 см\nБез клея\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные",
-    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight and print time:\nPompeii-10 — 80 g, 2.5 h\nPompeii-14 — 173 g, 4.5 h\nDimensions: Ø 10 cm, height 6 cm; Ø 14 cm, height 10 cm\nNo glue\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree",
-    "badges": [],
-    "exclusive": false,
-    "free": false,
-    "images": [
-      "/club-previews/odyssey-pompeii-1.webp",
-      "/club-previews/odyssey-pompeii-2.webp",
-      "/club-previews/odyssey-pompeii-3.webp"
-    ],
-    "sort": 20
-  },
-  {
-    "folder": "Эллада",
-    "category": "collections",
-    "slug": "odyssey-ellada",
-    "title": "Эллада",
-    "titleEn": "Hellas",
-    "description": "Модель из коллекции «Одиссея» — витрины-книжные полки с античными мотивами, каждая деталь красится в свой цвет.\n\nВес: 865 г · Время печати: 25 ч\nГабариты: 37,5 × 13,5 × 39 см\nНужен клей · AMS\nМинимальная область печати: 330 × 320 мм (для принтеров с увеличенной областью печати)\n\nРекомендуемые настройки печати (проверено на Bambu Lab P2S, A1, A2L):\n• Материал: PLA\n• Сопло: 0,4 мм\n• Высота слоя: 0,2 мм\n• Количество стенок (периметров): 2–4 (в зависимости от модели)\n• Заполнение: 8–10%, гироид (Gyroid)\n• Поддержки: древовидные",
-    "descriptionEn": "A model from the “Odyssey” collection — book-shelf displays with antique motifs; every part can be printed in its own colour.\n\nWeight: 865 g · Print time: 25 h\nDimensions: 37.5 × 13.5 × 39 cm\nGlue needed · AMS\nMinimum build area: 330 × 320 mm (for printers with a large build plate)\n\nRecommended print settings (tested on Bambu Lab P2S, A1, A2L):\n• Material: PLA\n• Nozzle: 0.4 mm\n• Layer height: 0.2 mm\n• Walls (perimeters): 2–4 (depending on the model)\n• Infill: 8–10%, gyroid\n• Supports: tree",
-    "badges": [
-      "glue",
-      "ams"
-    ],
-    "exclusive": false,
-    "free": false,
-    "images": [
-      "/club-previews/odyssey-ellada-1.webp",
-      "/club-previews/odyssey-ellada-2.webp"
-    ],
-    "sort": 30
   }
 ]

@@ -354,8 +354,12 @@ model ClubModel {
   free          Boolean  @default(false)
   /// метки: glue, lsize, wrench, xycore, noams, ams
   badges        String[]
-  /// фото: /uploads/club/…
+  /// фото: /uploads/club/… или /club-previews/…; «#set» в конце — комбинация с другими моделями (подпись на фото)
   images        String[]
+  /// фото меняли в админке — импорт (club-import.mjs) их больше не перезаписывает
+  imagesManual  Boolean  @default(false)
+  /// название, описания, метки, категорию меняли в админке — импорт их больше не перезаписывает
+  textsManual   Boolean  @default(false)
   /// файлы [{ name, path, size }] — лежат в UPLOAD_DIR/club-files, наружу не отдаются
   files         Json     @default("[]")
   active        Boolean  @default(true)

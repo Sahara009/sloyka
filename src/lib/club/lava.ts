@@ -23,7 +23,7 @@ export async function lavaInvoice(p: {
   kind: "personal" | "extra";
   email: string;
   currency: "RUB" | "USD";
-  lang: "ru" | "en";
+  lang: string;
   returnUrl: string;
 }): Promise<{ id: string; paymentUrl: string; amount?: number }> {
   // цена «по запросу через API» — только для доп. билета и только если так настроено в Лаве
@@ -39,7 +39,7 @@ export async function lavaInvoice(p: {
       currency: p.currency,
       ...(amount ? { amount } : {}),
       periodicity: p.kind === "personal" ? "MONTHLY" : "ONE_TIME",
-      buyerLanguage: p.lang === "en" ? "EN" : "RU",
+      buyerLanguage: p.lang === "ru" ? "RU" : "EN",
       successful_return_url: p.returnUrl,
       failure_return_url: p.returnUrl,
       cancel_return_url: p.returnUrl,

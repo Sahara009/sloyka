@@ -20,6 +20,8 @@ import { productBySlug } from "@/data/products";
 import { legVisuals, podiumVisuals } from "@/data/visuals";
 import { crownKinds, diademInserts, srSrc, type CrownKind, type DiademInsert } from "@/data/stand-renders";
 import { StandView, type StandPin } from "./StandView";
+import { Fullscreen } from "./Fullscreen";
+import { fmtSize, standSize } from "@/data/market-size";
 import { HomeStack } from "./HomeStack";
 import { useCart } from "@/components/cart/CartProvider";
 import { dropEditParam, editKeyFromUrl } from "@/lib/cart-share";
@@ -372,6 +374,9 @@ function HomeBuilder() {
           <HomeStack key={`${podium}-${mainLeg}-${topLeg}-${extra}`} podium={podium} leg={mainLeg} top={topLeg} extra={extra} colors={colors} />
 
           <span className="cfg__height">{P.diameter ? `⌀ ${P.diameter} см · ` : ""}↕ {height} см</span>
+          <Fullscreen bg="bg-stripes-blue" caption={`${name} · ${P.diameter ? `⌀ ${P.diameter} см · ` : ""}↕ ${height} см`}>
+            <HomeStack className="cfg-full__home" podium={podium} leg={mainLeg} top={topLeg} extra={extra} colors={colors} />
+          </Fullscreen>
         </div>
         <p className="cfg__name">{name}</p>
         <p className="muted small center">Превью собрано из фото деталей. Оттенок на экране может немного отличаться от пластика.</p>
@@ -780,6 +785,21 @@ function MarketBuilder() {
     </ol>
   );
 
+  const standProps = {
+    base: baseId,
+    slots,
+    inserts,
+    colors: {
+      legs: color,
+      slots: slots.map((_, k) => slotColors[k] ?? color),
+      logo: baseId === "paris" && giftLogo ? extraColors.logo : null, // подложка Парижа — только с логотипом, свой цвет
+      crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2, kind: crownKind, deco: extraColors.deco, frame: extraColors.frame } : null,
+      diadem: slots[0] === "diadem" ? { l: insColor("l"), r: insColor("r") } : null,
+    },
+  };
+  // общие габариты собранного стенда (заказчик, 20.12)
+  const sizeText = fmtSize(standSize({ base: baseId, slots, crown: withCrown ? crownKind : null, inserts: slots[0] === "diadem" ? inserts : undefined }));
+
   return (
     <div className="cfg__layout">
       <div className={`cfg__stage-wrap ${step === "podiums" ? "has-tiers" : ""} ${step === "color" ? "is-paint" : ""}`}>
@@ -789,19 +809,15 @@ function MarketBuilder() {
               label={`Стенд ${base.name}`}
               pins={step === "color" && showPins ? pinsOf() : undefined}
               onPin={(id) => setPaint(id)}
-              base={baseId}
-              slots={slots}
-              inserts={inserts}
-              colors={{
-                legs: color,
-                slots: slots.map((_, k) => slotColors[k] ?? color),
-                logo: baseId === "paris" && giftLogo ? extraColors.logo : null, // подложка Парижа — только с логотипом, свой цвет
-                crown: withCrown ? { post: extraColors.crown, cap1: extraColors.cap1, cap2: extraColors.cap2, kind: crownKind, deco: extraColors.deco, frame: extraColors.frame } : null,
-                diadem: slots[0] === "diadem" ? { l: insColor("l"), r: insColor("r") } : null,
-              }}
+              {...standProps}
             />
           </div>
           <span className="cfg__height">{picked.length ? `${picked.length} ${picked.length === 1 ? "подиум" : picked.length < 5 ? "подиума" : "подиумов"}` : "без подиумов"}</span>
+          {step !== "color" && (
+            <Fullscreen bg="bg-stripes-sage" caption={`Стенд ${base.name} · ≈ ${sizeText}`}>
+              <StandView label={`Стенд ${base.name}`} {...standProps} />
+            </Fullscreen>
+          )}
           {step === "color" && (
             <button type="button" className={`cfg__pins-toggle ${showPins ? "is-on" : ""}`} aria-pressed={showPins} onClick={() => setShowPins((v) => !v)}>
               {showPins ? "Готово" : "Красить по картинке"}
@@ -809,6 +825,9 @@ function MarketBuilder() {
           )}
         </div>
         <p className="cfg__name">Стенд {base.name}</p>
+        <p className="cfg__size">
+          Габариты (Ш × Г × В): <b>≈ {sizeText}</b>
+        </p>
         {step === "podiums" && tierList("tier-strip", true)}
       </div>
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { logout } from "@/app/club/actions";
 import { t, type Lang } from "@/lib/club/i18n";
 
-/** Шапка клуба — своя, отдельно от магазина. Переключателя языка нет: язык фиксируется при регистрации (18.12) */
+/** Шапка клуба — своя, отдельно от магазина. Язык меняется в подвале (LangSwitch) */
 export function ClubHeader({ lang, loggedIn }: { lang: Lang; loggedIn: boolean }) {
   return (
     <header className="club-head">
@@ -11,6 +11,7 @@ export function ClubHeader({ lang, loggedIn }: { lang: Lang; loggedIn: boolean }
       </Link>
       <nav className="club-head__nav">
         <Link href="/club/models">{t(lang, "models")}</Link>
+        <Link href="/club/collections">{t(lang, "collections")}</Link>
         <Link href="/club/tariffs">{t(lang, "tariffs")}</Link>
         <Link href={loggedIn ? "/club/account" : "/club/login"}>{loggedIn ? t(lang, "account") : t(lang, "login")}</Link>
       </nav>

@@ -3,14 +3,13 @@
  * Английская версия — перевод для удобства; при расхождениях действует русский текст.
  * Меняется здесь: новая редакция — поменять OFFER_VERSION (она записывается в согласие на автоплатёж).
  */
-import type { Lang } from "./i18n";
 
 export const OFFER_VERSION = "2026-12-19";
 export const CONSENT_VERSION = "2026-12-19";
 
 type Doc = { title: string; subtitle: string; sections: { h: string; p: string[] }[] };
 
-export const OFFER: Record<Lang, Doc> = {
+export const OFFER: { ru: Doc; en: Doc } = {
   "ru": {
     "title": "Лицензионный договор на 3D-модели",
     "subtitle": "Публичная оферта Sloyka Club",
@@ -262,7 +261,7 @@ export const OFFER: Record<Lang, Doc> = {
 };
 
 /** Текст согласия плательщика на автоплатежи (п. 7.2) — показывается у кнопки оплаты подписки */
-export const CONSENT_TEXT: Record<Lang, string> = {
+export const CONSENT_TEXT: { ru: string; en: string } = {
   ru: OFFER.ru.sections[6].p[2].replace(/^«|»$/g, ""),
   en: OFFER.en.sections[6].p[2].replace(/^“|”$/g, ""),
 };

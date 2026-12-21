@@ -4,9 +4,10 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { db } from "@/lib/server/db";
 import { site } from "@/lib/format";
-import { clearSession, currentMember, deliver, memberLang, memberState, requestLogin, sendCancelConfirmation, verifyCode } from "@/lib/club/server";
+import { clearSession, clubLang, currentMember, deliver, memberLang, memberState, requestLogin, sendCancelConfirmation, verifyCode } from "@/lib/club/server";
 import { CONSENT_VERSION } from "@/lib/club/offer";
-import { currencyFor, isLang } from "@/lib/club/i18n";
+import { cookies } from "next/headers";
+import { currencyFor, isCountry, isLang, LANG_COOKIE, type Lang } from "@/lib/club/i18n";
 import { normEmail, okEmail } from "@/lib/club/rules";
 import { lavaCancel, lavaInvoice, lavaReady } from "@/lib/club/lava";
 import { smtpConfig } from "@/lib/club/smtp";
@@ -18,6 +19,18 @@ const from = (fd: FormData, fallback: string) => {
   const p = String(fd.get("from") ?? "");
   return /^\/club(\/[\w\-/]*)?$/.test(p) ? p : fallback;
 };
+
+/* ---------- язык интерфейса (19.12) ---------- */
+/** Выбор языка: гостю — cookie на год, участнику — ещё и в профиль. Валюта от языка не зависит. */
+export async function setLang(fd: FormData) {
+  const lang = String(fd.get("lang") ?? "");
+  const to = from(fd, "/club");
+  if (!isLang(lang)) redirect(to);
+  (await cookies()).set(LANG_COOKIE, lang, { path: "/", maxAge: 365 * 86400, sameSite: "lax", httpOnly: true, secure: process.env.NODE_ENV === "production" });
+  const m = await currentMember();
+  if (m && m.lang !== lang) await db().clubMember.update({ where: { id: m.id }, data: { lang } });
+  redirect(to);
+}
 
 /* ---------- вход и регистрация ---------- */
 /** Cloudflare Turnstile — включается ключами TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY; без них проверка пропускается */
@@ -46,13 +59,14 @@ export async function login(fd: FormData) {
   if (!okEmail(email)) back(page, { e: "badEmail" });
   if (!(await turnstileOk(fd, ip))) back(page, { e: "botCheck", email });
   if (!smtpConfig()) back(page, { e: "mailNotReady" });
-  let reg: { country: string; lang: "ru" | "en"; news: boolean } | undefined;
+  let reg: { country: string; lang: Lang; news: boolean } | undefined;
   if (mode === "register") {
-    // язык выбирается один раз при регистрации и фиксирует тарифы: русский — Россия и рубли, английский — доллары
-    const lang = String(fd.get("lang") ?? "");
-    if (!isLang(lang)) back(page, { e: "needLang", email });
+    // страна выбирается один раз при регистрации и фиксирует валюту: Россия — рубли, остальные — доллары (19.12).
+    // Язык аккаунта — тот, на котором сейчас интерфейс (выбран на экране языка).
+    const country = String(fd.get("country") ?? "");
+    if (!isCountry(country)) back(page, { e: "needCountry", email });
     if (fd.get("agree") !== "on") back(page, { e: "needAgree", email });
-    reg = { country: lang === "ru" ? "RU" : "INT", lang: lang as "ru" | "en", news: fd.get("news") === "on" };
+    reg = { country, lang: await clubLang(null), news: fd.get("news") === "on" };
   }
   let r: "sent" | "unknown" | "often";
   try {

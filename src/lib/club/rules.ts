@@ -11,14 +11,14 @@
 
 export const CATEGORIES = [
   // порядок — как у заказчика (18.12)
-  { id: "podiums", ru: "Подиумы", en: "Podiums", collection: false },
-  { id: "cakes", ru: "Столики для тортов", en: "Cake stands", collection: false },
-  { id: "modular", ru: "Модульные столики", en: "Modular tables", collection: false },
-  { id: "stands", ru: "Модульные стойки", en: "Modular stands", collection: false },
-  { id: "artdecor", ru: "Арт-декор", en: "Art decor", collection: false },
-  { id: "organizers", ru: "Органайзеры", en: "Organizers", collection: false },
+  { id: "podiums", ru: "Подиумы", en: "Podiums", es: "Podios", de: "Podeste", fr: "Podiums", it: "Podi", pt: "Pódios", tr: "Podyumlar", collection: false },
+  { id: "cakes", ru: "Столики для тортов", en: "Cake stands", es: "Soportes para tartas", de: "Tortenständer", fr: "Présentoirs à gâteaux", it: "Alzate per torte", pt: "Suportes para bolo", tr: "Pasta standları", collection: false },
+  { id: "modular", ru: "Модульные столики", en: "Modular tables", es: "Mesas modulares", de: "Modulare Tische", fr: "Tables modulaires", it: "Tavolini modulari", pt: "Mesas modulares", tr: "Modüler masalar", collection: false },
+  { id: "stands", ru: "Модульные стойки", en: "Modular stands", es: "Expositores modulares", de: "Modulare Displays", fr: "Présentoirs modulaires", it: "Espositori modulari", pt: "Expositores modulares", tr: "Modüler standlar", collection: false },
+  // одна категория: «Арт-декор и органайзеры», эксклюзив — Колесо «Карнавал» (Сергей, 19.12)
+  { id: "artdecor", ru: "Арт-декор и органайзеры", en: "Art decor & organizers", es: "Arte decorativo y organizadores", de: "Art-Deko & Organizer", fr: "Art déco et rangements", it: "Art decor e organizer", pt: "Arte decorativa e organizadores", tr: "Sanat dekoru ve düzenleyiciler", collection: false },
   // коллекции (капсулы: «Одиссея» и др.) — не по подписке, покупаются отдельно; продажа — следующим этапом
-  { id: "collections", ru: "Коллекции", en: "Collections", collection: true },
+  { id: "collections", ru: "Коллекции", en: "Collections", es: "Colecciones", de: "Kollektionen", fr: "Collections", it: "Collezioni", pt: "Coleções", tr: "Koleksiyonlar", collection: true },
 ] as const;
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
 export const isCategory = (v: unknown): v is CategoryId => CATEGORIES.some((c) => c.id === v);
@@ -33,19 +33,65 @@ export const TIERS: Record<TierId, { limit: number; extraMax: number; open: bool
 
 /** Метки моделей: значок на фото + строка в описании */
 export const BADGES = {
-  glue: { ru: "Клей", en: "Glue", hint: { ru: "Модель требует склейки", en: "The model needs gluing" } },
-  lsize: { ru: "L-size", en: "L-size", hint: { ru: "Печать на большой области 32×33 см — не подойдёт для маленьких принтеров", en: "Needs a large 32×33 cm build plate — not for small printers" } },
+  glue: {
+    ru: "Клей", en: "Glue", es: "Pegamento", de: "Kleber", fr: "Colle", it: "Colla", pt: "Cola", tr: "Yapıştırıcı",
+    hint: { ru: "Модель требует склейки", en: "The model needs gluing", es: "El modelo necesita pegarse", de: "Das Modell muss geklebt werden", fr: "Le modèle doit être collé", it: "Il modello va incollato", pt: "O modelo precisa ser colado", tr: "Model yapıştırma gerektirir" },
+  },
+  lsize: {
+    ru: "L-size", en: "L-size", es: "L-size", de: "L-size", fr: "L-size", it: "L-size", pt: "L-size", tr: "L-size",
+    hint: {
+      ru: "Печать на большой области 32×33 см — не подойдёт для маленьких принтеров",
+      en: "Needs a large 32×33 cm build plate — not for small printers",
+      es: "Necesita una cama grande de 32×33 cm: no sirve para impresoras pequeñas",
+      de: "Braucht ein großes Druckbett von 32×33 cm – nicht für kleine Drucker",
+      fr: "Nécessite un grand plateau de 32×33 cm — pas pour les petites imprimantes",
+      it: "Serve un piano di stampa grande, 32×33 cm: non adatto alle stampanti piccole", pt: "Precisa de uma mesa grande de 32×33 cm — não serve para impressoras pequenas", tr: "32×33 cm büyük baskı tablası gerekir — küçük yazıcılar için uygun değil",
+    },
+  },
   wrench: {
-    ru: "Тест соединения",
-    en: "Fit test",
+    ru: "Тест соединения", en: "Fit test", es: "Prueba de encaje", de: "Passungstest", fr: "Test d’assemblage", it: "Test di incastro", pt: "Teste de encaixe", tr: "Geçme testi",
     hint: {
       ru: "Несколько профилей соединения: перед печатью распечатайте тестовый образец на своём принтере и пластике и выберите подходящий профиль",
       en: "Several joint profiles: print the test piece on your printer and filament first and pick the profile that fits",
+      es: "Varios perfiles de unión: imprime primero la pieza de prueba con tu impresora y filamento y elige el perfil que encaje",
+      de: "Mehrere Verbindungsprofile: Drucke zuerst das Testteil mit deinem Drucker und Filament und wähle das passende Profil",
+      fr: "Plusieurs profils d’assemblage : imprimez d’abord la pièce test avec votre imprimante et votre filament, puis choisissez le profil qui convient",
+      it: "Diversi profili di incastro: stampa prima il pezzo di prova con la tua stampante e il tuo filamento e scegli il profilo adatto", pt: "Vários perfis de encaixe: imprima antes a peça de teste com a sua impressora e o seu filamento e escolha o perfil que encaixa", tr: "Birkaç geçme profili var: önce kendi yazıcınız ve filamentinizle test parçasını basın, uyan profili seçin",
     },
   },
-  xycore: { ru: "CoreXY", en: "CoreXY", hint: { ru: "Для лучшего качества рекомендуем принтеры CoreXY (не «дрыгостолы»)", en: "Best printed on CoreXY printers (not bed-slingers)" } },
-  noams: { ru: "Без AMS", en: "No AMS", hint: { ru: "Модель разделена на цветные детали — можно печатать без AMS, по отдельности", en: "Split into colour parts — print them separately, no AMS needed" } },
-  ams: { ru: "AMS", en: "AMS", hint: { ru: "Печать в двух и более цветах со сменой филамента (AMS)", en: "Multi-colour print with filament changes (AMS)" } },
+  xycore: {
+    ru: "CoreXY", en: "CoreXY", es: "CoreXY", de: "CoreXY", fr: "CoreXY", it: "CoreXY", pt: "CoreXY", tr: "CoreXY",
+    hint: {
+      ru: "Для лучшего качества рекомендуем принтеры CoreXY (не «дрыгостолы»)",
+      en: "Best printed on CoreXY printers (not bed-slingers)",
+      es: "Para mejor calidad recomendamos impresoras CoreXY (no de cama móvil)",
+      de: "Am besten auf CoreXY-Druckern (keine Bettschubser)",
+      fr: "Meilleur résultat sur imprimantes CoreXY (pas à plateau mobile)",
+      it: "Per la migliore qualità consigliamo stampanti CoreXY (non a piatto mobile)", pt: "Para melhor qualidade, recomendamos impressoras CoreXY (não de mesa móvel)", tr: "En iyi kalite için CoreXY yazıcılar öneriyoruz (hareketli tablalı değil)",
+    },
+  },
+  noams: {
+    ru: "Без AMS", en: "No AMS", es: "Sin AMS", de: "Ohne AMS", fr: "Sans AMS", it: "Senza AMS", pt: "Sem AMS", tr: "AMS gerekmez",
+    hint: {
+      ru: "Модель разделена на цветные детали — можно печатать без AMS, по отдельности",
+      en: "Split into colour parts — print them separately, no AMS needed",
+      es: "Dividido en piezas de color: se imprimen por separado, sin AMS",
+      de: "In Farbteile aufgeteilt – einzeln drucken, kein AMS nötig",
+      fr: "Divisé en pièces de couleur — à imprimer séparément, sans AMS",
+      it: "Diviso in parti colorate: si stampano separatamente, senza AMS", pt: "Dividido em peças coloridas — imprima separadamente, sem AMS", tr: "Renkli parçalara bölünmüş — ayrı ayrı basın, AMS gerekmez",
+    },
+  },
+  ams: {
+    ru: "AMS", en: "AMS", es: "AMS", de: "AMS", fr: "AMS", it: "AMS", pt: "AMS", tr: "AMS",
+    hint: {
+      ru: "Печать в двух и более цветах со сменой филамента (AMS)",
+      en: "Multi-colour print with filament changes (AMS)",
+      es: "Impresión en varios colores con cambio de filamento (AMS)",
+      de: "Mehrfarbendruck mit Filamentwechsel (AMS)",
+      fr: "Impression multicolore avec changement de filament (AMS)",
+      it: "Stampa multicolore con cambio di filamento (AMS)", pt: "Impressão em várias cores com troca de filamento (AMS)", tr: "Filament değişimli çok renkli baskı (AMS)",
+    },
+  },
 } as const;
 export type BadgeId = keyof typeof BADGES;
 export const isBadge = (v: unknown): v is BadgeId => typeof v === "string" && v in BADGES;

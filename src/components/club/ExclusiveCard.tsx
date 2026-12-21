@@ -19,7 +19,7 @@ export function ExclusiveCard({
   total: number;
   left: M[];
 }) {
-  const name = (x: M) => (lang === "en" && x.titleEn) || x.title;
+  const name = (x: M) => (lang !== "ru" && x.titleEn) || x.title;
   const open = done >= total;
   const shown = left.slice(0, 8);
   return (

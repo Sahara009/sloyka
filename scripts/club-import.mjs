@@ -18,6 +18,24 @@ import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 
 const args = process.argv.slice(2);
+/** Что поменяли в админке, импорт не трогает: фото (imagesManual) и тексты/метки (textsManual) */
+function keepAdminEdits(existing, data) {
+  const d = { ...data };
+  if (existing?.imagesManual) delete d.images;
+  if (existing?.textsManual) for (const k of ["category", "title", "titleEn", "description", "descriptionEn", "badges", "exclusive", "free", "sort"]) delete d[k];
+  return d;
+}
+const adminNote = (e) => [e?.imagesManual && "фото", e?.textsManual && "тексты"].filter(Boolean).join(" и ");
+// Модели, которых больше нет на сайте: скрываются при любом запуске (19.12: «Одиссея» — одна карточка коллекции вместо 4)
+const RETIRED = ["odyssey-atrium", "odyssey-persepolis", "odyssey-pompeii", "odyssey-ellada"];
+async function retire(db, dry) {
+  for (const slug of RETIRED) {
+    const r = await db.clubModel.findUnique({ where: { slug } });
+    if (!r || !r.active) continue;
+    if (!dry) await db.clubModel.update({ where: { slug }, data: { active: false } });
+    console.log(`${dry ? "скрыть" : "✓ скрыта"}: /club/models/${slug} (${r.title})`);
+  }
+}
 const dry = args.includes("--dry");
 const src = args.find((a) => !a.startsWith("--"));
 
@@ -32,11 +50,14 @@ if (args.includes("--texts")) {
     for (const m of list) {
       const existing = await db0.clubModel.findUnique({ where: { slug: m.slug } });
       if (!existing) { skipped.push(m.title); continue; }
-      if (!dry) await db0.clubModel.update({ where: { slug: m.slug }, data: {
-        title: m.title, titleEn: m.titleEn ?? null, description: m.description ?? null, descriptionEn: m.descriptionEn ?? null,
-        exclusive: !!m.exclusive, free: !!m.free, badges: m.badges ?? [], images: m.images ?? [], sort: m.sort ?? 0 } });
+      const note = adminNote(existing);
+      if (note) console.log(`  ${m.title}: ${note} из админки — не трогаю`);
+      if (!dry) await db0.clubModel.update({ where: { slug: m.slug }, data: keepAdminEdits(existing, {
+        category: m.category, title: m.title, titleEn: m.titleEn ?? null, description: m.description ?? null, descriptionEn: m.descriptionEn ?? null,
+        exclusive: !!m.exclusive, free: !!m.free, badges: m.badges ?? [], images: m.images ?? [], sort: m.sort ?? 0 }) });
       n++;
     }
+    await retire(db0, dry);
   } finally { await db0.$disconnect(); }
   if (skipped.length) console.log(`Ещё не загружены (пропущены): ${skipped.join(", ")}`);
   console.log(`${dry ? "Будут обновлены" : "Готово: обновлены"} тексты ${n} моделей. Файлы не тронуты.`);
@@ -50,9 +71,9 @@ if (!src || !existsSync(src)) {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const manifest = JSON.parse(readFileSync(path.join(here, "club-models.json"), "utf8"));
 const uploadDir = process.env.UPLOAD_DIR || path.join(process.cwd(), "uploads");
-const CATS = { "подиумы": "podiums", "столики для тортов": "cakes", "столики": "cakes", "модульные столики": "modular", "модульные стойки": "stands", "арт-декор": "artdecor", "арт декор": "artdecor", "органайзеры": "organizers", "коллекции": "collections", "одиссея": "collections",
+const CATS = { "подиумы": "podiums", "столики для тортов": "cakes", "столики": "cakes", "модульные столики": "modular", "модульные стойки": "stands", "арт-декор": "artdecor", "арт декор": "artdecor", "органайзеры": "artdecor", "коллекции": "collections", "одиссея": "collections",
   // один архив на две категории (Сергей, 19.12): шкатулки Cachette и Waffle — органайзеры, остальное — арт-декор
-  "арт-декор и органайзеры": "artdecor+organizers" };
+  "арт-декор и органайзеры": "artdecor" }; // одна категория (19.12)
 const splitCat = (cat, folder) => (cat === "artdecor+organizers" ? (/cachette|waffle/i.test(folder) ? "organizers" : "artdecor") : cat);
 const norm = (s) => s.normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ");
 const catOf = (name) => CATS[norm(name).replace(/^категория\s*-\s*/, "").replace(/\.zip$/, "")];
@@ -127,6 +148,17 @@ function addPath(p, load, catHint) {
     return;
   }
   if (!cat || rest.length < 2) return;
+  // Коллекция — одна модель целиком: «Одиссея/Атриум/файл.stl» или «Категория - Коллекции/Одиссея/Атриум/файл.stl».
+  // Подпапки — позиции коллекции; их имя добавляется к файлу, чтобы одинаковые имена («Ножка П.stl») не путались.
+  if (cat === "collections") {
+    const own = ci >= 0 && !/коллекци/.test(norm(parts[ci]));
+    const folder = own ? parts[ci].replace(/\.zip$/i, "") : rest[0];
+    const sub = own ? rest.slice(0, -1) : rest.slice(1, -1);
+    let name = rest[rest.length - 1];
+    if (sub.length && !norm(name).startsWith(norm(sub[sub.length - 1]))) name = `${sub.join(" — ")} — ${name}`;
+    addFile(cat, folder, name, load);
+    return;
+  }
   addFile(splitCat(cat, rest[0]), rest[0], rest[rest.length - 1], load);
 }
 function scanZip(read, size, catHint) {
@@ -195,11 +227,12 @@ try {
     const existing = await db.clubModel.findUnique({ where: { slug } });
     files.sort((a, b) => a.name.localeCompare(b.name));
     const label = `${cat}/${folder} → /club/models/${slug}`;
+    const note = adminNote(existing);
     if (dry) {
-      console.log(`${existing ? "обновить" : "создать"}${m ? "" : " (скрытой, нет в club-models.json)"}: ${label} · файлов ${files.length}`);
+      console.log(`${existing ? "обновить" : "создать"}${m ? "" : " (скрытой, нет в club-models.json)"}: ${label} · файлов ${files.length}${note ? ` · ${note} из админки не трогаю` : ""}`);
       continue;
     }
-    const model = existing ? await db.clubModel.update({ where: { slug }, data }) : await db.clubModel.create({ data: { slug, ...data } });
+    const model = existing ? await db.clubModel.update({ where: { slug }, data: keepAdminEdits(existing, data) }) : await db.clubModel.create({ data: { slug, ...data } });
     const dir = path.join(uploadDir, "club-files", model.id.replace(/[^a-z0-9]/gi, ""));
     await mkdir(dir, { recursive: true });
     const recs = [];
@@ -220,6 +253,7 @@ try {
     const mb = (recs.reduce((s, r) => s + r.size, 0) / 1024 / 1024).toFixed(1);
     console.log(`✓ ${label} · файлов ${recs.length}, ${mb} МБ${m ? "" : " · СКРЫТА: нет в club-models.json, допишите в админке"}`);
   }
+  await retire(db, dry);
   const missing = manifest.filter((m) => !seen.has(m.slug));
   if (missing.length) console.log(`\nНет в архиве (пропущены): ${missing.map((m) => m.title).join(", ")}`);
   if (!dry) console.log(`\nГотово: создано ${created}, обновлено ${updated}${hidden ? `, скрытых ${hidden}` : ""}.`);

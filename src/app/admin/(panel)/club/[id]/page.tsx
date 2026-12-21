@@ -4,8 +4,10 @@ import { db, hasDb } from "@/lib/server/db";
 import { BADGES, CATEGORIES } from "@/lib/club/rules";
 import { filesOf } from "@/lib/club/server";
 import { PhotoUploader } from "@/components/admin/PhotoUploader";
+import { ClubPhotoEditor } from "@/components/admin/ClubPhotoEditor";
 import { ClubFileUploader } from "@/components/admin/ClubFileUploader";
-import { deleteClubFile, deleteClubImage, makeMainImage, saveClubModel } from "../../../club-actions";
+import { deleteClubFile, deleteClubImage, makeMainImage, moveClubImage, saveClubModel, toggleSetImage } from "../../../club-actions";
+import { isSetPhoto } from "@/lib/club/images";
 
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} МБ`;
 
@@ -54,29 +56,66 @@ export default async function AdminClubModel({ params, searchParams }: { params:
         <ClubFileUploader modelId={m.id} />
       </section>
 
-      <section className="admin-form">
+      <section className="admin-form" id="photos">
         <h2>Фото</h2>
-        <p className="muted small">Первое — главное: на нём значки меток, оно же в каталоге.</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-          {m.images.map((src, i) => (
-            <div key={src} style={{ width: 150 }}>
-              <img src={src} alt="" style={{ width: 150, height: 150, objectFit: "cover", borderRadius: 12 }} />
-              <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
-                {i > 0 && (
-                  <form action={makeMainImage}>
-                    <input type="hidden" name="id" value={m.id} />
-                    <input type="hidden" name="src" value={src} />
-                    <button className="btn btn--sm btn--ghost">Главное</button>
+        <p className="muted small">
+          Первое — главное: на нём значки меток, оно же в каталоге. Сначала ставьте фото только этой модели, комбинации — в конец.
+          «Комбинация» — над фото появится подпись «Вариант сборки с другими моделями».
+        </p>
+        {m.imagesManual && <p className="muted small">Фото менялись здесь — при обновлении сайта они не перезапишутся.</p>}
+        <div className="admin-club-photos">
+          {m.images.map((src, i) => {
+            const set = isSetPhoto(src);
+            const hidden = (extra: Record<string, string> = {}) => (
+              <>
+                <input type="hidden" name="id" value={m.id} />
+                <input type="hidden" name="src" value={src} />
+                {Object.entries(extra).map(([k, v]) => (
+                  <input key={k} type="hidden" name={k} value={v} />
+                ))}
+              </>
+            );
+            return (
+              <div key={src} className={`admin-club-photo${set ? " is-set" : ""}`}>
+                <div className="admin-club-photo__img">
+                  <img src={src} alt="" />
+                  <span className="admin-club-photo__n">{i === 0 ? "Главное" : i + 1}</span>
+                  {set && <span className="admin-club-photo__set">Комбинация</span>}
+                </div>
+                <div className="admin-club-photo__actions">
+                  <form action={moveClubImage}>
+                    {hidden({ dir: "-1" })}
+                    <button className="btn btn--sm btn--ghost" disabled={i === 0} title="Левее" aria-label="Сдвинуть левее">
+                      ←
+                    </button>
                   </form>
-                )}
-                <form action={deleteClubImage}>
-                  <input type="hidden" name="id" value={m.id} />
-                  <input type="hidden" name="src" value={src} />
-                  <button className="btn btn--sm btn--ghost">×</button>
+                  <form action={moveClubImage}>
+                    {hidden({ dir: "1" })}
+                    <button className="btn btn--sm btn--ghost" disabled={i === m.images.length - 1} title="Правее" aria-label="Сдвинуть правее">
+                      →
+                    </button>
+                  </form>
+                  <ClubPhotoEditor modelId={m.id} src={src} />
+                  {i > 0 && (
+                    <form action={makeMainImage}>
+                      {hidden()}
+                      <button className="btn btn--sm btn--ghost">Главное</button>
+                    </form>
+                  )}
+                  <form action={deleteClubImage}>
+                    {hidden()}
+                    <button className="btn btn--sm btn--ghost" title="Удалить фото" aria-label="Удалить фото">
+                      ×
+                    </button>
+                  </form>
+                </div>
+                <form action={toggleSetImage}>
+                  {hidden()}
+                  <button className={`btn btn--sm ${set ? "" : "btn--ghost"} admin-club-photo__toggle`}>{set ? "✓ Комбинация" : "Комбинация"}</button>
                 </form>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <PhotoUploader kind="club" target={m.id} />
       </section>

@@ -11,7 +11,7 @@ import { BadgeList, BadgeStrip } from "@/components/club/Badges";
 import { Flash } from "@/components/club/Flash";
 import { ModelGallery } from "@/components/club/ModelGallery";
 
-const mb = (n: number, lang: "ru" | "en") =>
+const mb = (n: number, lang: string) =>
   n < 1024 * 1024
     ? `${Math.max(1, Math.round(n / 1024))} ${lang === "ru" ? "КБ" : "KB"}`
     : `${(n / 1024 / 1024).toFixed(1).replace(".", lang === "ru" ? "," : ".")} ${lang === "ru" ? "МБ" : "MB"}`;
@@ -34,8 +34,8 @@ export default async function ModelPage({ params, searchParams }: P) {
   const st = await memberState(member);
   const all = await listModels(model.category);
   const d = decide(member, model, { downloaded: st.downloaded, used: st.used, categoryModels: all });
-  const title = (lang === "en" && model.titleEn) || model.title;
-  const text = (lang === "en" && model.descriptionEn) || model.description || "";
+  const title = (lang !== "ru" && model.titleEn) || model.title;
+  const text = (lang !== "ru" && model.descriptionEn) || model.description || "";
   const cat = CATEGORIES.find((c) => c.id === model.category);
   const prog = exclusiveProgress<(typeof all)[number]>(model.category, all, st.downloaded);
   const from = `/club/models/${model.slug}`;
@@ -79,7 +79,7 @@ export default async function ModelPage({ params, searchParams }: P) {
           {prog.left.map((x, i) => (
             <span key={x.id}>
               {i > 0 && ", "}
-              <Link href={`/club/models/${x.slug}`}>{(lang === "en" && x.titleEn) || x.title}</Link>
+              <Link href={`/club/models/${x.slug}`}>{(lang !== "ru" && x.titleEn) || x.title}</Link>
             </span>
           ))}
         </p>
@@ -102,11 +102,11 @@ export default async function ModelPage({ params, searchParams }: P) {
 
   return (
     <article className="club-model">
-      <ModelGallery images={model.images} title={title}>
+      <ModelGallery images={model.images} title={title} setLabel={t(lang, "setPhoto")}>
         <BadgeStrip badges={model.badges} lang={lang} />
       </ModelGallery>
       <div className="club-model__info">
-        <Link href={`/club/models?c=${model.category}`} className="club-kicker">
+        <Link href={cat?.collection ? "/club/collections" : `/club/models?c=${model.category}`} className="club-kicker">
           {cat?.[lang]}
         </Link>
         <h1>

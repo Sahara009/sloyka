@@ -1159,3 +1159,18 @@
 .cart-share-in { border: 1.5px solid var(--blue-400); border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; background: var(--blue-100); }
 .cart-share-in p { margin: 0 0 10px; }
 .cart-share-note { margin: 0 0 8px; }
+
+/* габариты стенда и предпросмотр на весь экран (20.12) */
+.cfg__size { text-align: center; margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.cfg__size b { color: var(--choc); }
+.cfg__zoom {
+  position: absolute; z-index: 3; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); color: var(--choc); cursor: pointer; box-shadow: var(--shadow);
+}
+.cfg__zoom:hover { transform: scale(1.06); }
+.cfg-full { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 56px 12px 24px; }
+.cfg-full__art { width: 100%; height: 100%; max-height: calc(100dvh - 120px); display: flex; align-items: center; justify-content: center; }
+.cfg-full__art .stand-view { width: min(96vw, calc((100dvh - 140px) * var(--a))); height: auto; }
+.cfg-full .cfg-full__home { width: min(92vw, 70dvh); animation: none; }
+.cfg-full__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); color: var(--choc); font-size: 18px; cursor: pointer; }
+.cfg-full__caption { margin: 0; padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; text-align: center; color: var(--choc); }

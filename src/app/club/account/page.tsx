@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { clubLang, currentMember, listModels, memberState } from "@/lib/club/server";
 import { goldenTicket } from "@/lib/club/rules";
 import { db, hasDb } from "@/lib/server/db";
-import { t } from "@/lib/club/i18n";
+import { countryName, currencyFor, locale, t } from "@/lib/club/i18n";
+import { LangSwitch } from "@/components/club/LangChoice";
 import { TARIFFS } from "@/lib/club/tariffs";
 import { buy, cancelSubscription, getModel } from "@/app/club/actions";
 import { Flash } from "@/components/club/Flash";
@@ -22,7 +23,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const golden = goldenTicket(await listModels(), st.downloaded);
   // границы периода — по Москве (оферта п. 3.3)
   const until = member.paidUntil
-    ? `${member.paidUntil.toLocaleString(lang === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" })} ${t(lang, "msk")}`
+    ? `${member.paidUntil.toLocaleString(locale(lang), { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" })} ${t(lang, "msk")}`
     : undefined;
   return (
     <section className="club-section club-account">
@@ -34,6 +35,12 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <p className="club-license">{member.licenseNo}</p>
           <p className="club-muted small">{t(lang, "licenseHint")}</p>
           <p className="club-muted small">{member.email}</p>
+          <p className="club-muted small">
+            {t(lang, "country")}: {countryName(member.country, lang)} · {currencyFor(member.country) === "RUB" ? "₽" : "$"}
+          </p>
+          <div className="club-account-lang">
+            <span className="club-muted small">{t(lang, "interfaceLang")}:</span> <LangSwitch lang={lang} />
+          </div>
         </div>
         <div className="club-panel">
           <p className="club-muted small">{t(lang, "tier")}</p>
@@ -89,8 +96,8 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         <ul className="club-got">
           {got.map((g) => (
             <li key={g.id}>
-              <Link href={`/club/models/${g.model.slug}`}>{(lang === "en" && g.model.titleEn) || g.model.title}</Link>
-              <span className="club-muted small">{(g.sentAt ?? g.createdAt).toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU")}</span>
+              <Link href={`/club/models/${g.model.slug}`}>{(lang !== "ru" && g.model.titleEn) || g.model.title}</Link>
+              <span className="club-muted small">{(g.sentAt ?? g.createdAt).toLocaleDateString(locale(lang))}</span>
               <form action={getModel}>
                 <input type="hidden" name="model" value={g.modelId} />
                 <input type="hidden" name="from" value="/club/account" />

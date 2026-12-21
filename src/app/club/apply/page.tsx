@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { clubLang, currentMember } from "@/lib/club/server";
 import { hasDb } from "@/lib/server/db";
-import { COUNTRIES, t } from "@/lib/club/i18n";
+import { countriesFor, t } from "@/lib/club/i18n";
 import { applyExclusive } from "@/app/club/actions";
 import { Flash } from "@/components/club/Flash";
 
@@ -29,9 +29,9 @@ export default async function Apply({ searchParams }: { searchParams: Promise<Re
           <label>
             {t(lang, "country")}
             <select name="country" defaultValue={member?.country ?? (lang === "ru" ? "RU" : "")}>
-              {COUNTRIES.map((c) => (
+              {countriesFor(lang).map((c) => (
                 <option key={c.code} value={c.code}>
-                  {c[lang]}
+                  {c.name}
                 </option>
               ))}
             </select>

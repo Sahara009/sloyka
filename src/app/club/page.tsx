@@ -14,6 +14,9 @@ export default async function ClubHome() {
   const st = await memberState(member);
   const rub = member ? member.country === "RU" : lang === "ru";
   const free = models.filter((m) => m.free).slice(0, 4);
+  // коллекции — отдельный раздел на уровне «Моделей», не среди категорий (Сергей, 20.12)
+  const collectionIds = new Set(CATEGORIES.filter((c) => c.collection).map((c) => c.id as string));
+  const collections = models.filter((m) => collectionIds.has(m.category));
   return (
     <>
       <section className="club-hero">
@@ -31,7 +34,7 @@ export default async function ClubHome() {
       </section>
 
       <section className="club-cats">
-        {CATEGORIES.map((c) => {
+        {CATEGORIES.filter((c) => !c.collection).map((c) => {
           const list = models.filter((m) => m.category === c.id);
           const cover = list.find((m) => m.images[0])?.images[0];
           return (
@@ -43,6 +46,18 @@ export default async function ClubHome() {
           );
         })}
       </section>
+
+      {collections.length > 0 && (
+        <Link href="/club/collections" className="club-collections-banner">
+          <span className="club-collections-banner__img">{collections[0].images[0] ? <img src={collections[0].images[0].split("#")[0]} alt="" loading="lazy" /> : null}</span>
+          <span className="club-collections-banner__text">
+            <span className="club-kicker">{t(lang, "collections")}</span>
+            <span className="club-collections-banner__title">{collections.map((m) => (lang !== "ru" && m.titleEn) || m.title).join(" · ")}</span>
+            <span className="club-muted">{t(lang, "collectionsText")}</span>
+            <span className="club-collections-banner__go" aria-hidden="true">→</span>
+          </span>
+        </Link>
+      )}
 
       {free.length > 0 && (
         <section className="club-section">

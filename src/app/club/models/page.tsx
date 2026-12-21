@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { clubLang, currentMember, listModels, memberState } from "@/lib/club/server";
 import { hasDb } from "@/lib/server/db";
 import { CATEGORIES, exclusiveProgress, isCategory } from "@/lib/club/rules";
@@ -15,9 +16,12 @@ export default async function Models({ searchParams }: { searchParams: Promise<R
   const member = hasDb ? await currentMember() : null;
   const lang = await clubLang(member);
   const cat = isCategory(sp.c) ? sp.c : null;
+  // коллекции живут в своём разделе (20.12)
+  if (cat && CATEGORIES.find((c) => c.id === cat)?.collection) redirect("/club/collections");
+  const cats = CATEGORIES.filter((c) => !c.collection);
   const all = hasDb ? await listModels() : [];
   const st = await memberState(member);
-  const shown = CATEGORIES.filter((c) => !cat || c.id === cat);
+  const shown = cats.filter((c) => !cat || c.id === cat);
   return (
     <section className="club-section">
       <h1>{t(lang, "models")}</h1>
@@ -26,7 +30,7 @@ export default async function Models({ searchParams }: { searchParams: Promise<R
         <Link href="/club/models" className={!cat ? "is-on" : ""}>
           {t(lang, "allModels")}
         </Link>
-        {CATEGORIES.map((c) => (
+        {cats.map((c) => (
           <Link key={c.id} href={`/club/models?c=${c.id}`} className={cat === c.id ? "is-on" : ""}>
             {c[lang]}
           </Link>

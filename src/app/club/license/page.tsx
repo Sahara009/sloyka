@@ -3,6 +3,7 @@ import { clubLang, currentMember } from "@/lib/club/server";
 import { hasDb } from "@/lib/server/db";
 import { OFFER, OFFER_VERSION } from "@/lib/club/offer";
 import { ClubAd } from "@/components/club/ClubAd";
+import { locale, pick } from "@/lib/club/i18n";
 
 export const metadata: Metadata = { title: "Лицензионный договор — SLOYKA CLUB" };
 
@@ -10,15 +11,15 @@ export const metadata: Metadata = { title: "Лицензионный догов�
 export default async function License() {
   const member = hasDb ? await currentMember() : null;
   const lang = await clubLang(member);
-  const doc = OFFER[lang];
-  const date = new Date(`${OFFER_VERSION}T12:00:00Z`).toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const doc = pick(OFFER, lang);
+  const date = new Date(`${OFFER_VERSION}T12:00:00Z`).toLocaleDateString(locale(lang), { day: "numeric", month: "long", year: "numeric" });
   return (
     <section className="club-section club-doc">
       <h1>{doc.title}</h1>
       <p className="club-lead">
         {doc.subtitle} · {lang === "ru" ? "редакция от" : "version of"} {date}
       </p>
-      {lang === "en" && (
+      {lang !== "ru" && (
         <p className="club-muted small">This English text is a translation for convenience. In case of any discrepancy, the Russian version prevails.</p>
       )}
       {doc.sections.map((s, i) => (

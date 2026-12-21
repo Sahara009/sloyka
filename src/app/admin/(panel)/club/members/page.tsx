@@ -54,8 +54,8 @@ export default async function AdminClubMembers({ searchParams }: { searchParams:
                 <td>
                   <form action={grantClub} style={{ display: "flex", gap: 6 }}>
                     <input type="hidden" name="id" value={m.id} />
-                    <button className="btn btn--sm btn--ghost" title="Включить или продлить Личную на 31 день вручную">
-                      +31 день
+                    <button className="btn btn--sm btn--ghost" title="Включить или продлить Личную на 1 календарный месяц вручную">
+                      +1 месяц
                     </button>
                     {tier && (
                       <button className="btn btn--sm btn--ghost" name="off" value="1">

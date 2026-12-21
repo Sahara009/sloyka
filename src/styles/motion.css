@@ -143,19 +143,20 @@
   will-change: transform;
 }
 /* бархат — картинка левой половины (public/club-curtain.webp), правая — её зеркало.
-   Полотно чуть шире шторы: когда низ раскачивается, у края экрана не видно щели. */
+   Полотно шире шторы с внешней стороны (на 60 %): низ раскачивается до 5°, на высоком экране телефона
+   это ~80 px — запас не даёт краю открыть подложку (Сергей, 19.12). */
 .pclub__curtain::before {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -12%;
+  left: -60%;
   right: 0;
   background: url("/club-curtain.webp") right top / cover no-repeat;
   transform-origin: 50% 0;
   animation: curtain-sway-l 2.3s cubic-bezier(0.3, 0, 0.3, 1) 0.35s both;
 }
-.pclub__curtain--r::before { left: 0; right: -12%; animation-name: curtain-sway-r; }
+.pclub__curtain--r::before { left: 0; right: -60%; animation-name: curtain-sway-r; }
 /* на широких экранах (ПК) — более широкое полотно */
 @media (min-aspect-ratio: 1/1) {
   .pclub__curtain::before { background-image: url("/club-curtain-wide.webp"); }

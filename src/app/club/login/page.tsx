@@ -4,7 +4,7 @@ import Script from "next/script";
 import { redirect } from "next/navigation";
 import { clubLang, currentMember } from "@/lib/club/server";
 import { hasDb } from "@/lib/server/db";
-import { t } from "@/lib/club/i18n";
+import { countriesFor, t } from "@/lib/club/i18n";
 import { login, loginCode } from "@/app/club/actions";
 import { Flash } from "@/components/club/Flash";
 
@@ -13,7 +13,8 @@ export const metadata: Metadata = { title: "Вход", robots: { index: false } 
 /*
  * Вход и регистрация (18.12): на почту приходит 6-значный код + кнопка-ссылка.
  * Код вводится здесь же — работает на любом устройстве и в любом браузере.
- * Язык выбирается один раз при регистрации и фиксирует валюту и тарифы.
+ * Страна выбирается один раз при регистрации и фиксирует валюту: Россия — рубли, остальные — доллары (19.12).
+ * Язык интерфейса — отдельно, на экране выбора языка.
  * Защита от ботов: невидимое поле-ловушка, лимиты по почте и IP, при наличии ключей — Cloudflare Turnstile.
  */
 export default async function Login({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -71,23 +72,27 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
           </label>
           {reg && (
             <>
-              <fieldset className="club-region">
-                <legend>{t(lang, "regionLabel")}</legend>
-                <label className="club-radio">
-                  <input type="radio" name="lang" value="ru" required defaultChecked={lang === "ru"} /> {t(lang, "regionRu")}
-                </label>
-                <label className="club-radio">
-                  <input type="radio" name="lang" value="en" required defaultChecked={lang === "en"} /> {t(lang, "regionEn")}
-                </label>
-                <small className="club-muted">{t(lang, "regionNote")}</small>
-              </fieldset>
+              <label>
+                {t(lang, "country")}
+                <select name="country" required defaultValue={lang === "ru" ? "RU" : ""}>
+                  <option value="" disabled>
+                    {t(lang, "chooseCountry")}
+                  </option>
+                  {countriesFor(lang).map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+                <small className="club-muted">{t(lang, "countryNote")}</small>
+              </label>
               <label className="club-check">
                 <input type="checkbox" name="news" /> {t(lang, "news")}
               </label>
               <label className="club-check">
                 <input type="checkbox" name="agree" required />{" "}
                 <span>
-                  {t(lang, "agree")} (<Link href="/club/license">{t(lang, "licenseTitle")}</Link>, <Link href="/legal/privacy">privacy</Link>)
+                  {t(lang, "agree")} (<Link href="/club/license">{t(lang, "licenseTitle")}</Link>, <Link href="/legal/privacy">{t(lang, "privacy")}</Link>)
                 </span>
               </label>
             </>

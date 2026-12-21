@@ -11,7 +11,7 @@ import { activeTier, decide, needsRenewalNotice, newLicenseNo, normEmail, period
 import { TARIFFS } from "./tariffs";
 import { packForMember, safeName } from "./files";
 import { sendMail, smtpConfig } from "./smtp";
-import { t, type Lang } from "./i18n";
+import { isLang, LANG_COOKIE, locale, t, type Lang } from "./i18n";
 
 /*
  * SLOYKA CLUB — серверная часть: вход по ссылке из письма, участник, выдача моделей письмом.
@@ -121,8 +121,8 @@ export async function verifyCode(emailRaw: string, codeRaw: string): Promise<"ok
   return "ok";
 }
 
-/** Язык и тарифы фиксируются при регистрации (18.12): Россия — русский и рубли, остальные — английский и доллары */
-export const memberLang = (m: { country: string }): Lang => (m.country === "RU" ? "ru" : "en");
+/** Язык интерфейса участника — из профиля (выбирается на экране языка, меняется в кабинете); валюта — от страны */
+export const memberLang = (m: { country: string; lang?: string | null }): Lang => (isLang(m.lang) ? m.lang : m.country === "RU" ? "ru" : "en");
 
 /** Вход по ссылке: токен одноразовый, живёт 30 минут */
 export async function verifyLogin(token: string) {
@@ -169,7 +169,7 @@ export async function deliver(member: Member, modelId: string): Promise<Decision
   if (!smtpConfig()) return { ok: false, reason: "mail" };
 
   const lang = memberLang(member);
-  const title = (lang === "en" && model.titleEn) || model.title;
+  const title = (lang !== "ru" && model.titleEn) || model.title;
   const now = new Date();
   // Файлы — всегда по личной ссылке (одобрено юристом 16.12): письмо = подтверждение получения модели + ссылка.
   // Архив с номером лицензии собирается в момент скачивания, каждое скачивание пишется в журнал.
@@ -230,7 +230,7 @@ export async function deliver(member: Member, modelId: string): Promise<Decision
 /** Архив модели для участника: файлы с номером лицензии + LICENSE.txt */
 export async function buildPack(model: { id: string; title: string; titleEn: string | null; files: unknown }, member: Member, date: Date) {
   const lang = memberLang(member);
-  const title = (lang === "en" && model.titleEn) || model.title;
+  const title = (lang !== "ru" && model.titleEn) || model.title;
   const files = filesOf(model.files);
   const data = await Promise.all(files.map(async (f) => ({ name: f.name, data: await readFile(path.join(clubFilesDir(model.id), path.basename(f.path))) })));
   return packForMember(data, { licenseNo: member.licenseNo, email: member.email, model: title, date });
@@ -248,7 +248,7 @@ export async function fileByLink(token: string, hit: { ip: string; ua: string })
   const hits = Array.isArray(dl.linkHits) ? dl.linkHits : [];
   await db().clubDownload.update({ where: { id: dl.id }, data: { linkHits: [...hits, { at: new Date().toISOString(), ip: hit.ip.slice(0, 64), ua: hit.ua.slice(0, 200) }].slice(-50) } });
   const lang = memberLang(member);
-  const title = (lang === "en" && model.titleEn) || model.title;
+  const title = (lang !== "ru" && model.titleEn) || model.title;
   return { zip: await buildPack(model, member, dl.sentAt ?? new Date()), name: `${safeName(title)} — ${member.licenseNo}.zip` };
 }
 
@@ -279,12 +279,25 @@ function mailHtml(lang: Lang, body: string) {
   <p style="font-size:12px;color:#998;margin-top:18px">sloyka-home.ru/club</p></div></body></html>`;
 }
 
-/** Язык страниц клуба: из профиля, иначе из переключателя, иначе русский */
+/** Язык страниц клуба: участник — из профиля; гость — выбранный на экране языка (cookie), иначе по браузеру */
 export async function clubLang(member: Member | null): Promise<Lang> {
   if (member) return memberLang(member);
-  // гость: по языку браузера (переключателя языка больше нет — язык выбирают при регистрации)
-  const al = (await headers()).get("accept-language") ?? "";
-  return /^\s*(ru|uk|be|kk)\b/i.test(al) || !al ? "ru" : "en";
+  const c = (await cookies()).get(LANG_COOKIE)?.value;
+  if (isLang(c)) return c;
+  return browserLang((await headers()).get("accept-language") ?? "");
+}
+/** Язык по заголовку браузера: первый поддерживаемый; украинский, белорусский, казахский — русский */
+export function browserLang(al: string): Lang {
+  for (const part of al.split(",")) {
+    const code = part.trim().slice(0, 2).toLowerCase();
+    if (["ru", "uk", "be", "kk"].includes(code)) return "ru";
+    if (isLang(code)) return code;
+  }
+  return al ? "en" : "ru";
+}
+/** Гость ещё не выбирал язык — показать экран выбора после заставки */
+export async function needLangChoice(member: Member | null) {
+  return !member && !isLang((await cookies()).get(LANG_COOKIE)?.value);
 }
 
 /* ---------- модели для страниц ---------- */
@@ -300,7 +313,7 @@ export const modelBySlug = (slug: string) => db().clubModel.findUnique({ where: 
 
 /* ---------- уведомление о продлении (юрист, 18.12) ---------- */
 
-const fmtDay = (d: Date, lang: Lang) => d.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" });
+const fmtDay = (d: Date, lang: Lang) => d.toLocaleDateString(locale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" });
 const fmtMoney = (amount: number, currency: string) =>
   currency === "RUB" ? `${Math.round(amount).toLocaleString("ru-RU")} ₽` : currency === "EUR" ? `€${amount}` : `$${amount}`;
 
