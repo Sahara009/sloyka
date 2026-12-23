@@ -17,7 +17,7 @@ export default async function AdminClubMembers({ searchParams }: { searchParams:
   return (
     <>
       <p>
-        <Link href="/admin/club">← Модели</Link>
+        <Link href="/admin/club">← Модели</Link> · <Link href="/admin/club/demand">Спрос: Россия и иностранцы →</Link>
       </p>
       <h1>SLOYKA CLUB — участники</h1>
       {msg && <p className="admin-note">{msg}</p>}
@@ -48,7 +48,7 @@ export default async function AdminClubMembers({ searchParams }: { searchParams:
                 <td>{m.licenseNo}</td>
                 <td>{m.country}</td>
                 <td>{tier ? `Личная до ${dateFmt.format(m.paidUntil!)}` : "—"}</td>
-                <td>{m._count.downloads}</td>
+                <td>{m._count.downloads ? <Link href={`/admin/club/members/${m.id}`}>{m._count.downloads} →</Link> : 0}</td>
                 <td>{m.payments.length}</td>
                 <td>{dateFmt.format(m.createdAt)}</td>
                 <td>

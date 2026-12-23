@@ -1,7 +1,7 @@
 import { t, type Key, type Lang } from "@/lib/club/i18n";
 
 const keys = new Set<string>([
-  "sentOk", "collectionSoon", "errMail", "errBig", "errNoFiles", "errInactive", "exclusiveLockedShort", "limitOver", "needSub", "needLogin", "payFail", "paySoon", "payReturn", "needConsent", "needCountry",
+  "sentOk", "collectionSoon", "errMail", "errBig", "errNoFiles", "errInactive", "exclusiveLockedShort", "limitOver", "needSub", "needLogin", "payFail", "payBusy", "payEmail", "payDup", "paySoon", "payReturn", "needConsent", "needCountry",
   "cancelDone", "cancelFail", "linkSent", "unknownEmail", "tooOften", "badEmail", "needAgree", "linkBad", "mailNotReady", "applyDone",
 ]);
 

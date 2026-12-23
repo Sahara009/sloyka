@@ -9,7 +9,7 @@ import { CONSENT_VERSION } from "@/lib/club/offer";
 import { cookies } from "next/headers";
 import { currencyFor, isCountry, isLang, LANG_COOKIE, type Lang } from "@/lib/club/i18n";
 import { normEmail, okEmail } from "@/lib/club/rules";
-import { lavaCancel, lavaInvoice, lavaReady } from "@/lib/club/lava";
+import { LavaError, lavaCancel, lavaInvoice, lavaReady } from "@/lib/club/lava";
 import { smtpConfig } from "@/lib/club/smtp";
 import { notify } from "@/lib/integrations/telegram";
 
@@ -119,8 +119,8 @@ export async function buy(fd: FormData) {
     if (!st.quota.tier || st.quota.canBuyExtra <= 0) back("/club/account", { e: "limitOver" });
   }
   let url = "";
+  const currency = currencyFor(m!.country) as "RUB" | "USD";
   try {
-    const currency = currencyFor(m!.country) as "RUB" | "USD";
     const inv = await lavaInvoice({ kind, email: m!.email, currency, lang: memberLang(m!), returnUrl: `${site.url}/club/account?ok=payReturn` });
     await db().clubPayment.create({
       data: {
@@ -134,8 +134,9 @@ export async function buy(fd: FormData) {
     });
     url = inv.paymentUrl;
   } catch (e) {
-    console.error("[club] оплата", e instanceof Error ? e.message : e);
-    back("/club/account", { e: "payFail" });
+    // 23.12: в журнал — кто и что пытался оплатить, чтобы разбирать ошибки Лавы по конкретному покупателю
+    console.error(`[club] оплата ${kind} ${currency} ${m!.email} (${m!.country}):`, e instanceof Error ? e.message : e);
+    back(kind === "personal" ? "/club/tariffs" : "/club/account", { e: e instanceof LavaError ? e.reason : "payFail" });
   }
   redirect(url);
 }

@@ -19,6 +19,24 @@ export const EXTRA_PRICE = { RUB: 500, USD: 6 } as const;
 export const lavaOffers = () => ({ personal: process.env.LAVA_OFFER_PERSONAL, extra: process.env.LAVA_OFFER_EXTRA });
 export const lavaReady = (kind: "personal" | "extra") => Boolean(process.env.LAVA_API_KEY && lavaOffers()[kind]);
 
+/** Ошибка Лавы при создании счёта: статус + текст, чтобы показать покупателю понятное сообщение */
+export class LavaError extends Error {
+  status: number;
+  detail: string;
+  constructor(status: number, detail: string) {
+    super(`Lava ${status}: ${detail}`);
+    this.status = status;
+    this.detail = detail;
+  }
+  /** ключ текста для покупателя (i18n) */
+  get reason(): "payBusy" | "payEmail" | "payDup" | "payFail" {
+    if (this.status === 0 || this.status >= 500) return "payBusy";
+    if (/incorrect email/i.test(this.detail)) return "payEmail";
+    if (/invoice cannot be created/i.test(this.detail)) return "payDup";
+    return "payFail";
+  }
+}
+
 export async function lavaInvoice(p: {
   kind: "personal" | "extra";
   email: string;
@@ -30,24 +48,36 @@ export async function lavaInvoice(p: {
   const amount = p.kind === "extra" && process.env.LAVA_EXTRA_API_PRICE === "1" ? EXTRA_PRICE[p.currency] : undefined;
   const offerId = lavaOffers()[p.kind];
   if (!process.env.LAVA_API_KEY || !offerId) throw new Error("Lava не настроена");
-  const res = await fetch(`${BASE}/api/v3/invoice`, {
-    method: "POST",
-    headers: { "X-Api-Key": process.env.LAVA_API_KEY, "Content-Type": "application/json", accept: "application/json" },
-    body: JSON.stringify({
-      email: p.email,
-      offerId,
-      currency: p.currency,
-      ...(amount ? { amount } : {}),
-      periodicity: p.kind === "personal" ? "MONTHLY" : "ONE_TIME",
-      buyerLanguage: p.lang === "ru" ? "RU" : "EN",
-      successful_return_url: p.returnUrl,
-      failure_return_url: p.returnUrl,
-      cancel_return_url: p.returnUrl,
-    }),
-    signal: AbortSignal.timeout(15000),
+  const body = JSON.stringify({
+    email: p.email,
+    offerId,
+    currency: p.currency,
+    ...(amount ? { amount } : {}),
+    periodicity: p.kind === "personal" ? "MONTHLY" : "ONE_TIME",
+    buyerLanguage: p.lang === "ru" ? "RU" : "EN",
+    successful_return_url: p.returnUrl,
+    failure_return_url: p.returnUrl,
+    cancel_return_url: p.returnUrl,
   });
-  const data = (await res.json().catch(() => ({}))) as { id?: string; paymentUrl?: string; amountTotal?: { amount?: number }; error?: string; message?: string };
-  if (!res.ok || !data.id || !data.paymentUrl) throw new Error(`Lava ${res.status}: ${data.error ?? data.message ?? "нет ссылки на оплату"}`);
+  // 23.12: Лава иногда отвечает 500 «Something went wrong» — один повтор через 2 с, потом понятная ошибка покупателю
+  let res: Response | null = null;
+  let data: { id?: string; paymentUrl?: string; amountTotal?: { amount?: number }; error?: string; message?: string } = {};
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 2000));
+    try {
+      res = await fetch(`${BASE}/api/v3/invoice`, {
+        method: "POST",
+        headers: { "X-Api-Key": process.env.LAVA_API_KEY, "Content-Type": "application/json", accept: "application/json" },
+        body,
+        signal: AbortSignal.timeout(15000),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch {
+      res = null; // таймаут или сеть — тоже повторяем
+    }
+    if (res && res.status < 500) break;
+  }
+  if (!res || !res.ok || !data.id || !data.paymentUrl) throw new LavaError(res?.status ?? 0, data.error ?? data.message ?? (res ? "нет ссылки на оплату" : "нет ответа"));
   return { id: data.id, paymentUrl: data.paymentUrl, amount: data.amountTotal?.amount ?? amount };
 }
 

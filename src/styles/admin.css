@@ -171,3 +171,17 @@
 .admin-photo-editor__row input { width: 100%; }
 .admin-send { display: grid; gap: 8px; }
 .admin-send .admin-inline { flex-wrap: wrap; }
+
+/* конструктор логотипов — прототип (22.12) */
+.logo-lab { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+.logo-lab__canvas { width: 100%; max-width: 560px; aspect-ratio: 1; display: block; border-radius: 20px; background: repeating-linear-gradient(45deg, #f6efe4 0 12px, #f1e8da 12px 24px); touch-action: none; cursor: grab; }
+.logo-lab__panel { display: grid; gap: 14px; }
+.logo-lab__panel fieldset { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px 14px; display: grid; gap: 8px; margin: 0; }
+.logo-lab__panel legend { font-weight: 700; padding: 0 6px; }
+.logo-lab__radio { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+.logo-lab__range { display: grid; gap: 4px; font-size: 14px; }
+.logo-lab__range input { width: 100%; }
+.logo-lab__file { justify-self: start; cursor: pointer; }
+.logo-lab__colors { display: flex; gap: 16px; font-size: 14px; }
+.logo-lab__colors label { display: flex; gap: 6px; align-items: center; }
+@media (max-width: 760px) { .logo-lab { grid-template-columns: 1fr; } }
