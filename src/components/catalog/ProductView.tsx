@@ -251,6 +251,9 @@ export function ProductView({ product, children }: { product: Product; children?
           ? { kind: "market", base: "paris", inserts, slots: bundleSlots!, colors: bundleStandColors! }
           : preset
           ? { kind: "market", base: preset.base, inserts, slots: presetSlots!, colors: standColors! }
+          : soloBase
+          ? // ножки Market — в корзине тоже в выбранном цвете (25.12: там была старая серая картинка)
+            { kind: "market", base: soloBase, slots: [null, null, null, null], colors: baseColors! }
           : !variant?.image && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z))
             ? { kind: "layers", layers: [...layerZones.map((z) => ({ src: layerSrc(z)!, color: colorOf(z.sameAs ?? z.id) })), ...(insertSrc ? [{ src: insertSrc, color: colorOf("insert") }] : [])] }
             : undefined,

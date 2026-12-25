@@ -858,7 +858,7 @@ function MarketBuilder() {
             <>
               <div className="cfg-grid">
                 {marketBases.map((b) => (
-                  <Card key={b.id} active={baseId === b.id} onClick={() => changeBase(b.id)} title={b.name} sub={`${b.levels} уровня`} price={b.price} art={<StandView base={b.id} slots={[]} colors={{ legs: color, slots: [], logo: b.id === "paris" ? color : null }} className="cfg-stand-thumb" />} />
+                  <Card key={b.id} active={baseId === b.id} onClick={() => changeBase(b.id)} title={b.name} sub={`${b.levels} уровня · ${b.specs.slice(0, 2).join(" · ")}`} price={b.price} art={<StandView base={b.id} slots={[]} colors={{ legs: color, slots: [], logo: b.id === "paris" ? color : null }} className="cfg-stand-thumb" />} />
                 ))}
               </div>
               {baseId === "paris" && (
