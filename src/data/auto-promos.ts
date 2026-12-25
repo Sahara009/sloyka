@@ -130,6 +130,9 @@ function rules(): Rule[] {
     set(setSlug, [isSlugOpt(single, "14"), isSlugOpt(single, "16"), isSlugOpt(single, "18")], "combo");
   }
 
+  // Брелоки с козочкой (25.12): любые два — 1 399 ₽
+  promo("keychain-goat-pair", times(2, isSlug("keychain-dorogo", "keychain-koza")));
+
   // Waffle × 3 — одной глазури
   for (const t of ["round", "tall", "square"]) set(`waffle-${t}-set`, times(3, isSlug(`waffle-${t}`)), undefined, sameVariant);
 
