@@ -139,7 +139,27 @@ export async function createCdekShipment(orderId: string): Promise<string> {
   return refreshCdekShipment(order.id).catch(() => "Отправление отправлено в СДЭК, номер появится чуть позже");
 }
 
-/** Обновить статус отправления: номер СДЭК (трек), ошибки регистрации */
+/**
+ * Статус заказа по статусу СДЭК (25.12: «Обновить статус» менял только строку СДЭК, а не статус заказа).
+ * Вручен → «Получен»; посылка принята/в пути/в пункте выдачи → «Отправлен». Назад статус не откатываем,
+ * отменённые и уже полученные заказы не трогаем.
+ */
+const CDEK_DELIVERED = new Set(["DELIVERED"]);
+const CDEK_ON_THE_WAY = new Set([
+  "RECEIVED_AT_SHIPMENT_WAREHOUSE", "READY_TO_SHIP_AT_SENDING_OFFICE", "READY_FOR_SHIPMENT_IN_TRANSIT_CITY", "READY_FOR_SHIPMENT_IN_SENDER_CITY",
+  "RETURNED_TO_SENDER_CITY_WAREHOUSE", "TAKEN_BY_TRANSPORTER_FROM_SENDER_CITY", "SENT_TO_TRANSIT_CITY", "ACCEPTED_IN_TRANSIT_CITY",
+  "ACCEPTED_AT_TRANSIT_WAREHOUSE", "RETURNED_TO_TRANSIT_WAREHOUSE", "READY_TO_SHIP_IN_TRANSIT_OFFICE", "TAKEN_BY_TRANSPORTER_FROM_TRANSIT_CITY",
+  "SENT_TO_SENDER_CITY", "SENT_TO_RECIPIENT_CITY", "ACCEPTED_IN_SENDER_CITY", "ACCEPTED_IN_RECIPIENT_CITY", "ACCEPTED_AT_RECIPIENT_CITY_WAREHOUSE",
+  "ACCEPTED_AT_PICK_UP_POINT", "TAKEN_BY_COURIER", "RETURNED_TO_RECIPIENT_CITY_WAREHOUSE", "POSTOMAT_POSTED", "POSTOMAT_SEIZED",
+]);
+export function orderStatusFromCdek(current: string, cdekCode: string | undefined): "DONE" | "SHIPPED" | null {
+  if (!cdekCode || current === "DONE" || current === "CANCELLED") return null;
+  if (CDEK_DELIVERED.has(cdekCode)) return "DONE";
+  if (CDEK_ON_THE_WAY.has(cdekCode) && current !== "SHIPPED") return "SHIPPED";
+  return null;
+}
+
+/** Обновить статус отправления: номер СДЭК (трек), ошибки регистрации, статус заказа по статусу СДЭК */
 export async function refreshCdekShipment(orderId: string): Promise<string> {
   const order = await db().order.findUnique({ where: { id: orderId } });
   if (!order?.cdekUuid) throw new Error("отправления в СДЭК нет");
@@ -149,16 +169,19 @@ export async function refreshCdekShipment(orderId: string): Promise<string> {
   const err = errorsOf(res);
   const cdekNumber = res.entity?.cdek_number;
   const status = res.entity?.statuses?.[0]?.name;
+  const next = invalid ? null : orderStatusFromCdek(order.status, res.entity?.statuses?.[0]?.code);
   await db().order.update({
     where: { id: order.id },
     data: {
       cdekState: invalid ? "INVALID" : cdekNumber ? "SUCCESSFUL" : order.cdekState,
       cdekError: err || null,
       ...(cdekNumber ? { trackNumber: cdekNumber } : {}),
+      ...(next ? { status: next } : {}),
     },
   });
   if (invalid) return `СДЭК не принял заказ: ${err || "без пояснений"}`;
-  return cdekNumber ? `Создано в СДЭК, номер ${cdekNumber}${status ? ` · ${status}` : ""}` : "СДЭК ещё регистрирует заказ, обновите через минуту";
+  const moved = next === "DONE" ? " · статус заказа → «Получен»" : next === "SHIPPED" ? " · статус заказа → «Отправлен»" : "";
+  return cdekNumber ? `Создано в СДЭК, номер ${cdekNumber}${status ? ` · ${status}` : ""}${moved}` : "СДЭК ещё регистрирует заказ, обновите через минуту";
 }
 
 /** Отменить (удалить) отправление в СДЭК — пока посылку не сдали в пункт */

@@ -1174,3 +1174,5 @@
 .cfg-full .cfg-full__home { width: min(92vw, 70dvh); animation: none; }
 .cfg-full__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); color: var(--choc); font-size: 18px; cursor: pointer; }
 .cfg-full__caption { margin: 0; padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; text-align: center; color: var(--choc); }
+.thumbs__art--stand { display: grid; place-items: center; width: 100%; height: 100%; padding: 6px; background: var(--blue-100); }
+.thumbs__art--stand .stand-view { width: auto; height: 100%; max-width: 100%; }

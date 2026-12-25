@@ -70,6 +70,8 @@ export function ProductView({ product, children }: { product: Product; children?
   const hasDiadem = !!preset?.podiums.includes("diadem") || diademSolo;
   // остальные одиночные подиумы Market — деталь из рендеров стоек в выбранном цвете (заказчик, 29.11)
   const soloPodium = !diademSolo && product.line === "market" && !!podiumSoloScene(product.slug, "white");
+  // ножки Market отдельно (25.12: у Флоренции была старая картинка без перекраски) — рисуем из рендеров стоек, как в конструкторе
+  const soloBase = product.line === "market" && product.kind === "base" ? (product.slug.replace(/^base-/, "") as "florence" | "paris" | "babylon") : null;
   const insertName = (id: DiademInsert) => diademInserts.find((x) => x.id === id)!.name;
   // набор «собери сам» (шкатулки Cachette): по позиции на шкатулку; по умолчанию — все модели по кругу в Pastel
   const asm = product.assortment;
@@ -166,6 +168,9 @@ export function ProductView({ product, children }: { product: Product; children?
   // много зон — компактный выбор списком, чтобы страница не растягивалась на несколько экранов
   const compactZones = zones.length > 6 || !!product.formPick;
   const color = zones[0] ? colorOf(zones[0].id) : initialColor;
+  const baseColors = soloBase
+    ? { legs: color, slots: [] as string[], logo: soloBase === "paris" && giftLogo ? (allZones.some((z) => z.id === "logo") ? colorOf("logo") : color) : null }
+    : null;
   const color2 = zones[1] ? colorOf(zones[1].id) : initialLeg;
   // ограничение палитры по числу цветов (Па-Париж: до 3, логотип не считается)
   const usedColors = new Set(zones.filter((z) => !z.id.startsWith("logo")).map((z) => colorOf(z.id))).size;
@@ -298,6 +303,8 @@ export function ProductView({ product, children }: { product: Product; children?
           slots={presetSlots!}
           colors={standColors!}
         />
+      ) : soloBase && !shot ? (
+        <StandView label={product.name} className="product__stand" base={soloBase} slots={[null, null, null, null]} colors={baseColors!} />
       ) : (diademSolo || soloPodium) && !shot ? (
         (() => {
           const { layers, box } = diademSolo
@@ -352,7 +359,11 @@ export function ProductView({ product, children }: { product: Product; children?
                 aria-label={src === RENDER ? "Показать сборку в выбранных цветах" : "Показать фото"}
               >
                 {/* миниатюра рендера — тоже в выбранных цветах, а не серая (28.11) */}
-                {(src === RENDER || src === product.image) && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z)) ? (
+                {soloBase && src === product.image ? (
+                  <span className="thumbs__art thumbs__art--stand" aria-hidden>
+                    <StandView label="" base={soloBase} slots={[null, null, null, null]} colors={baseColors!} />
+                  </span>
+                ) : (src === RENDER || src === product.image) && layerZones.length > 0 && zones.every((z) => layerSrc(z) || canSkip(z)) ? (
                   <span className="layered thumbs__art" aria-hidden>
                     {layerZones.map((z, i) => (
                       <Tinted key={z.id} base={layerSrc(z)!} color={colorById(colorOf(z.sameAs ?? z.id)).hex} className={i ? "layered__top" : ""} />

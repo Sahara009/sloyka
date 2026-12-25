@@ -64,16 +64,88 @@ const sample = (f: Field, u: number, v: number) => {
 /* ───────────── поле → контуры ───────────── */
 
 /**
- * Контуры логотипа на табличке, мм. Сетка с шагом step; логотип обрезается отступом margin от края таблички.
- * Возвращает замкнутые петли (без учёта вложенности).
+ * Среднее значение поля по квадрату со стороной 2r пикселей вокруг (u, v) — через таблицу накопленных сумм.
+ * Фильтр плавно зависит от размера логотипа, поэтому тонкие линии при масштабировании не «мигают».
  */
-export function traceLogo(f: Field, plate: Plate, p: Placement, opts: { step?: number; margin?: number; simplify?: number; minArea?: number } = {}): Loop[] {
-  const step = opts.step ?? 0.1, margin = opts.margin ?? 2, tol = opts.simplify ?? 0.03, minArea = opts.minArea ?? 0.4;
+const satCache = new WeakMap<Field, Float64Array>();
+function sat(f: Field): Float64Array {
+  let S = satCache.get(f);
+  if (S) return S;
+  const W = f.width + 1;
+  S = new Float64Array(W * (f.height + 1));
+  for (let y = 0; y < f.height; y++) {
+    let row = 0;
+    for (let x = 0; x < f.width; x++) {
+      row += f.data[y * f.width + x];
+      S[(y + 1) * W + x + 1] = S[y * W + x + 1] + row;
+    }
+  }
+  satCache.set(f, S);
+  return S;
+}
+function boxAvg(f: Field, S: Float64Array, u: number, v: number, r: number) {
+  const W = f.width + 1;
+  // S в точке (x, y) — сумма пикселей левее x и выше y; между узлами — билинейно, за краем — как на краю
+  const at = (x: number, y: number) => {
+    x = Math.min(Math.max(x, 0), f.width);
+    y = Math.min(Math.max(y, 0), f.height);
+    const x0 = Math.floor(x), y0 = Math.floor(y), x1 = Math.min(x0 + 1, f.width), y1 = Math.min(y0 + 1, f.height), fx = x - x0, fy = y - y0;
+    return (S[y0 * W + x0] * (1 - fx) + S[y0 * W + x1] * fx) * (1 - fy) + (S[y1 * W + x0] * (1 - fx) + S[y1 * W + x1] * fx) * fy;
+  };
+  // пиксель k занимает [k, k+1); центр пикселя — k + 0.5
+  const cu = u + 0.5, cv = v + 0.5;
+  return (at(cu + r, cv + r) - at(cu - r, cv + r) - at(cu + r, cv - r) + at(cu - r, cv - r)) / (4 * r * r);
+}
+
+/** Что делать с деталями тоньше сопла: подсветить (оставить как есть), убрать, утолщить до минимума */
+export type ThinMode = "show" | "remove" | "thicken";
+export type TraceResult = {
+  loops: Loop[];
+  /** маска тонких деталей на сетке (1 = тоньше минимума) — для подсветки красным */
+  thin: { n: number; origin: number; step: number; mask: Uint8Array };
+  /** площадь тонких деталей, мм² */
+  thinArea: number;
+};
+
+/** Эрозия/дилатация бинарной маски «восьмиугольником» радиуса k клеток (чередуем квадрат и крест) */
+function morph(src: Uint8Array, n: number, k: number, grow: boolean): Uint8Array {
+  let a = src;
+  for (let pass = 0; pass < k; pass++) {
+    const square = pass % 2 === 0, b = new Uint8Array(a.length);
+    for (let j = 1; j < n - 1; j++)
+      for (let i = 1; i < n - 1; i++) {
+        const c = j * n + i;
+        let v = a[c];
+        const nb = square
+          ? [c - 1, c + 1, c - n, c + n, c - n - 1, c - n + 1, c + n - 1, c + n + 1]
+          : [c - 1, c + 1, c - n, c + n];
+        for (const q of nb) v = grow ? v | a[q] : v & a[q];
+        b[c] = v;
+      }
+    a = b;
+  }
+  return a;
+}
+
+/**
+ * Контуры логотипа на табличке, мм. Сетка с шагом step; логотип обрезается отступом margin от края таблички.
+ * 25.12: детали тоньше minWidth (сопло 0,4) находим «открытием» маски; их можно подсветить, убрать или утолщить —
+ * иначе такие линии при смене размера то сливаются, то пропадают.
+ */
+export function traceLogoEx(
+  f: Field,
+  plate: Plate,
+  p: Placement,
+  opts: { step?: number; margin?: number; simplify?: number; minArea?: number; minWidth?: number; thin?: ThinMode } = {},
+): TraceResult {
+  const step = opts.step ?? 0.1, margin = opts.margin ?? 2, tol = opts.simplify ?? 0.03, minArea = opts.minArea ?? 0.2;
+  const minWidth = opts.minWidth ?? 0.4, mode = opts.thin ?? "show";
   const scale = f.width / p.width; // пикселей на мм
+  // каждую клетку сетки берём как среднее по её площади в картинке (не одной точкой)
+  const S = sat(f), r = Math.max(0.5, (scale * step) / 2);
   const hMm = f.height / scale;
   const a = (-p.rotate * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
   const R = plate.radius - margin;
-  // поле в мм-сетке поверх всей таблички
   const n = Math.ceil((plate.radius * 2) / step) + 3;
   const o = -plate.radius - step;
   const g = new Float32Array(n * n);
@@ -81,32 +153,67 @@ export function traceLogo(f: Field, plate: Plate, p: Placement, opts: { step?: n
     for (let i = 0; i < n; i++) {
       const X = o + i * step, Y = o + j * step;
       if (X * X + Y * Y > R * R) continue;
-      // в систему логотипа: сдвиг, поворот назад
       const dx = X - p.x, dy = Y - p.y;
       const lx = dx * ca - dy * sa, ly = dx * sa + dy * ca;
       const u = (lx + p.width / 2) * scale, v = (hMm / 2 - ly) * scale;
-      g[j * n + i] = sample(f, u, v);
+      g[j * n + i] = boxAvg(f, S, u, v, r);
     }
-  const loops = marching(g, n, 0.5).map((l) => l.map(([i, j]) => [o + i * step, o + j * step] as Pt));
-  return loops.map((l) => simplifyClosed(l, tol)).filter((l) => l.length >= 3 && Math.abs(area(l)) >= minArea);
+  // тонкие детали: то, что не переживает эрозию + дилатацию на половину минимальной толщины
+  const k = Math.max(1, Math.round(minWidth / 2 / step));
+  const B = new Uint8Array(n * n);
+  for (let c = 0; c < g.length; c++) B[c] = g[c] > 0.5 ? 1 : 0;
+  const opened = morph(morph(B, n, k, false), n, k, true);
+  const thin = new Uint8Array(n * n);
+  let thinCells = 0;
+  for (let c = 0; c < B.length; c++) if (B[c] && !opened[c]) (thin[c] = 1), thinCells++;
+  if (mode === "remove") {
+    for (let c = 0; c < g.length; c++) if (thin[c]) g[c] = 0;
+  } else if (mode === "thicken") {
+    const grown = morph(thin, n, k, true);
+    for (let c = 0; c < g.length; c++) {
+      if (!grown[c]) continue;
+      const i = c % n, j = (c - i) / n, X = o + i * step, Y = o + j * step;
+      if (X * X + Y * Y <= R * R) g[c] = 1;
+    }
+  }
+  const loops = marching(g, n, 0.5)
+    .map((l) => l.map(([i, j]) => [o + i * step, o + j * step] as Pt))
+    .map((l) => simplifyClosed(l, tol))
+    .filter((l) => l.length >= 3 && Math.abs(area(l)) >= minArea);
+  return { loops, thin: { n, origin: o, step, mask: thin }, thinArea: thinCells * step * step };
 }
 
-/** Marching squares: петли в координатах сетки */
+/** Только контуры (как раньше) */
+export function traceLogo(f: Field, plate: Plate, p: Placement, opts: Parameters<typeof traceLogoEx>[3] = {}): Loop[] {
+  return traceLogoEx(f, plate, p, opts).loops;
+}
+
+/**
+ * Marching squares: петли в координатах сетки.
+ * 25.12: точки склеиваем по номеру ребра сетки, а не по координатам — раньше точки, попавшие ровно в узел,
+ * путались, контуры рвались и детали пропадали или заливались (на одной ширине ок, на соседней — нет).
+ * Незамкнутые петли отбрасываем, а не закрываем прямой.
+ */
 function marching(g: Float32Array, n: number, iso: number): Loop[] {
-  const key = (x: number, y: number) => `${Math.round(x * 1000)},${Math.round(y * 1000)}`;
-  const next = new Map<string, { a: Pt; b: Pt }>();
+  // значение ровно на пороге чуть сдвигаем — иначе точка ложится в узел и неоднозначна
+  for (let k = 0; k < g.length; k++) if (g[k] === iso) g[k] = iso + 1e-4;
   const v = (i: number, j: number) => g[j * n + i];
-  const lerp = (i0: number, j0: number, i1: number, j1: number): Pt => {
-    const a = v(i0, j0), b = v(i1, j1), t = a === b ? 0.5 : (iso - a) / (b - a);
-    return [i0 + (i1 - i0) * t, j0 + (j1 - j0) * t];
+  // рёбра: горизонтальное (i,j)-(i+1,j) = 2*(j*n+i), вертикальное (i,j)-(i,j+1) = 2*(j*n+i)+1
+  const H = (i: number, j: number) => 2 * (j * n + i), V = (i: number, j: number) => 2 * (j * n + i) + 1;
+  const pt = (e: number): Pt => {
+    const c = e >> 1, i = c % n, j = (c - i) / n;
+    const [i1, j1] = e & 1 ? [i, j + 1] : [i + 1, j];
+    const a = v(i, j), b = v(i1, j1), t = (iso - a) / (b - a);
+    return [i + (i1 - i) * t, j + (j1 - j) * t];
   };
-  const seg = (a: Pt, b: Pt) => next.set(key(...a), { a, b });
+  const next = new Map<number, number>();
+  const seg = (a: number, b: number) => next.set(a, b);
   for (let j = 0; j < n - 1; j++)
     for (let i = 0; i < n - 1; i++) {
       const c = (v(i, j) > iso ? 1 : 0) | (v(i + 1, j) > iso ? 2 : 0) | (v(i + 1, j + 1) > iso ? 4 : 0) | (v(i, j + 1) > iso ? 8 : 0);
       if (c === 0 || c === 15) continue;
-      const B = lerp(i, j, i + 1, j), Rt = lerp(i + 1, j, i + 1, j + 1), T = lerp(i, j + 1, i + 1, j + 1), L = lerp(i, j, i, j + 1);
-      // направление: «внутри» всегда слева → внешние контуры против часовой
+      const B = H(i, j), Rt = V(i + 1, j), T = H(i, j + 1), L = V(i, j);
+      // «внутри» всегда слева от направления обхода
       switch (c) {
         case 1: seg(L, B); break;
         case 2: seg(B, Rt); break;
@@ -125,20 +232,22 @@ function marching(g: Float32Array, n: number, iso: number): Loop[] {
       }
     }
   const loops: Loop[] = [];
-  while (next.size) {
-    const [k0, s0] = next.entries().next().value as [string, { a: Pt; b: Pt }];
-    next.delete(k0);
-    const loop: Loop = [s0.a];
-    let cur = s0.b;
+  for (const start of [...next.keys()]) {
+    if (!next.has(start)) continue;
+    const loop: Loop = [];
+    let cur = start, closed = false;
     for (let guard = 0; guard < 1e7; guard++) {
-      const k = key(...cur);
-      const s = next.get(k);
-      if (!s) break;
-      next.delete(k);
-      loop.push(s.a);
-      cur = s.b;
+      const nx = next.get(cur);
+      if (nx === undefined) break;
+      next.delete(cur);
+      loop.push(pt(cur));
+      cur = nx;
+      if (cur === start) {
+        closed = true;
+        break;
+      }
     }
-    if (loop.length >= 3) loops.push(loop);
+    if (closed && loop.length >= 3) loops.push(loop);
   }
   return loops;
 }

@@ -185,3 +185,8 @@
 .logo-lab__colors { display: flex; gap: 16px; font-size: 14px; }
 .logo-lab__colors label { display: flex; gap: 6px; align-items: center; }
 @media (max-width: 760px) { .logo-lab { grid-template-columns: 1fr; } }
+.logo-lab__warn { color: #b3261e; font-weight: 600; margin: 0; }
+.logo-lab__size { display: flex; gap: 8px; align-items: end; }
+.logo-lab__size label { display: grid; gap: 4px; font-size: 14px; flex: 1; }
+.logo-lab__size input { width: 100%; font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); }
+.logo-lab__size .btn { min-width: 44px; font-size: 20px; }
